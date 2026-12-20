@@ -1,1 +1,3 @@
-Kisten kosten jetzt Diamanten statt Münzen (dein Stand bleibt 1:1 erhalten)
+Neues Kisten-Design mit 3D-Kisten
+Coolere Öffnungs-Animationen je nach Seltenheit
+Einheitliche Animationen beim Wechseln der Reiter

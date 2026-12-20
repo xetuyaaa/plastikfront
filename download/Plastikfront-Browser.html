@@ -130,7 +130,9 @@ h1{font-size:clamp(30px,4.6vw,44px)}h2{font-size:26px}h3{font-size:19px}
 .seg button.on{background:var(--card);box-shadow:var(--sh)!important}
 .lift:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
 section.anim{animation:vin .38s cubic-bezier(.2,.8,.3,1) both}
-.anim .stag>*{animation:vin .45s cubic-bezier(.2,.8,.3,1) both}.anim .stag>*:nth-child(1){animation-delay:0ms}.anim .stag>*:nth-child(2){animation-delay:45ms}.anim .stag>*:nth-child(3){animation-delay:90ms}.anim .stag>*:nth-child(4){animation-delay:135ms}.anim .stag>*:nth-child(5){animation-delay:180ms}.anim .stag>*:nth-child(6){animation-delay:225ms}.anim .stag>*:nth-child(7){animation-delay:270ms}.anim .stag>*:nth-child(8){animation-delay:315ms}.anim .stag>*:nth-child(9){animation-delay:360ms}.anim .stag>*:nth-child(10){animation-delay:405ms}.anim .stag>*:nth-child(11){animation-delay:450ms}.anim .stag>*:nth-child(12){animation-delay:495ms}.anim .stag>*:nth-child(13){animation-delay:540ms}.anim .stag>*:nth-child(14){animation-delay:585ms}
+.anim .stag>*{animation:vin .45s cubic-bezier(.2,.8,.3,1) both}.anim .stag>*:nth-child(1){animation-delay:0ms}.anim .stag>*:nth-child(2){animation-delay:38ms}.anim .stag>*:nth-child(3){animation-delay:76ms}.anim .stag>*:nth-child(4){animation-delay:114ms}.anim .stag>*:nth-child(5){animation-delay:152ms}.anim .stag>*:nth-child(6){animation-delay:190ms}.anim .stag>*:nth-child(7){animation-delay:228ms}.anim .stag>*:nth-child(8){animation-delay:266ms}.anim .stag>*:nth-child(9){animation-delay:304ms}.anim .stag>*:nth-child(10){animation-delay:342ms}.anim .stag>*:nth-child(11){animation-delay:380ms}.anim .stag>*:nth-child(12){animation-delay:418ms}.anim .stag>*:nth-child(13){animation-delay:456ms}.anim .stag>*:nth-child(14){animation-delay:494ms}.anim .stag>*:nth-child(15){animation-delay:532ms}.anim .stag>*:nth-child(16){animation-delay:570ms}.anim .stag>*:nth-child(17){animation-delay:608ms}.anim .stag>*:nth-child(18){animation-delay:646ms}.anim .stag>*:nth-child(19){animation-delay:684ms}.anim .stag>*:nth-child(20){animation-delay:722ms}.anim .stag>*:nth-child(21){animation-delay:760ms}.anim .stag>*:nth-child(22){animation-delay:798ms}.anim .stag>*:nth-child(23){animation-delay:836ms}.anim .stag>*:nth-child(24){animation-delay:836ms}.anim .stag>*:nth-child(25){animation-delay:836ms}.anim .stag>*:nth-child(26){animation-delay:836ms}.anim .stag>*:nth-child(27){animation-delay:836ms}.anim .stag>*:nth-child(28){animation-delay:836ms}.anim .stag>*:nth-child(29){animation-delay:836ms}.anim .stag>*:nth-child(30){animation-delay:836ms}.anim .stag>*:nth-child(31){animation-delay:836ms}.anim .stag>*:nth-child(32){animation-delay:836ms}.anim .stag>*:nth-child(33){animation-delay:836ms}.anim .stag>*:nth-child(34){animation-delay:836ms}.anim .stag>*:nth-child(35){animation-delay:836ms}.anim .stag>*:nth-child(36){animation-delay:836ms}.anim .stag>*:nth-child(37){animation-delay:836ms}.anim .stag>*:nth-child(38){animation-delay:836ms}.anim .stag>*:nth-child(39){animation-delay:836ms}.anim .stag>*:nth-child(40){animation-delay:836ms}
+.anim .stag>.exo{animation-name:vin,exo;animation-duration:.45s,2.6s;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
+.anim .stag>.node.cur{animation-name:vin,curp;animation-duration:.45s,2s;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}}
 /* play */
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
@@ -354,6 +356,52 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 .crate.diamond{border-color:#0a7f90;background:linear-gradient(135deg,#d8fbff,#6fe3f2 40%,#1aa9bd 70%,#9b7dff);box-shadow:0 0 30px rgba(15,184,204,.7);animation:dglow 2.4s infinite}
 .crate.diamond::before{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 45%,transparent 60%),linear-gradient(90deg,transparent 44%,#0a7f90 44% 56%,transparent 56%)}
 @keyframes dglow{50%{box-shadow:0 0 44px rgba(125,92,255,.7)}}
+.cc{align-items:stretch}
+.cbox{position:relative;width:170px;height:150px;margin:2px auto 0;animation:cfloat 3.2s ease-in-out infinite}
+.cbox svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
+.cbox .lid{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.cc:hover .cbox .lid{transform:translateY(-9px) rotate(-3deg)}
+.cbox .shine{animation:cshine 3.4s ease-in-out infinite}
+.cbox .spark{animation:ctw 1.8s ease-in-out infinite}
+@keyframes cfloat{50%{transform:translateY(-6px)}}
+@keyframes cshine{0%,60%{transform:translateX(-120px)}100%{transform:translateX(160px)}}
+@keyframes ctw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+.copen{position:relative;height:250px;display:grid;place-items:center;isolation:isolate}
+.copen .cbox{width:200px;height:176px;animation:none}
+.copen .cglow{position:absolute;inset:10% 15%;border-radius:50%;background:radial-gradient(circle,var(--tc,rgba(255,255,255,.25)),transparent 65%);z-index:-1;transition:background .4s,transform .4s;opacity:.9}
+.copen .cbeam{position:absolute;width:420px;height:420px;border-radius:50%;z-index:-2;opacity:0;transform:scale(.3);background:repeating-conic-gradient(from 0deg,var(--rc) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);transition:opacity .4s,transform .6s cubic-bezier(.2,1.3,.4,1)}
+.copen.t-exotic .cbeam{background:repeating-conic-gradient(from 0deg,#ff5d5d 0 8deg,transparent 8deg 14deg,#ffd75a 14deg 22deg,transparent 22deg 28deg,#5ff0ff 28deg 36deg,transparent 36deg 42deg,#9b6bff 42deg 50deg,transparent 50deg 56deg)}
+.copen.s1 .cbox{animation:cshk .32s infinite}.copen.s2 .cbox{animation:cshk .18s infinite}.copen.s3 .cbox{animation:cshk2 .09s infinite}
+@keyframes cshk{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateY(-4px)}75%{transform:rotate(5deg)}}
+@keyframes cshk2{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,-5px) rotate(-6deg)}75%{transform:translate(3px,-2px) rotate(6deg)}}
+.copen.tease .cglow{--tc:var(--rc);transform:scale(1.25)}
+.copen.open .lid{transform:translate(-30px,-120px) rotate(-38deg);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.3,1),opacity .55s .15s}
+.copen.open .cbeam{opacity:.75;transform:scale(1);animation:spin 6s linear infinite}
+.copen.open .cbox{animation:cpop .45s}
+.copen .inner{opacity:0;transition:opacity .2s}.copen.open .inner{opacity:1}
+@keyframes cpop{30%{transform:scale(1.12) translateY(6px)}}
+.copen .flash{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,#fff,var(--rc) 35%,transparent 70%);opacity:0;pointer-events:none}
+.copen.open .flash{animation:cflash .7s ease-out}
+@keyframes cflash{0%{opacity:0;transform:scale(.4)}20%{opacity:1}100%{opacity:0;transform:scale(1.4)}}
+.pts{position:absolute;left:50%;top:48%;width:0;height:0;z-index:3}
+.pts i{position:absolute;left:0;top:0;background:var(--c);border-radius:2px;animation:pt 1.1s cubic-bezier(.15,.7,.3,1) forwards;animation-delay:var(--dl);opacity:0}
+@keyframes pt{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+#ctext{font-weight:800;min-height:1.5em}
+.copen.tease+#ctext{color:var(--rc)}
+.rv{animation:rvin .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes rvin{0%{transform:scale(.3) rotate(-8deg);opacity:0}100%{transform:none;opacity:1}}
+.rv::before{-webkit-mask:radial-gradient(circle at 50% 26%,#000 8%,transparent 62%);mask:radial-gradient(circle at 50% 26%,#000 8%,transparent 62%)}
+.rv>h2,.rv>p,.rv>div{position:relative;z-index:1}.rv>p,.rv>h2{text-shadow:0 0 6px var(--card),0 0 12px var(--card)}
+.rv[data-r=common]{box-shadow:0 0 18px var(--rc)}.rv[data-r=common]::before{display:none}
+.rv[data-r=rare]::before{opacity:.6}
+.rv[data-r=epic]::before{animation-duration:6s}
+.rv[data-r=legend]::before{animation-duration:4s;background:repeating-conic-gradient(from 0deg,rgba(242,182,50,.35) 0 10deg,transparent 10deg 20deg)}
+.rv[data-r=legend] canvas,.rv[data-r=exotic] canvas{animation:rvfloat 2.4s ease-in-out infinite}
+@keyframes rvfloat{50%{transform:translateY(-6px) scale(1.04)}}
+.rv[data-r=exotic]{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--ang,0deg),#ff5d5d,#ffd75a,#5ff0ff,#9b6bff,#ff5d5d) border-box;box-shadow:0 0 40px rgba(95,240,255,.6),0 0 70px rgba(155,107,255,.4)}
+.rv[data-r=exotic]::before{animation-duration:3.5s;background:repeating-conic-gradient(from 0deg,rgba(255,93,93,.22) 0 8deg,transparent 8deg 14deg,rgba(255,215,90,.22) 14deg 22deg,transparent 22deg 28deg,rgba(95,240,255,.22) 28deg 36deg,transparent 36deg 42deg,rgba(155,107,255,.22) 42deg 50deg,transparent 50deg 56deg)}
+.rvst{position:absolute;inset:0;pointer-events:none;z-index:2}
+.rvst i{position:absolute;width:10px;height:10px;background:var(--c,#ffd75a);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:ctw 1.6s ease-in-out infinite}
 .exo{box-shadow:0 0 0 2px #0fb8cc,0 0 26px rgba(15,184,204,.45);animation:exo 2.6s infinite}
 @keyframes exo{50%{box-shadow:0 0 0 2px #7d5cff,0 0 30px rgba(125,92,255,.5)}}
 .odds{display:flex;flex-direction:column;gap:5px;font-size:14px}
@@ -408,6 +456,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 .rv canvas{width:120px;height:120px}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media(max-width:600px){.logo{font-size:22px}.tools{gap:4px}.ibtn{min-width:40px;padding:0 8px}.coins{padding:0 10px;font-size:16px}header .in{padding:8px 12px}main{padding:16px 12px 40px}.hud{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:6px}.hud .stat{grid-column:span 4;padding:4px 9px;min-height:40px}.hud .stat>.i,.hud .stat>.coin{display:none}.wavebar{display:none}.hud .sp{display:none}.hud button{grid-column:span 4;min-height:42px;padding:0 8px}.hud #b-wave{grid-column:1/-1}.logo{font-size:20px}.ibtn{min-width:38px;padding:0 7px}#toast{white-space:normal;text-align:center;width:max-content;max-width:90%}}
+@media(prefers-reduced-motion:reduce){.cbox,.copen *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#toast.show{opacity:1}}
 </style>
 </head>
@@ -1647,7 +1696,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.2.2',UPDATE_URL='';
+const APPVER='1.2.3',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -1746,7 +1795,7 @@ function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
 /* ---------- lobby screens ---------- */
 function show(v){view=v;for(const s of['play','battle','prep','story','crates','army','quests'])$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='prep'?'play':v)));movePill();
-  const sec=$('v-'+v);sec.classList.remove('anim');void sec.offsetWidth;sec.classList.add('anim');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('anim'),1100);
+  const sec=$('v-'+v);sec.classList.remove('anim');void sec.offsetWidth;sec.classList.add('anim');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('anim'),2200);
   if(v==='play')renderPlay();if(v==='crates')renderCrates();if(v==='army')renderArmy();if(v==='quests')renderQuests();if(v==='story')renderStory();if(v==='prep')renderPrep();scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!B)show(b.dataset.v)});
 function movePill(){const b=document.querySelector('#nav button.on'),p=$('navpill');if(!b||!b.offsetWidth)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft-4}px)`}
@@ -1795,7 +1844,7 @@ $('endless').addEventListener('click',e=>{const m=e.target.closest('.emap');if(m
   if(e.target.closest('#b-endless'))openPrep({em:S.emap})});
 
 function renderCrates(){$('ccoins').textContent=fmt(S.coins);
-  $('crates').innerHTML=CRATES.map((c,i)=>`<div class="cc card"><div class="crate ${c.id}"></div><h2 style="text-align:center">${c.n}</h2>
+  $('crates').innerHTML=CRATES.map((c,i)=>`<div class="cc card"><div class="cbox" style="animation-delay:${-i*.8}s">${crateSVG(c.id)}</div><h2 style="text-align:center">${c.n}</h2>
     <div class="odds">${Object.entries(c.odds).map(([r,p])=>`<div class="odd" style="--rc:${RAR[r].c}"><span>${RAR[r].n}</span><span class="tr"><i style="width:${p}%"></i></span><b>${p} %</b></div>`).join('')}</div>
     <button class="primary" data-c="${i}" ${S.coins<c.cost?'disabled':''}><span class="dia"></span> ${c.cost} · Öffnen</button></div>`).join('');
 }
@@ -1804,14 +1853,40 @@ $('army').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(
   if(i>=0){S.load.splice(i,1)}else if(S.load.length<LMAX)S.load.push(k);S.load.sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));save();renderArmy()});
 $('crates').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)openCrate(+b.dataset.c)});
 function roll(o){let r=Math.random()*100;for(const[k,p]of Object.entries(o)){if((r-=p)<0)return k}return'common'}
+const CRS={wood:{t:'#dba465',l:'#b7803f',r:'#94622c',e:'#4f3014',d:'#6b4520'},metal:{t:'#d2d9df',l:'#a4aeb7',r:'#818b95',e:'#353c42',d:'#5f6871'},gold:{t:'#ffe79a',l:'#f2b632',r:'#cf8e10',e:'#7a4f00',d:'#a5700a'},diamond:{t:'#eefeff',l:'#8beaf6',r:'#27b0c4',e:'#0a5f6e',d:'#178fa2'}};
+let CUID=0;
+function crateSVG(id,inner){const c=CRS[id],u='g'+(CUID++),T='20,42 85,14 150,42 85,70',L='20,42 85,70 85,138 20,110',Rr='85,70 150,42 150,110 85,138';
+  const ln=(x1,y1,x2,y2,col,w,o)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w||2}" ${o?`opacity="${o}"`:''} stroke-linecap="round"/>`;
+  let dec='',lidDec='';
+  if(id==='wood'){for(const f of[.3,.55,.8]){dec+=ln(20,42+68*f,85,70+68*f,c.e,1.4,.45)+ln(85,70+68*f,150,42+68*f,c.e,1.4,.45)}dec+=ln(26,50,79,128,c.d,7,.85)+ln(26,104,79,64,c.d,7,.85);dec+=ln(20,42,20,110,c.d,6)+ln(150,42,150,110,c.d,6)+ln(85,70,85,138,c.d,6);for(const[x,y]of[[24,50],[24,102],[81,76],[81,130],[89,76],[89,130],[146,50],[146,102]])dec+=`<circle cx="${x}" cy="${y}" r="1.8" fill="#2b2b2b"/>`;lidDec=ln(52,28,117,56,c.e,1.2,.4)+ln(38,34,103,62,c.e,1.2,.4)}
+  if(id==='metal'){dec+=`<polygon points="85,92 150,64 150,82 85,110" fill="#f2b632"/>`;for(let i=0;i<5;i++){const x=88+i*13;dec+=`<polygon points="${x},${109-i*5.6-1} ${x+6},${106.5-i*5.6-1} ${x+6},${88.5-i*5.6+1} ${x},${91-i*5.6+1}" fill="#2b2b2b" opacity=".85"/>`}for(const f of[.12,.88])for(let j=0;j<5;j++){dec+=`<circle cx="${20+65*f}" cy="${42+28*f+15+j*12}" r="2" fill="${c.e}"/><circle cx="${85+65*f}" cy="${70-28*f+15+j*12}" r="2" fill="${c.e}"/>`}dec+=ln(20,42,20,110,c.e,3)+ln(150,42,150,110,c.e,3)+ln(85,70,85,138,c.e,3);lidDec=`<rect x="70" y="31" width="30" height="7" rx="3.5" fill="${c.e}" transform="rotate(0)"/>`}
+  if(id==='gold'){dec+=`<polygon points="40,51 52,56 52,124 40,118" fill="${c.d}"/><polygon points="118,56 130,51 130,118 118,124" fill="${c.d}"/>`+ln(20,58,85,86,c.d,4)+ln(85,86,150,58,c.d,4)+ln(20,42,20,110,c.e,3)+ln(150,42,150,110,c.e,3)+ln(85,70,85,138,c.e,3);lidDec=`<polygon points="44,31 57,26 122,54 109,59" fill="${c.d}" opacity=".9"/>`}
+  if(id==='diamond'){dec+=`<polygon points="20,42 85,70 52,100" fill="#ffffff" opacity=".35"/><polygon points="20,110 85,138 52,100" fill="#0a5f6e" opacity=".25"/><polygon points="85,70 150,42 118,95" fill="#ffffff" opacity=".22"/><polygon points="85,138 150,110 118,95" fill="#5a3bd6" opacity=".3"/>`+ln(20,42,20,110,'#fff',2,.7)+ln(150,42,150,110,'#fff',2,.5)+ln(85,70,85,138,'#fff',2.4,.8);lidDec=`<polygon points="85,14 120,28 85,42 50,28" fill="#fff" opacity=".45"/>`}
+  const sparks=id==='gold'||id==='diamond'?[[30,30,0],[148,26,.6],[150,120,1.1],[14,96,.3]].map(([x,y,dl])=>`<g transform="translate(${x} ${y})"><path class="spark" style="animation-delay:${dl}s;transform-origin:0 0" d="M0-7L1.6-1.6 7 0 1.6 1.6 0 7-1.6 1.6-7 0-1.6-1.6Z" fill="${id==='gold'?'#fff6c8':'#ffffff'}"/></g>`).join(''):'';
+  return`<svg viewBox="0 0 170 150" aria-hidden="true"><defs><clipPath id="${u}c"><polygon points="${L}"/><polygon points="${Rr}"/></clipPath><radialGradient id="${u}i"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="var(--rc,#fff)"/><stop offset="1" stop-color="var(--rc,#fff)" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="85" cy="140" rx="62" ry="9" fill="rgba(0,0,0,.25)"/>
+    <polygon points="${L}" fill="${c.l}"/><polygon points="${Rr}" fill="${c.r}"/>
+    <g clip-path="url(#${u}c)">${dec}${id==='gold'||id==='diamond'||id==='metal'?`<rect class="shine" x="-40" y="0" width="34" height="150" fill="#fff" opacity="${id==='metal'?.18:.35}" transform="skewX(-20)"/>`:''}</g>
+    <polygon points="${L}" fill="none" stroke="${c.e}" stroke-width="2.5" stroke-linejoin="round"/><polygon points="${Rr}" fill="none" stroke="${c.e}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${inner?`<polygon class="inner" points="${T}" fill="url(#${u}i)"/>`:''}
+    <g class="lid" style="transform-origin:85px 42px"><polygon points="20,42 85,70 150,42 150,34 85,62 20,34" fill="${c.d}" stroke="${c.e}" stroke-width="2" stroke-linejoin="round"/><polygon points="20,34 85,6 150,34 85,62" fill="${c.t}" stroke="${c.e}" stroke-width="2.5" stroke-linejoin="round"/>${lidDec.replace(/(\d+),(\d+)/g,(a,x,y)=>a)}</g>
+    <g transform="translate(85 76)"><rect x="-9" y="0" width="18" height="16" rx="3" fill="${id==='diamond'?'#8b6bff':id==='gold'?'#d6402c':'#3a3a3a'}" stroke="${c.e}" stroke-width="1.5"/><circle cx="0" cy="7" r="2.6" fill="${id==='gold'||id==='diamond'?'#fff':'#bfc5cb'}"/></g>
+    ${sparks}</svg>`}
+function burst(el,n,cols,spread){for(let i=0;i<n;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,d=spread*(.35+Math.random()*.65),sz=4+Math.random()*8;s.style.cssText=`--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-50}px;--r:${Math.random()*720-360}deg;--c:${cols[i%cols.length]};--dl:${Math.random()*140}ms;width:${sz}px;height:${sz*(.5+Math.random()*.8)}px`;el.appendChild(s)}}
+const RCOL={common:['#c9ced4','#8a9097','#ffffff'],rare:['#2f7fd6','#8fc4ff','#ffffff'],epic:['#9b4fd1','#d1a2ff','#ffffff','#f2b632'],legend:['#f2b632','#ffe58f','#ffffff','#e8930c'],exotic:['#ff5d5d','#ffd75a','#5ff0ff','#9b6bff','#ffffff']};
 function openCrate(i,free){
   const c=CRATES[i];if(!free){if(S.coins<c.cost)return;S.coins-=c.cost}S.stats.crates++;
   const rar=roll(c.odds),pool=ORDER.filter(k=>U[k].r===rar),k=pool[Math.random()*pool.length|0],had=S.owned[k]||0;let res;
   if(!had){S.owned[k]=1;res='Neu freigeschaltet!';if(S.load.length<LMAX){S.load.push(k);res+=' Automatisch ausgerüstet.'}else res+=' Rüste ihn unter „Armee“ aus.'}else if(had<5){S.owned[k]=had+1;res=`Duplikat · jetzt ${had+1} Sterne (+12 % Schaden)`}else{const ref=Math.round(c.cost*.4);S.coins+=ref;res=`Schon 5 Sterne · +${ref} Diamanten zurück`}
   save();refreshTop();renderCrates();
-  modal(`<div class="crate ${c.id} shake" id="ocr"></div><p class="mut">${c.n} wird geöffnet…</p>`);
-  const slow=RM?200:1100;if(!RM){[0,260,480,660,800,920].forEach(d=>setTimeout(()=>sfx('knock'),d));setTimeout(()=>{const o=$('ocr');if(o)o.classList.add('hard')},600);setTimeout(()=>{const o=$('ocr');if(o){o.classList.remove('shake','hard');o.classList.add('flashout')}},850)}
-  setTimeout(()=>{sfx('reveal',rar);if(res.includes('Diamanten'))setTimeout(bump,500);modal(`<div class="rv" style="--rc:${RAR[rar].c}"><canvas data-p="${k}" width="240" height="240"></canvas><div><span class="chip">${RAR[rar].n}</span></div><h2 style="margin-top:8px">${U[k].n}</h2><p class="stars">${'★'.repeat(S.owned[k])}</p><p>${res}</p><p class="mut" style="font-size:14px">${U[k].desc}</p></div>
+  const tier=['common','rare','epic','legend','exotic'].indexOf(rar),dur=RM?250:[1000,1250,1550,1950,2500][tier];
+  modal(`<div class="copen t-${rar}" id="copen" style="--rc:${RAR[rar].c}"><div class="cbeam"></div><div class="cglow"></div><div class="flash"></div><div class="cbox">${crateSVG(c.id,1)}</div><div class="pts" id="pts"></div></div><p class="mut" id="ctext">${c.n} wird geöffnet …</p>`);
+  if(!RM){const o=()=>$('copen');const nk=3+tier*2;for(let j=0;j<nk;j++)setTimeout(()=>{sfx('knock');const e=o();if(e)burst($('pts'),2,['#c9a465','#ffffff'],50)},j*(dur*.85/nk));
+    setTimeout(()=>{const e=o();if(e)e.classList.add('s1')},40);setTimeout(()=>{const e=o();if(e){e.classList.replace('s1','s2')}},dur*.4);
+    setTimeout(()=>{const e=o();if(!e)return;if(tier>=1)e.classList.add('tease');if(tier>=3){e.classList.replace('s2','s3');$('ctext').textContent=tier===4?'Etwas Unglaubliches …!':'Etwas Besonderes …!';tone&&sfx('tesla')}},dur*.62);
+    setTimeout(()=>{const e=o();if(!e)return;e.classList.remove('s1','s2','s3');e.classList.add('open');sfx(tier>=3?'stomp':'pop');burst($('pts'),14+tier*14,RCOL[rar],150+tier*40);$('ctext').textContent=RAR[rar].n+'!'},dur)}
+  const slow=dur+(RM?0:700);
+  setTimeout(()=>{sfx('reveal',rar);if(res.includes('Diamanten'))setTimeout(bump,500);modal(`<div class="rv" data-r="${rar}" style="--rc:${RAR[rar].c}">${tier>=3?`<div class="rvst">${Array.from({length:tier===4?10:6},(_,j)=>`<i style="left:${8+((j*37)%84)}%;top:${6+((j*53)%80)}%;animation-delay:${(j*.27).toFixed(2)}s;--c:${RCOL[rar][j%RCOL[rar].length]}"></i>`).join('')}</div>`:''}<canvas data-p="${k}" width="240" height="240"></canvas><div><span class="chip">${RAR[rar].n}</span></div><h2 style="margin-top:8px">${U[k].n}</h2><p class="stars">${'★'.repeat(S.owned[k])}</p><p>${res}</p><p class="mut" style="font-size:14px">${U[k].desc}</p></div>
     <div class="row"><button data-act="close">Super</button>${S.coins>=c.cost?`<button class="primary" data-act="again" data-c="${i}">Noch eine · ${c.cost}</button>`:''}</div>`);portraits($('mbox'))},slow);
 }
 let AF='all';

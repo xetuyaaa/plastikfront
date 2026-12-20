@@ -1,10 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Kisten kosten jetzt Diamanten statt Münzen (dein Stand bleibt 1:1 erhalten)"
+      "Neues Kisten-Design mit 3D-Kisten",
+      "Coolere Öffnungs-Animationen je nach Seltenheit",
+      "Einheitliche Animationen beim Wechseln der Reiter"
     ]
   }
 }
