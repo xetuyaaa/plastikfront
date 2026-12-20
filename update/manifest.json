@@ -1,10 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Dark Mode ist jetzt Standard"
+      "Kisten kosten jetzt Diamanten statt Münzen (dein Stand bleibt 1:1 erhalten)"
     ]
   }
 }

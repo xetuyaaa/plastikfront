@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Plastikfront</title>
-<meta name="claude:search" content="Plastikfront ist ein Tower-Defense-Spiel im Browser: grüne Spielzeugsoldaten werden auf neun Karten wie Kinderzimmer, Dachboden, Werkstatt oder unterm Weihnachtsbaum platziert, teils mit zwei Wegen, und halten Wellen beiger Plastiksoldaten, Hubschrauber und Boss-Panzer auf. Mit Münzen öffnet man Kisten mit 15 Soldaten verschiedener Seltenheit, darunter der exotische Blitz-Titan mit Kettenblitz und Spezialfähigkeit. Dazu gibt es einen Endlosmodus und einen Roguelike-Feldzug gegen General Sand, in dem man unterwegs Truppen und Orden sammelt.">
+<meta name="claude:search" content="Plastikfront ist ein Tower-Defense-Spiel im Browser: grüne Spielzeugsoldaten werden auf neun Karten wie Kinderzimmer, Dachboden, Werkstatt oder unterm Weihnachtsbaum platziert, teils mit zwei Wegen, und halten Wellen beiger Plastiksoldaten, Hubschrauber und Boss-Panzer auf. Mit Diamanten öffnet man Kisten mit 15 Soldaten verschiedener Seltenheit, darunter der exotische Blitz-Titan mit Kettenblitz und Spezialfähigkeit. Dazu gibt es einen Endlosmodus und einen Roguelike-Feldzug gegen General Sand, in dem man unterwegs Truppen und Orden sammelt.">
 <style>
 @font-face {
   font-family: 'Black Ops One';
@@ -111,8 +111,9 @@ nav button.on{color:#fff}
 .ibtn:hover{background:rgba(0,0,0,.36)}
 #themebtn .i{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}#themebtn.spin .i{transform:rotate(360deg)}
 .coins{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.24);padding:0 14px;min-height:44px;border-radius:999px;font-variant-numeric:tabular-nums}
+.dia{display:inline-block;width:18px;height:18px;background:linear-gradient(135deg,#f2feff,#7ee8f5 40%,#1aa9bd 72%,#6a4cff);clip-path:polygon(50% 100%,0 36%,20% 4%,80% 4%,100% 36%);vertical-align:-3px;flex:none}
 .coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe28a,#f2b632 55%,#b97f0a);box-shadow:inset 0 0 0 2px #c48a10;vertical-align:-3px;flex:none}
-.coins.bump{animation:bmp .5s}@keyframes bmp{30%{transform:scale(1.15);background:#c48a10}}
+.coins.bump{animation:bmp .5s}@keyframes bmp{30%{transform:scale(1.15);background:#0a7f90}}
 body.inb nav{display:none}
 @media(max-width:760px){nav{order:3;width:100%;margin:0}nav button{flex:1;flex-direction:column;gap:1px;font-size:12px;min-height:52px;padding:0 2px}.logo small{display:none}.tools{margin-left:auto}}
 /* layout */
@@ -421,7 +422,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
     <button data-v="quests"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M5 3h14v18H5z"/></svg><span>Quests</span><span id="qdot"></span></button>
   </nav>
   <div class="tools">
-    <div class="coins" id="coinbox" title="Münzen"><span class="coin"></span><span id="coins">0</span></div>
+    <div class="coins" id="coinbox" title="Diamanten"><span class="dia"></span><span id="coins">0</span></div>
     <button id="savebtn" class="ibtn" aria-label="Spielstand" title="Spielstand speichern und laden"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 3v6h8V3M8 21v-7h8v7"/></svg></button>
     <button id="themebtn" class="ibtn" aria-label="Dunkles Design" title="Hell / Dunkel"></button>
     <button id="mute" class="ibtn" aria-label="Ton aus" title="Ton an/aus"></button>
@@ -429,7 +430,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 </div></header>
 <main>
   <section id="v-play">
-    <div class="phead"><div><h1>Wähle deinen Einsatz</h1><p>Drei Spielmodi. Münzen und Soldaten aus Kisten zählen überall.</p></div></div>
+    <div class="phead"><div><h1>Wähle deinen Einsatz</h1><p>Drei Spielmodi. Diamanten und Soldaten aus Kisten zählen überall.</p></div></div>
     <div class="modes stag" id="modes"></div>
     <div id="pm-level"><div class="play">
       <div class="hero card">
@@ -443,7 +444,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
       <div><b>1 · Platzieren</b><span class="mut">Wähle rechts einen Soldaten und tippe neben die Straße. Jeder kostet Geld aus dem Match.</span></div>
       <div><b>2 · Wellen abwehren</b><span class="mut">Jede Welle wird stärker. Achtung vor Sanitätern, Hubschraubern und Bossen.</span></div>
       <div><b>3 · Verbessern</b><span class="mut">Tippe auf einen Soldaten, um ihn bis Stufe 4 zu verbessern, sein Ziel zu ändern oder ihn zu verkaufen.</span></div>
-      <div><b>4 · Kisten öffnen</b><span class="mut">Für Siege und Quests gibt es Münzen. Damit öffnest du Kisten mit neuen Soldaten.</span></div>
+      <div><b>4 · Kisten öffnen</b><span class="mut">Für Siege und Quests gibt es Diamanten. Damit öffnest du Kisten mit neuen Soldaten.</span></div>
     </div></details>
   </section>
 
@@ -473,7 +474,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
   <section id="v-story" hidden><div id="story"></div></section>
 
   <section id="v-crates" hidden>
-    <div class="phead"><div><h1>Kisten</h1><p>Jede Kiste enthält einen Soldaten. Doppelte bekommen einen Stern: +12 % Schaden pro Stern, bis 5 Sterne.</p></div><div class="pmeta"><span class="coin"></span><b id="ccoins">0</b> Münzen</div></div>
+    <div class="phead"><div><h1>Kisten</h1><p>Jede Kiste enthält einen Soldaten. Doppelte bekommen einen Stern: +12 % Schaden pro Stern, bis 5 Sterne.</p></div><div class="pmeta"><span class="dia"></span><b id="ccoins">0</b> Diamanten</div></div>
     <div class="grid stag" id="crates"></div>
   </section>
 
@@ -487,7 +488,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
   </section>
 
   <section id="v-quests" hidden>
-    <div class="phead"><div><h1>Quests</h1><p>Abgeschlossene Quests bringen Münzen und starten danach eine schwerere Stufe.</p></div><div class="pmeta" id="qready"></div></div>
+    <div class="phead"><div><h1>Quests</h1><p>Abgeschlossene Quests bringen Diamanten und starten danach eine schwerere Stufe.</p></div><div class="pmeta" id="qready"></div></div>
     <div class="ql stag" id="quests"></div>
   </section>
 </main>
@@ -1442,7 +1443,7 @@ function end(win,quit){
   else{sfx('lose');if(!quit){b.shake=.8;b.red=1;b.banner={s:'Basis gefallen',sub:'',life:2,max:2,boss:1}}}
   setTimeout(()=>{if(B!==b)return;refreshTop();bump();modal(`<h2>${win?'Sieg!':quit?'Rückzug':'Die Basis ist gefallen'}</h2>
     <p class="mut">${win?`Alle ${B.maxW} Wellen abgewehrt${B.hurt?'':' – ohne einen einzigen Treffer'}.`:`Du hast ${B.wave-(B.waveOn?1:0)} von ${B.maxW} Wellen geschafft.`} ${B.kills} Gegner besiegt.</p>
-    <p style="font-size:24px;font-weight:800"><span class="coin"></span> +${coins} Münzen</p>
+    <p style="font-size:24px;font-weight:800"><span class="dia"></span> +${coins} Diamanten</p>
     ${win?'':'<p class="mut">Tipp: Öffne Kisten für stärkere Soldaten und baue früh Upgrades.</p>'}
     <div class="row">${win?`<button class="primary" data-act="lv" data-lv="${lv+1}">Level ${lv+1}</button>`:`<button class="primary" data-act="lv" data-lv="${lv}">Nochmal</button>`}<button data-act="crates">Kisten öffnen</button><button data-act="home">Zur Basis</button></div>`)},quit?300:1500);
 }
@@ -1455,8 +1456,8 @@ function endEndless(quit){
   b.banner={s:rec?'Neuer Rekord!':quit?'Runde beendet':'Basis gefallen',sub:`${done} Wellen überlebt`,life:2,max:2,boss:!rec&&!quit};
   setTimeout(()=>{if(B!==b)return;refreshTop();bump();modal(`<h2>${rec?'Neuer Rekord!':quit?'Runde beendet':'Die Basis ist gefallen'}</h2>
     <p style="font-size:44px;font-family:'Black Ops One',Impact,sans-serif;margin:6px 0;line-height:1">${done}</p><p class="mut" style="margin-top:0">Wellen überlebt auf ${b.map.n} · ${b.kills} Gegner besiegt</p>
-    <p class="mut">${rec?(old?`Alter Rekord: ${old} Wellen.`:'Dein erster Rekord auf dieser Karte.')+(done>=5?' Rekord-Bonus: +50 Münzen.':''):`Rekord auf dieser Karte: ${old} Wellen.`}</p>
-    <p style="font-size:24px;font-weight:800"><span class="coin"></span> +${coins} Münzen</p>
+    <p class="mut">${rec?(old?`Alter Rekord: ${old} Wellen.`:'Dein erster Rekord auf dieser Karte.')+(done>=5?' Rekord-Bonus: +50 Diamanten.':''):`Rekord auf dieser Karte: ${old} Wellen.`}</p>
+    <p style="font-size:24px;font-weight:800"><span class="dia"></span> +${coins} Diamanten</p>
     <div class="row"><button class="primary" data-act="endless" data-m="${j}">Nochmal</button><button data-act="crates">Kisten öffnen</button><button data-act="home">Zur Basis</button></div>`)},quit?400:1600);
 }
 /* ---------- story (roguelike campaign with route choices) ---------- */
@@ -1583,8 +1584,8 @@ function finishRun(win){
   if(win){S.story.wins++;if(r.rank>=(S.story.rank||1)&&r.rank<5){S.story.rank=r.rank+1;unlock=`Neuer Rang freigeschaltet: Rang ${r.rank+1}!`}}
   S.run=null;save();refreshTop();bump();
   const sum=`<p class="mut">${r.cleared} Gefechte · ${r.elites} Elite · ${r.events} Ereignisse · Rang ${r.rank}</p>`;
-  modal(win?`<h2>Feldzug gewonnen!</h2><p>General Sand ist besiegt, das Haus ist sicher. Die grüne Armee feiert!</p>${sum}<p style="font-size:24px;font-weight:800"><span class="coin"></span> +${coins} Münzen</p>${unlock?`<p style="font-weight:800;color:var(--red)">${unlock}</p>`:''}<p class="mut">Siegprämie: eine kostenlose Goldkiste.</p><div class="row"><button class="gold" data-act="freegold">Goldkiste öffnen</button></div>`
-   :`<h2>Feldzug gescheitert</h2><p class="mut">Du bist bis Etappe ${reached+1} von ${STEPS} gekommen.</p>${sum}<p style="font-size:24px;font-weight:800"><span class="coin"></span> +${coins} Münzen</p><p class="mut">Tipp: Lazarette und Ereignisse helfen, Leben zu sparen. Elite-Gefechte bringen die besten Belohnungen.</p><div class="row"><button class="primary" data-act="newrun">Neuer Feldzug</button><button data-act="home">Zur Basis</button></div>`);
+  modal(win?`<h2>Feldzug gewonnen!</h2><p>General Sand ist besiegt, das Haus ist sicher. Die grüne Armee feiert!</p>${sum}<p style="font-size:24px;font-weight:800"><span class="dia"></span> +${coins} Diamanten</p>${unlock?`<p style="font-weight:800;color:var(--red)">${unlock}</p>`:''}<p class="mut">Siegprämie: eine kostenlose Goldkiste.</p><div class="row"><button class="gold" data-act="freegold">Goldkiste öffnen</button></div>`
+   :`<h2>Feldzug gescheitert</h2><p class="mut">Du bist bis Etappe ${reached+1} von ${STEPS} gekommen.</p>${sum}<p style="font-size:24px;font-weight:800"><span class="dia"></span> +${coins} Diamanten</p><p class="mut">Tipp: Lazarette und Ereignisse helfen, Leben zu sparen. Elite-Gefechte bringen die besten Belohnungen.</p><div class="row"><button class="primary" data-act="newrun">Neuer Feldzug</button><button data-act="home">Zur Basis</button></div>`);
 }
 function offerCard(o,i,price,sold){
   const btn=price!=null?`<span class="price${sold?' sold':''}">${sold?'Gekauft':`<span class="coin" style="width:13px;height:13px"></span> ${price} Taler`}</span>`:'';
@@ -1605,7 +1606,7 @@ function renderStory(){
   if(!r){const mx=S.story.rank||1;el.innerHTML=`<div class="sthero card"><h1>Feldzug gegen General Sand</h1>
     <p>General Sand und seine beige Armee wollen das ganze Haus erobern. Führe die grüne Truppe in 11 Etappen und 3 Akten vom Kinderzimmer bis in den Garten.</p>
     <p>An jeder Etappe wählst du deinen Weg: Gefechte, Elite-Gefechte mit Wetter, Ereignisse, Nachschublager oder Lazarett. Unterwegs sammelst du Kameraden, Beförderungen, Orden und Taler. Deine 20 Leben gelten für den ganzen Feldzug. Bosse: Boss-Panzer, Oberst Kies und General Sand.</p>
-    <p><b>Belohnung:</b> 30 Münzen pro Gefecht, 20 extra pro Elite. Sieg: 400 Münzen und eine Goldkiste. Jeder Sieg schaltet einen höheren Rang frei: stärkere Gegner, mehr Münzen.</p>
+    <p><b>Belohnung:</b> 30 Diamanten pro Gefecht, 20 extra pro Elite. Sieg: 400 Diamanten und eine Goldkiste. Jeder Sieg schaltet einen höheren Rang frei: stärkere Gegner, mehr Diamanten.</p>
     <div class="row"><div class="seg" id="rankseg">${[1,2,3,4,5].map(i=>`<button data-rank="${i}" class="${i===Math.min(mx,STORYRANK||mx)?'on':''}" ${i>mx?'disabled':''}>Rang ${i}</button>`).join('')}</div>
       <button class="gold big" data-sa="new">Feldzug starten</button></div>
     <p style="font-size:14px">Bester Feldzug: Etappe ${Math.min(S.story.best||0,STEPS)} von ${STEPS} · Siege: ${S.story.wins}${mx>1?` · höchster Rang: ${mx}`:''}</p></div>
@@ -1622,7 +1623,7 @@ function renderStory(){
   el.innerHTML=`<div class="sthero card">${head}<div class="ststats">${stats}</div></div>${body}${routeHTML(r)}
     <div class="cols"><div class="card"><h2>Deine Truppe · ${r.units.length}/${LMAX}</h2><div class="troop">${r.units.map(k=>`<div><canvas data-p="${k}" width="112" height="112"></canvas>${U[k].n}${r.promo[k]?`<span style="color:var(--red)">${'▲'.repeat(r.promo[k])}</span>`:''}</div>`).join('')}</div></div>
     <div class="card"><h2>Orden</h2><div class="perks">${r.perks.length?r.perks.map(p=>`<div><span class="medal">${PERKS[p].n[0]}</span><span><b>${PERKS[p].n}</b><br><span class="mut">${PERKS[p].d}</span></span></div>`).join(''):'<p class="mut">Noch keine Orden. Du bekommst sie von Bossen, Elite-Gefechten, Ereignissen und im Nachschublager.</p>'}</div></div></div>
-    <p style="margin-top:14px"><button data-sa="abort">Feldzug abbrechen</button> <span class="mut">Du bekommst die Münzen für bereits geschaffte Gefechte.</span></p>`;
+    <p style="margin-top:14px"><button data-sa="abort">Feldzug abbrechen</button> <span class="mut">Du bekommst die Diamanten für bereits geschaffte Gefechte.</span></p>`;
   el.querySelectorAll('canvas[data-map]').forEach(c=>{const g=c.getContext('2d'),m=MAPS[c.dataset.map],sh=Math.min(600,960*c.height/c.width),sy=(600-sh)/2;g.drawImage(m.bg,0,sy*2,1920,sh*2,0,0,c.width,c.height)});portraits(el);
 }
 let STORYRANK=0;
@@ -1646,7 +1647,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.2.1',UPDATE_URL='';
+const APPVER='1.2.2',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -1707,7 +1708,7 @@ function renderPrep(){
   const has=f=>L.some(f),air=has(k=>U[k].air),spl=has(k=>U[k].splash||k==='flame'),prc=has(k=>U[k].pierce),now=has(k=>U[k].cost<=cash&&!['radio','cmdr'].includes(k));
   const chk=(ok,a,b)=>`<div class="chk${ok?'':' no'}"><span class="dot">${ok?'✓':'!'}</span>${ok?a:b}</div>`;
   const own=ORDER.filter(k=>S.owned[k]);
-  $('prep').innerHTML=`<div class="phead"><div><h1>Einsatz vorbereiten</h1><p>${en?`Endlosmodus · ${m.n} · Rekord ${S.best[PREP.em]||0} Wellen`:`Level ${PREP.lv} · ${m.n} · ${MAXW} Wellen · Sieg bringt ${reward(PREP.lv)}+ Münzen`}</p></div>
+  $('prep').innerHTML=`<div class="phead"><div><h1>Einsatz vorbereiten</h1><p>${en?`Endlosmodus · ${m.n} · Rekord ${S.best[PREP.em]||0} Wellen`:`Level ${PREP.lv} · ${m.n} · ${MAXW} Wellen · Sieg bringt ${reward(PREP.lv)}+ Diamanten`}</p></div>
     <div class="seg" id="ltabs">${S.loads.map((l,i)=>`<button data-li="${i}" class="${i===S.li?'on':''}">${l.n} · ${l.u.length}</button>`).join('')}</div></div>
   <div class="prep stag">
     <div class="card"><canvas class="map" width="640" height="400"></canvas>
@@ -1771,7 +1772,7 @@ function renderModes(){
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m==='story'){show('story');return}S.pmode=m;save();renderModes();const t=m==='level'?$('pm-level'):$('endless');t.classList.remove('anim');void t.offsetWidth;t.classList.add('anim');t.style.animation='vin .35s both';setTimeout(()=>t.style.animation='',400)});
 function renderPlay(){renderModes();
   if(S.lv>S.maxLv)S.lv=S.maxLv;const lv=S.lv,m=mapOf(lv);
-  $('pt').textContent=`Level ${lv} · ${m.n}`;$('pd').textContent=`${MAXW} Wellen${m.path2?' · 2 Wege':''} · Boss in Welle 5 und ${MAXW} · Sieg bringt ${reward(lv)}+ Münzen`;
+  $('pt').textContent=`Level ${lv} · ${m.n}`;$('pd').textContent=`${MAXW} Wellen${m.path2?' · 2 Wege':''} · Boss in Welle 5 und ${MAXW} · Sieg bringt ${reward(lv)}+ Diamanten`;
   const p=$('pv').getContext('2d');p.drawImage(m.bg,0,0,960,600);
   const ks=ORDER.filter(k=>S.owned[k]),spots=[],rnd=rng(m.seed+lv);
   for(let n=0;n<400&&spots.length<5;n++){const x=60+rnd()*780,y=50+rnd()*500,dp=distPath(m,x,y);
@@ -1780,9 +1781,9 @@ function renderPlay(){renderModes();
   const pk=['grunt','medic','heavy','grunt','heli'];for(let i=0;i<5;i++){const q=posAt(m,90+i*55);drawUnit(p,pk[i],q.x,q.y,q.a,'e',0,1.15)}
   fort(p,m);
   const from=Math.max(1,S.maxLv-5),to=S.maxLv+1;let h='';
-  for(let i=from;i<=to;i++){const lock=i>S.maxLv,mm=mapOf(i);h+=`<button class="lv card${i===lv?' on':''}" data-lv="${i}" ${lock?'disabled':''}><canvas data-map="${(i-1)%MAPS.length}" width="160" height="100"></canvas><span><b>Level ${i}${i<S.maxLv?' ✓':''}</b><small>${lock?'Gewinne das Level davor':`${mm.n} · ${reward(i)} Münzen`}</small></span></button>`}
+  for(let i=from;i<=to;i++){const lock=i>S.maxLv,mm=mapOf(i);h+=`<button class="lv card${i===lv?' on':''}" data-lv="${i}" ${lock?'disabled':''}><canvas data-map="${(i-1)%MAPS.length}" width="160" height="100"></canvas><span><b>Level ${i}${i<S.maxLv?' ✓':''}</b><small>${lock?'Gewinne das Level davor':`${mm.n} · ${reward(i)} Diamanten`}</small></span></button>`}
   const ok=S.maxLv>=2,em=Math.min(S.emap||0,Math.max(0,S.maxLv-2));S.emap=em;
-  $('endless').innerHTML=`<div class="top"><div><h2>Endlosmodus</h2><p>${ok?'Unendlich viele Wellen, jede härter. Alle 5 Wellen kommen Bosse. Münzen gibt es für jede überlebte Welle, plus Bonus für neue Rekorde.':'Gewinne Level 1, um den Endlosmodus freizuschalten.'}</p></div>
+  $('endless').innerHTML=`<div class="top"><div><h2>Endlosmodus</h2><p>${ok?'Unendlich viele Wellen, jede härter. Alle 5 Wellen kommen Bosse. Diamanten gibt es für jede überlebte Welle, plus Bonus für neue Rekorde.':'Gewinne Level 1, um den Endlosmodus freizuschalten.'}</p></div>
     ${ok?`<button class="gold big" id="b-endless">Endlos starten · ${MAPS[em].n}</button>`:''}</div>
     <div class="emaps stag">${MAPS.map((mm,j)=>{const un=ok&&j<S.maxLv-1;return`<button class="emap${un&&j===em?' on':''}" data-em="${j}" ${un?'':'disabled'}><canvas data-map="${j}" width="192" height="120"></canvas><b>${mm.n}</b><small>${un?(S.best[j]?`Rekord: ${S.best[j]} Wellen`:'Noch kein Rekord'):'Gesperrt'}</small></button>`}).join('')}</div>`;
   $('endless').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,192,120));
@@ -1796,7 +1797,7 @@ $('endless').addEventListener('click',e=>{const m=e.target.closest('.emap');if(m
 function renderCrates(){$('ccoins').textContent=fmt(S.coins);
   $('crates').innerHTML=CRATES.map((c,i)=>`<div class="cc card"><div class="crate ${c.id}"></div><h2 style="text-align:center">${c.n}</h2>
     <div class="odds">${Object.entries(c.odds).map(([r,p])=>`<div class="odd" style="--rc:${RAR[r].c}"><span>${RAR[r].n}</span><span class="tr"><i style="width:${p}%"></i></span><b>${p} %</b></div>`).join('')}</div>
-    <button class="primary" data-c="${i}" ${S.coins<c.cost?'disabled':''}><span class="coin"></span> ${c.cost} · Öffnen</button></div>`).join('');
+    <button class="primary" data-c="${i}" ${S.coins<c.cost?'disabled':''}><span class="dia"></span> ${c.cost} · Öffnen</button></div>`).join('');
 }
 $('loadout').addEventListener('click',e=>{const t=e.target.closest('[data-li]');if(t){S.li=+t.dataset.li;save();renderArmy();return}const b=e.target.closest('[data-eq]');if(!b||b.disabled)return;const i=S.load.indexOf(b.dataset.eq);if(i>=0){S.load.splice(i,1);save();renderArmy();sfx('sell')}});
 $('army').addEventListener('click',e=>{const b=e.target.closest('[data-eq]');if(!b||b.disabled)return;const k=b.dataset.eq,i=S.load.indexOf(k);
@@ -1806,11 +1807,11 @@ function roll(o){let r=Math.random()*100;for(const[k,p]of Object.entries(o)){if(
 function openCrate(i,free){
   const c=CRATES[i];if(!free){if(S.coins<c.cost)return;S.coins-=c.cost}S.stats.crates++;
   const rar=roll(c.odds),pool=ORDER.filter(k=>U[k].r===rar),k=pool[Math.random()*pool.length|0],had=S.owned[k]||0;let res;
-  if(!had){S.owned[k]=1;res='Neu freigeschaltet!';if(S.load.length<LMAX){S.load.push(k);res+=' Automatisch ausgerüstet.'}else res+=' Rüste ihn unter „Armee“ aus.'}else if(had<5){S.owned[k]=had+1;res=`Duplikat · jetzt ${had+1} Sterne (+12 % Schaden)`}else{const ref=Math.round(c.cost*.4);S.coins+=ref;res=`Schon 5 Sterne · +${ref} Münzen zurück`}
+  if(!had){S.owned[k]=1;res='Neu freigeschaltet!';if(S.load.length<LMAX){S.load.push(k);res+=' Automatisch ausgerüstet.'}else res+=' Rüste ihn unter „Armee“ aus.'}else if(had<5){S.owned[k]=had+1;res=`Duplikat · jetzt ${had+1} Sterne (+12 % Schaden)`}else{const ref=Math.round(c.cost*.4);S.coins+=ref;res=`Schon 5 Sterne · +${ref} Diamanten zurück`}
   save();refreshTop();renderCrates();
   modal(`<div class="crate ${c.id} shake" id="ocr"></div><p class="mut">${c.n} wird geöffnet…</p>`);
   const slow=RM?200:1100;if(!RM){[0,260,480,660,800,920].forEach(d=>setTimeout(()=>sfx('knock'),d));setTimeout(()=>{const o=$('ocr');if(o)o.classList.add('hard')},600);setTimeout(()=>{const o=$('ocr');if(o){o.classList.remove('shake','hard');o.classList.add('flashout')}},850)}
-  setTimeout(()=>{sfx('reveal',rar);if(res.includes('Münzen'))setTimeout(bump,500);modal(`<div class="rv" style="--rc:${RAR[rar].c}"><canvas data-p="${k}" width="240" height="240"></canvas><div><span class="chip">${RAR[rar].n}</span></div><h2 style="margin-top:8px">${U[k].n}</h2><p class="stars">${'★'.repeat(S.owned[k])}</p><p>${res}</p><p class="mut" style="font-size:14px">${U[k].desc}</p></div>
+  setTimeout(()=>{sfx('reveal',rar);if(res.includes('Diamanten'))setTimeout(bump,500);modal(`<div class="rv" style="--rc:${RAR[rar].c}"><canvas data-p="${k}" width="240" height="240"></canvas><div><span class="chip">${RAR[rar].n}</span></div><h2 style="margin-top:8px">${U[k].n}</h2><p class="stars">${'★'.repeat(S.owned[k])}</p><p>${res}</p><p class="mut" style="font-size:14px">${U[k].desc}</p></div>
     <div class="row"><button data-act="close">Super</button>${S.coins>=c.cost?`<button class="primary" data-act="again" data-c="${i}">Noch eine · ${c.cost}</button>`:''}</div>`);portraits($('mbox'))},slow);
 }
 let AF='all';
@@ -1830,10 +1831,10 @@ function renderArmy(){
 }
 function qinfo(q){const tier=S.qt[q.id]||0,base=S.qb[q.id]||0,need=Math.ceil(q.base*Math.pow(1.6,tier)),rw=Math.round(q.rw*Math.pow(1.35,tier)/5)*5;return{tier,need,rw,prog:Math.min(need,(S.stats[q.id]||0)-base)}}
 function renderQuests(){
-  const rdy=QUESTS.filter(q=>{const i=qinfo(q);return i.prog>=i.need}).length;$('qready').innerHTML=rdy?`<span class="coin"></span><b>${rdy}</b> bereit zum Abholen`:'Keine Belohnung offen';
+  const rdy=QUESTS.filter(q=>{const i=qinfo(q);return i.prog>=i.need}).length;$('qready').innerHTML=rdy?`<span class="dia"></span><b>${rdy}</b> bereit zum Abholen`:'Keine Belohnung offen';
   $('quests').innerHTML=QUESTS.map(q=>{const i=qinfo(q),done=i.prog>=i.need;return`<div class="q card${done?' ready':''}"><div><b>${q.t(i.need)}</b> <span class="mut">· Stufe ${i.tier+1}</span>
     <div class="pb" style="margin-top:8px"><i style="width:${i.prog/i.need*100}%"></i></div><small class="mut">${fmt(i.prog)} / ${fmt(i.need)}</small></div>
-    <button class="${done?'gold':''}" data-q="${q.id}" ${done?'':'disabled'}><span class="coin"></span> ${i.rw}${done?' · Abholen':''}</button></div>`}).join('');
+    <button class="${done?'gold':''}" data-q="${q.id}" ${done?'':'disabled'}><span class="dia"></span> ${i.rw}${done?' · Abholen':''}</button></div>`}).join('');
 }
 $('quests').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUESTS.find(x=>x.id===b.dataset.q),i=qinfo(q);if(i.prog<i.need)return;
   S.coins+=i.rw;S.qt[q.id]=i.tier+1;S.qb[q.id]=S.stats[q.id];save();refreshTop();renderQuests();bump()});
