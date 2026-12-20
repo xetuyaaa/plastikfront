@@ -1,0 +1,40 @@
+PLASTIKFRONT – Spielzeug-Tower-Defense
+======================================
+
+STARTEN
+
+Windows (10 oder 11):
+  1. Die ZIP-Datei zuerst ENTPACKEN (Rechtsklick > "Alle extrahieren").
+     Direkt aus der ZIP heraus funktioniert es nicht.
+  2. Doppelklick auf "Plastikfront-win_x64.exe".
+  3. Falls Windows "Der Computer wurde durch Windows geschützt" anzeigt:
+     auf "Weitere Informationen" und dann "Trotzdem ausführen" klicken.
+     Das kommt, weil das Spiel nicht von einer Firma signiert ist.
+  Die Dateien "Plastikfront-win_x64.exe" und "resources.neu" müssen
+  immer im selben Ordner bleiben.
+
+Mac:
+  Entpacken, dann Rechtsklick auf "Plastikfront-mac_universal" > Öffnen.
+  Falls es nicht startet: im Terminal im Ordner ausführen
+    chmod +x Plastikfront-mac_universal
+    xattr -cr .
+
+Linux:
+  chmod +x Plastikfront-linux_x64 && ./Plastikfront-linux_x64
+  (braucht WebKitGTK, z. B. Paket libwebkit2gtk-4.1)
+
+Ohne Installation:
+  "Plastikfront-Browser.html" einfach im Browser öffnen (Chrome, Edge,
+  Firefox). Funktioniert auch offline.
+
+SPIELSTAND
+
+  - Wird automatisch gespeichert (im Ordner ".storage" neben dem Programm
+    bzw. im Browser).
+  - Oben rechts auf das Disketten-Symbol klicken:
+      * "Als Datei speichern" – Sicherung als .json-Datei
+      * "Spielstand-Datei laden" – Sicherung wieder einspielen
+      * "Spielstand-Code kopieren" – Text-Code, den du z. B. per Chat
+        auf ein anderes Gerät schicken und dort mit "Code laden" einfügst.
+
+Viel Spaß!

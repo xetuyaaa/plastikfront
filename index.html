@@ -392,6 +392,16 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 .rv canvas{width:120px;height:120px}
 @keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1)}}
 @media(max-width:600px){.logo{font-size:22px}.tools{gap:4px}.ibtn{min-width:40px;padding:0 8px}.coins{padding:0 10px;font-size:16px}header .in{padding:8px 12px}main{padding:16px 12px 40px}.hud{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;padding:6px}.hud .stat{grid-column:span 4;padding:4px 9px;min-height:40px}.hud .stat>.i,.hud .stat>.coin{display:none}.wavebar{display:none}.hud .sp{display:none}.hud button{grid-column:span 4;min-height:42px;padding:0 8px}.hud #b-wave{grid-column:1/-1}.logo{font-size:20px}.ibtn{min-width:38px;padding:0 7px}#toast{white-space:normal;text-align:center;width:max-content;max-width:90%}}
+.lbl{display:grid;gap:8px}
+.lbr{display:grid;grid-template-columns:48px 40px 1fr auto;align-items:center;gap:12px;padding:10px 16px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.lbr.me{border-color:var(--army2);background:linear-gradient(90deg,color-mix(in srgb,var(--army2) 18%,var(--card)),var(--card))}
+.lbr .pl{font-family:'Black Ops One',Impact,sans-serif;font-size:22px;text-align:center;color:var(--mut)}
+.lbr .md{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:auto;color:#2a1d05;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.lbr .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px}
+.lbr .nm{min-width:0}.lbr .nm b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbr .nm small{color:var(--mut);font-size:13px}
+.lbr .vl{text-align:right;font-family:'Black Ops One',Impact,sans-serif;font-size:24px;line-height:1}.lbr .vl small{display:block;font-family:inherit;font-size:12px;color:var(--mut);font-weight:600}
+#lbmaps{margin:0 0 14px}#lbmaps .seg{display:inline-flex}
+.lbnote{padding:14px 18px;margin:0 0 14px;color:var(--mut)}
 @media(prefers-reduced-motion:reduce){.cbox,.copen *{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#toast.show{opacity:1}}
 </style>
@@ -405,6 +415,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
     <button data-v="crates"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Kisten</span></button>
     <button data-v="army"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15a8 8 0 0 1 16 0zM2 15h20M8 15v3h8v-3"/></svg><span>Armee</span></button>
     <button data-v="quests"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4M5 3h14v18H5z"/></svg><span>Quests</span><span id="qdot"></span></button>
+    <button data-v="lb" id="navlb" hidden><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg><span>Bestenliste</span></button>
   </nav>
   <div class="tools">
     <div class="coins" id="coinbox" title="Diamanten"><span class="dia"></span><span id="coins">0</span></div>
@@ -475,6 +486,14 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
   <section id="v-quests" hidden>
     <div class="phead"><div><h1>Quests</h1><p>Abgeschlossene Quests bringen Diamanten und starten danach eine schwerere Stufe.</p></div><div class="pmeta" id="qready"></div></div>
     <div class="ql stag" id="quests"></div>
+  </section>
+
+  <section id="v-lb" hidden>
+    <div class="phead"><div><h1>Bestenliste</h1><p>Alle, die dieses Spiel öffnen, sehen hier dieselbe Liste. Deine Bestwerte werden automatisch eingetragen.</p></div>
+      <div class="seg" id="lbtabs"><button data-lb="endless" class="on">Endlos</button><button data-lb="story">Feldzug</button><button data-lb="level">Level</button><button data-lb="kills">Gegner</button></div></div>
+    <div id="lbmaps"></div>
+    <div id="lbnote"></div>
+    <div class="lbl stag" id="lblist"></div>
   </section>
 </main>
 <div id="modal" hidden><div class="box" id="mbox"></div></div>
@@ -611,7 +630,7 @@ function load(d){let s=d&&d.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))
   b.li=Math.max(0,Math.min(2,b.li|0));if(!b.loads[b.li].u.length&&b.li===0)b.loads[0].u=['rifle'];
   delete b.load;Object.defineProperty(b,'load',{configurable:true,enumerable:false,get(){return this.loads[this.li].u},set(v){this.loads[this.li].u=v}});
   return b}
-function save(){const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
+function save(){pushLB();const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
 const fmt=n=>Math.floor(n).toLocaleString('de-DE');
 const reward=lv=>80+40*lv;
 const mapOf=lv=>MAPS[(lv-1)%MAPS.length];
@@ -1730,10 +1749,10 @@ function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   requestAnimationFrame(frame)}
 
 /* ---------- lobby screens ---------- */
-function show(v){view=v;for(const s of['play','battle','prep','story','crates','army','quests'])$('v-'+s).hidden=s!==v;
+function show(v){view=v;for(const s of['play','battle','prep','story','crates','army','quests','lb'])$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='prep'?'play':v)));movePill();
   const sec=$('v-'+v);sec.classList.remove('anim');void sec.offsetWidth;sec.classList.add('anim');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('anim'),2200);
-  if(v==='play')renderPlay();if(v==='crates')renderCrates();if(v==='army')renderArmy();if(v==='quests')renderQuests();if(v==='story')renderStory();if(v==='prep')renderPrep();scrollTo(0,0)}
+  if(v==='play')renderPlay();if(v==='crates')renderCrates();if(v==='army')renderArmy();if(v==='quests')renderQuests();if(v==='story')renderStory();if(v==='prep')renderPrep();if(v==='lb')renderLB();scrollTo(0,0)}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!B)show(b.dataset.v)});
 function movePill(){const b=document.querySelector('#nav button.on'),p=$('navpill');if(!b||!b.offsetWidth)return;p.style.width=b.offsetWidth+'px';p.style.transform=`translateX(${b.offsetLeft-4}px)`}
 try{new ResizeObserver(movePill).observe($('nav'))}catch(e){}
@@ -1865,11 +1884,57 @@ $('modal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(a==='home'){leaveBattle();show('play')}
   if(a==='crates'){leaveBattle();show('crates')}});
 
+
+/* ---------- leaderboard (artifact only) ---------- */
+let LDB=null,LUSR=null,LUID=null,LROWS=null,LERR='',LCAN=null,LMINE=null,LLAST='',LT=0,LBUSY=false,LTAB='endless',LMAP=-1;
+const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const num=v=>Number.isFinite(+v)?Math.max(0,Math.floor(+v)):0;
+function myLB(){const e={};MAPS.forEach((m,j)=>{const v=S.best?.[j]|0;if(v>0)e[j]=v});
+  return{endless:e,endlessMax:Math.max(0,...Object.values(e)),storyWins:S.story?.wins|0,storyBest:Math.min(S.story?.best|0,STEPS),storyRank:S.story?.rank|0,levels:Math.max(0,(S.maxLv|0)-1),kills:S.stats?.kills|0}}
+function mergeLB(a,b){if(!b)return a;const e={...a.endless};for(const k in(b.endless||{}))e[k]=Math.max(e[k]|0,num(b.endless[k]));
+  const o={endless:e,endlessMax:Math.max(0,...Object.values(e))};for(const k of['storyWins','storyBest','storyRank','levels','kills'])o[k]=Math.max(a[k]|0,num(b[k]));return o}
+function pushLB(){if(!LDB||!LUID||LMINE===undefined||LCAN===false)return;clearTimeout(LT);LT=setTimeout(writeLB,2500)}
+async function writeLB(){if(LBUSY){pushLB();return}const d=mergeLB(myLB(),LMINE);const j=JSON.stringify(d);if(j===LLAST)return;
+  if(!d.levels&&!d.endlessMax&&!d.storyBest&&!d.kills)return;
+  LBUSY=true;try{await LDB.doc('scores/'+LUID).set(d);LLAST=j;LMINE=d}catch(e){LERR='Dein Ergebnis konnte nicht eingetragen werden. Du hast hier vielleicht nur Leserechte.';LCAN=false;if(view==='lb')renderLB()}LBUSY=false}
+async function initLB(){try{
+  const db=await window.claude?.use?.('db');if(!db)return;LDB=db;
+  LUSR=await window.claude.use('user');LUID=LUSR?await LUSR.id():null;try{LCAN=LUSR?await LUSR.can('data.write'):null}catch(e){}
+  $('navlb').hidden=false;movePill();LMINE=undefined;
+  const to=setTimeout(()=>{if(!LROWS){LERR='Die Bestenliste lädt gerade nicht. Versuch es später noch einmal.';if(view==='lb')renderLB()}},10000);
+  db.collection('scores').onSnapshot(snap=>{clearTimeout(to);LERR=LERR.startsWith('Die Bestenliste lädt')?'':LERR;
+    LROWS=snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(LMINE===undefined&&!snap.metadata?.fromCache){const m=LROWS.find(r=>r.id===LUID);LMINE=m||null;LLAST=m?JSON.stringify(mergeLB({endless:{}},m)):'';pushLB()}
+    if(view==='lb')renderLB()},err=>{clearTimeout(to);LERR='Die Bestenliste konnte nicht geladen werden.';if(view==='lb')renderLB()});
+}catch(e){}}
+function lbVal(r){if(LTAB==='endless')return LMAP<0?num(r.endlessMax):num(r.endless?.[LMAP]);if(LTAB==='story')return num(r.storyWins)*100+num(r.storyBest);if(LTAB==='level')return num(r.levels);return num(r.kills)}
+function lbShow(r){if(LTAB==='endless'){const v=lbVal(r);return[v,v===1?'Welle':'Wellen']}
+  if(LTAB==='story'){const w=num(r.storyWins);return w?[w,(w===1?'Sieg':'Siege')+(num(r.storyRank)>1?' · Rang '+Math.min(num(r.storyRank),5):'')]:[num(r.storyBest)+'/'+STEPS,'Etappen']}
+  if(LTAB==='level')return[num(r.levels),'Level'];return[fmt(num(r.kills)),'Gegner']}
+async function renderLB(){
+  document.querySelectorAll('#lbtabs button').forEach(b=>b.classList.toggle('on',b.dataset.lb===LTAB));
+  $('lbmaps').innerHTML=LTAB==='endless'?`<div class="seg">${[['-1','Alle Karten'],...MAPS.map((m,j)=>[j,m.n])].map(([j,n])=>`<button data-lbm="${j}" class="${+j===LMAP?'on':''}">${n}</button>`).join('')}</div>`:'';
+  const note=LERR||(LCAN===false?'Du kannst die Bestenliste ansehen, aber nicht eintragen. Bitte den Besitzer, dich als Bearbeiter hinzuzufügen.':'');
+  $('lbnote').innerHTML=note?`<div class="card lbnote">${escH(note)}</div>`:'';
+  const el=$('lblist');
+  if(!LROWS){el.innerHTML=LERR?'':`<div class="card lbnote">Bestenliste wird geladen …</div>`;return}
+  const rows=LROWS.map(r=>({r,v:lbVal(r)})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,50);
+  if(!rows.length){el.innerHTML=`<div class="card lbnote">Hier steht noch niemand. Spiel eine Runde, dann bist du der Erste!</div>`;return}
+  let ps={};try{ps=LUSR?await LUSR.profiles(rows.map(x=>x.r.id)):{}}catch(e){}
+  const MC=['#ffd75a','#d9dee6','#e0995a'],AC=['#57812f','#2f6f9c','#9c4a2f','#7a4fa0','#a07b1f','#2f8c7a','#b0475f'];
+  let place=0,prev=null;
+  el.innerHTML=rows.map((x,i)=>{if(x.v!==prev){place=i+1;prev=x.v}const me=x.r.id===LUID,nm=ps?.[x.r.id]?.name||'Spieler',[v,u]=lbShow(x.r);
+    const h=[...x.r.id].reduce((a,c)=>a+c.charCodeAt(0),0);
+    return`<div class="lbr${me?' me':''}"><div class="pl">${place<=3?`<span class="md" style="background:${MC[place-1]}">${place}</span>`:place}</div><div class="av" style="background:${AC[h%AC.length]}">${escH((nm[0]||'?').toUpperCase())}</div><div class="nm"><b>${escH(nm)}${me?' (du)':''}</b><small>${num(x.r.levels)} Level · ${fmt(num(x.r.kills))} Gegner</small></div><div class="vl">${escH(v)}<small>${escH(u)}</small></div></div>`}).join('')}
+$('lbtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LTAB=b.dataset.lb;sfx('click');renderLB()});
+$('lbmaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LMAP=+b.dataset.lbm;sfx('click');renderLB()});
+
 /* ---------- boot ---------- */
 function start(d){
   S=load(d);MAPS.forEach(prep);
   window.claude?.hot?.snapshot?.(()=>({S}));
   applyTheme();refreshTop();muteIcon();show('play');requestAnimationFrame(frame);
+  if(!window.Neutralino)initLB();
   if(window.Neutralino){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
     try{Neutralino.init();Neutralino.events.on('windowClose',()=>Neutralino.app.exit());setTimeout(()=>checkUpdate(false),1800);
       if(!had)Neutralino.storage.getData('save').then(t=>{const o=JSON.parse(t);if(o&&o.owned){S=load({S:o});save();refreshTop();muteIcon();show('play')}}).catch(()=>{})}catch(e){}}

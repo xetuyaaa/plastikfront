@@ -1,10 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Kisten-Seite sauber ausgerichtet"
+      "Bestenliste in der Online-Version (Artifact)"
     ]
   }
 }
