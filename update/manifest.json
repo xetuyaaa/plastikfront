@@ -1,0 +1,12 @@
+{
+  "applicationId": "app.plastikfront.game",
+  "version": "1.1.0",
+  "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
+  "data": {
+    "notes": [
+      "Automatische Updates direkt im Spiel",
+      "Upgrade-Vorschau beim Verbessern-Knopf",
+      "Exotische Einheit: Blitz-Titan"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+build/plastikfront-app/bin/
+build/plastikfront-app/dist/
+build/plastikfront-app/resources/index.html
+build/plastikfront.html
+.storage/
