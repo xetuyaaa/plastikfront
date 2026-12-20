@@ -261,13 +261,15 @@ body.inb main{max-width:none;padding:12px 14px 16px}
 body.inb .hud{margin-bottom:10px}
 .bt{grid-template-columns:minmax(0,1fr) 270px}
 .stage{justify-self:center;width:100%}
+body:not(.fs){zoom:var(--ui,1)}
+body.fs .hud,body.fs .side,body.fs #modal,body.fs #toast{zoom:var(--ui,1)}
 body.fs{overflow:hidden}
 body.fs header{display:none}
 body.fs main{padding:0}
 body.fs #v-battle{position:fixed;inset:0;z-index:20;background:#0c0e08;animation:none!important}
 body.fs .bt{display:block;position:absolute;inset:0}
 body.fs .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;border-radius:0;box-shadow:none}
-body.fs .hud{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:21;width:max-content;max-width:calc(100vw - 12px);margin:0;background:rgba(20,22,14,.72);border-color:rgba(255,255,255,.1);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:4px 5px;border-radius:12px;;gap:5px}
+body.fs .hud{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:21;width:max-content;max-width:calc(100vw / var(--ui,1) - 12px);margin:0;background:rgba(20,22,14,.72);border-color:rgba(255,255,255,.1);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:4px 5px;border-radius:12px;;gap:5px}
 body.fs .hud .sp{display:none}
 body.fs .hud{display:flex;flex-wrap:wrap;justify-content:center;grid-template-columns:none}
 body.fs .hud .stat,body.fs .hud button{grid-column:auto}
@@ -277,7 +279,7 @@ body.fs .hud .stat b{font-size:17px}
 body.fs .hud .stat small{color:rgba(255,255,255,.6)}
 body.fs .hud .ghostb,body.fs .hud .sw{color:#fff;border-color:rgba(255,255,255,.18)}
 body.fs .hud button{min-height:38px;padding:0 11px}
-body.fs .side{position:absolute;bottom:6px;left:0;right:0;margin:0 auto;z-index:21;width:max-content;max-width:calc(100vw - 12px);display:block}
+body.fs .side{position:absolute;bottom:6px;left:0;right:0;margin:0 auto;z-index:21;width:max-content;max-width:calc(100vw / var(--ui,1) - 12px);display:block}
 body.fs .sidec{background:rgba(20,22,14,.72);color:#fff;border-color:rgba(255,255,255,.1);padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.35);border-radius:12px;}
 body.fs .sideh{display:none}
 body.fs .bar{display:flex;overflow-x:auto;gap:5px;padding:0}
@@ -287,7 +289,7 @@ body.fs .ub canvas{width:40px;height:40px}
 body.fs .ub small{background:rgba(255,255,255,.1)}
 body.fs .ub .k{color:rgba(255,255,255,.7);border-color:rgba(255,255,255,.3)}
 body.fs .ub.on{background:var(--army2)}
-body.fs #sel{position:fixed;right:14px;bottom:var(--selb,110px);width:290px;z-index:22;background:rgba(24,27,17,.94);color:#fff;border-color:rgba(255,255,255,.1)}
+body.fs #sel{position:fixed;right:14px;bottom:var(--selb,110px);width:290px;max-height:calc(100vh / var(--ui,1) - var(--selb,110px) - 64px);overflow-y:auto;z-index:22;background:rgba(24,27,17,.94);color:#fff;border-color:rgba(255,255,255,.1)}
 body.fs #sel .mut,body.fs #sel .hint{color:rgba(255,255,255,.7)}
 body.fs #sel .selst div{background:rgba(255,255,255,.08)}
 body.fs #sel.idle{display:none}
@@ -456,7 +458,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 #modal[hidden]{display:none}
 #modal.out{animation:fade .18s reverse both}
 @keyframes fade{from{opacity:0}}
-.box{background:var(--card);border-radius:22px;padding:24px;max-width:440px;width:100%;text-align:center;border:1.5px solid var(--line);box-shadow:var(--sh2);animation:boxin .35s cubic-bezier(.2,1.3,.4,1) both;max-height:calc(100vh - 32px);overflow:auto}
+.box{background:var(--card);border-radius:22px;padding:24px;max-width:440px;width:100%;text-align:center;border:1.5px solid var(--line);box-shadow:var(--sh2);animation:boxin .35s cubic-bezier(.2,1.3,.4,1) both;max-height:calc(100vh / var(--ui,1) - 32px);overflow:auto}
 #modal.out .box{animation:boxout .18s both}
 @keyframes boxin{from{opacity:0;transform:translateY(16px) scale(.94)}}@keyframes boxout{to{opacity:0;transform:scale(.96)}}
 .box .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
@@ -1530,6 +1532,9 @@ function sfx(n,arg){if(S.mute||!audio()||AC.state!=='running')return;const now=A
 function muteIcon(){$('mute').innerHTML=S.mute?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';$('mute').setAttribute('aria-label',S.mute?'Ton an':'Ton aus')}
 $('mute').onclick=()=>{S.mute=!S.mute;save();muteIcon();sfx('click')};
 const effTheme=()=>S.theme==='light'?'light':'dark';
+let UIZ=1;const UIS=[[.85,'Klein'],[1,'Normal'],[1.15,'Groß'],[1.3,'Sehr groß'],[1.5,'Riesig']];
+function applyUI(){const a=Math.max(1,Math.min(2.2,Math.min(innerWidth/1400,innerHeight/860)));UIZ=+(a*(S.uis||1)).toFixed(3);document.documentElement.style.setProperty('--ui',UIZ);if(B){fitStage();resize()}}
+addEventListener('resize',applyUI);
 function applyPerf(){document.body.classList.toggle('lowfx',!!S.perf);if(B)resize()}
 function applyTheme(){document.documentElement.setAttribute('data-mode',effTheme());const d=effTheme()==='dark';$('themebtn').innerHTML=ic(d?'sun':'moon');$('themebtn').setAttribute('aria-label',d?'Helles Design':'Dunkles Design')}
 $('themebtn').onclick=e=>{const go=()=>{S.theme=effTheme()==='dark'?'light':'dark';save();applyTheme()};if(!RM&&document.startViewTransition){const r=$('themebtn').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.documentElement;h.style.setProperty('--tx',x+'px');h.style.setProperty('--ty',y+'px');h.style.setProperty('--tr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');h.classList.add('thx');const t=document.startViewTransition(go);t.finished.finally(()=>h.classList.remove('thx'))}else go();sfx('click');const b=$('themebtn');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')};
@@ -1541,7 +1546,7 @@ function bump(){const c=$('coinbox');c.classList.remove('bump');void c.offsetWid
 const cv=$('cv'),ctx=cv.getContext('2d');let SC=1;
 function fitStage(){if(view!=='battle')return;const st=document.querySelector('.stage');if(!st)return;
   if(document.body.classList.contains('fs')){const sideH=document.querySelector('#v-battle .side').offsetHeight;st.style.width=Math.max(320,Math.min(innerWidth,innerHeight*1.6))+'px';document.body.style.setProperty('--selb',(sideH+14)+'px')}
-  else{const r=st.getBoundingClientRect(),top=r.top+scrollY,avH=innerHeight-top-16,bt=st.parentElement,side=bt.querySelector('.side'),two=getComputedStyle(bt).gridTemplateColumns.split(' ').length>1,avW=two?bt.clientWidth-side.offsetWidth-14:bt.clientWidth;st.style.width=Math.max(Math.min(avW,320),Math.min(avW,Math.max(420,avH*1.6)))+'px'}}
+  else{const r=st.getBoundingClientRect(),top=r.top+scrollY,avH=(innerHeight-top-16)/UIZ,bt=st.parentElement,side=bt.querySelector('.side'),two=getComputedStyle(bt).gridTemplateColumns.split(' ').length>1,avW=two?bt.clientWidth-side.offsetWidth-14:bt.clientWidth;st.style.width=Math.max(Math.min(avW,320),Math.min(avW,Math.max(420,avH*1.6)))+'px'}}
 addEventListener('resize',fitStage);
 function setFS(on,quiet){const was=document.body.classList.contains('fs');document.body.classList.toggle('fs',on);$('b-fs').innerHTML=ic(on?'shrink':'expand')+`<span>${on?'Fenster':'Vollbild'}</span>`;
   if(!quiet){S.fs=on;save()}
@@ -1549,7 +1554,7 @@ function setFS(on,quiet){const was=document.body.classList.contains('fs');docume
   if(was!==on){fitStage();setTimeout(fitStage,120);setTimeout(fitStage,400);if(on&&innerHeight>innerWidth)setTimeout(()=>toast('Tipp: Dreh dein Gerät quer für ein größeres Spielfeld'),300)}}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs')&&!window.Neutralino)setFS(false);else fitStage()});
 let RS=1;const APP=!!window.Neutralino,PXMAX=APP?4.2e6:2.4e6;
-function resize(){const w=cv.clientWidth||960,h=w*H/W;let d=Math.min(APP?2:1.5,devicePixelRatio||1)*RS*(S.perf?.75:1);if(w*h*d*d>PXMAX)d=Math.sqrt(PXMAX/(w*h));d=Math.max(.5,d);const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}SC=cv.width/W}
+function resize(){const w=cv.clientWidth||960,h=w*H/W;let d=Math.min(APP?2:1.5,devicePixelRatio||1)*RS*(S.perf?.75:1)*(document.body.classList.contains('fs')?1:UIZ);if(w*h*d*d>PXMAX)d=Math.sqrt(PXMAX/(w*h));d=Math.max(.5,d);const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}SC=cv.width/W}
 const PF={n:0,t:0,slow:0,good:0};
 function perfTick(dt){if(!B||B.over||document.hidden)return;PF.n++;PF.t+=dt;if(PF.n<90)return;const avg=PF.t/PF.n;PF.n=0;PF.t=0;
   if(avg>1/45&&RS>.55){RS=Math.max(.55,RS-.15);resize()}else if(avg<1/58&&RS<1&&++PF.good>=4){PF.good=0;RS=Math.min(1,RS+.15);resize()}}
@@ -2237,7 +2242,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.3.7',UPDATE_URL='';
+const APPVER='1.3.8',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -2259,6 +2264,7 @@ function saveMenu(msg){
     <textarea id="svcode" placeholder="Hier einen Spielstand-Code einfügen" aria-label="Spielstand-Code"></textarea>
     <button data-sv="paste">Code laden</button>
     <button data-sv="perf">Leistungsmodus: ${S.perf?'an':'aus'}</button>
+    <button data-sv="ui">UI-Größe: ${(UIS.find(x=>x[0]===(S.uis||1))||UIS[1])[1]}</button>
     <button data-sv="reset">Alles zurücksetzen</button>
     ${canUpdate()?`<button data-sv="upd">Nach Updates suchen (Version ${window.NL_APPVERSION||APPVER})</button>`:''}
   </div><div class="row"><button data-act="close">Schließen</button></div>`);
@@ -2287,6 +2293,7 @@ $('modal').addEventListener('click',e=>{const b=e.target.closest('[data-sv]');if
   if(a==='copy'){const c='PF1:'+b64e(saveObj());$('svcode').value=c;$('svcode').select();
     try{navigator.clipboard.writeText(c).then(()=>{b.textContent='Kopiert! Schick den Code an dich selbst.'},()=>{b.textContent='Code markiert – jetzt kopieren'})}catch(err){b.textContent='Code markiert – jetzt kopieren'}}
   if(a==='paste')importSave($('svcode').value);
+  if(a==='ui'){const i=UIS.findIndex(x=>x[0]===(S.uis||1));S.uis=UIS[(i+1)%UIS.length][0];save();applyUI();saveMenu('UI-Größe: '+UIS.find(x=>x[0]===S.uis)[1]+'. Auf großen Bildschirmen wächst die Oberfläche automatisch mit.');return}
   if(a==='perf'){S.perf=!S.perf;save();applyPerf();saveMenu(S.perf?'Leistungsmodus an: weniger Effekte, schnellere Grafik.':'Leistungsmodus aus.');return}
   if(a==='reset'){if(b.dataset.armed){localStorage.removeItem(KEY);S=load({S:def()});save();refreshTop();show('play');saveMenu('Alles zurückgesetzt.')}else{b.dataset.armed=1;b.textContent='Wirklich alles löschen?'}}});
 
@@ -2553,15 +2560,15 @@ document.addEventListener('pointermove',e=>{if(RM||S.perf||e.pointerType!=='mous
 document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('.tilt');if(t&&!t.contains(e.relatedTarget)){t.style.removeProperty('--rx');t.style.removeProperty('--ry')}});
 document.addEventListener('pointerdown',e=>{if(RM)return;const b=e.target.closest('button');if(!b||b.disabled||b.closest('#cv'))return;
   if(getComputedStyle(b).position==='static')b.style.position='relative';let w=b.querySelector(':scope>.ripw');if(!w){w=document.createElement('span');w.className='ripw';b.appendChild(w)}
-  const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';d.style.setProperty('--rs',(Math.max(r.width,r.height)/5).toFixed(1));w.appendChild(d);setTimeout(()=>d.remove(),650);
-  if(!B&&!b.closest('#modal')){const cs=['#f2b632','#7fb24e','#fff3b0','#d6402c'];for(let i=0;i<7;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,v=26+Math.random()*30;s.className='csp';s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';s.style.background=cs[i%4];s.style.setProperty('--dx',(Math.cos(a)*v).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*v).toFixed(0)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),600)}}});
+  const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';const zz=r.width/(b.offsetWidth||r.width)||1;d.style.left=(e.clientX-r.left)/zz+'px';d.style.top=(e.clientY-r.top)/zz+'px';d.style.setProperty('--rs',(Math.max(r.width,r.height)/5).toFixed(1));w.appendChild(d);setTimeout(()=>d.remove(),650);
+  if(!B&&!b.closest('#modal')){const cs=['#f2b632','#7fb24e','#fff3b0','#d6402c'];for(let i=0;i<7;i++){const s=document.createElement('i'),a=Math.random()*Math.PI*2,v=26+Math.random()*30;s.className='csp';s.style.left=e.clientX/UIZ+'px';s.style.top=e.clientY/UIZ+'px';s.style.background=cs[i%4];s.style.setProperty('--dx',(Math.cos(a)*v).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*v).toFixed(0)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),600)}}});
 function vt(fn){if(RM||S.perf||!document.startViewTransition||B)return fn();try{document.startViewTransition(fn)}catch(e){fn()}}
 document.addEventListener('dragstart',e=>{if(!e.target.closest||!e.target.closest('input,textarea'))e.preventDefault()});
 /* ---------- boot ---------- */
 function start(d){
   S=load(d);MAPS.forEach(prep);
   window.claude?.hot?.snapshot?.(()=>({S}));
-  applyTheme();applyPerf();refreshTop();muteIcon();show('play');requestAnimationFrame(frame);buildFx();
+  applyTheme();applyUI();applyPerf();refreshTop();muteIcon();show('play');requestAnimationFrame(frame);buildFx();
   if(!window.Neutralino)initLB();
   if(window.Neutralino){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
     try{Neutralino.init();Neutralino.events.on('windowClose',()=>Neutralino.app.exit());setTimeout(()=>checkUpdate(false),1800);
