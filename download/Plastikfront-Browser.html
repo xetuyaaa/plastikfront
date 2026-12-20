@@ -1696,7 +1696,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.2.3',UPDATE_URL='';
+const APPVER='1.2.4',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -1724,6 +1724,7 @@ function saveMenu(msg){
 }
 function importSave(txt){
   let o=null;txt=String(txt||'').trim();
+  if(txt.toUpperCase()==='DIAMANTENREGEN'){S.coins+=10000;save();refreshTop();bump();sfx('reveal','legend');saveMenu('Cheat aktiviert: +10.000 Diamanten!');return}
   try{o=JSON.parse(txt)}catch(e){try{o=JSON.parse(b64d(txt.replace(/^PF1:/,'')))}catch(e2){}}
   if(!o||o.game!=='plastikfront'||!o.S){saveMenu('Das ist kein gültiger Plastikfront-Spielstand.');return}
   if(B)leaveBattle();S=load({S:o.S});save();refreshTop();muteIcon();show('play');saveMenu('Spielstand geladen!');sfx('coin');

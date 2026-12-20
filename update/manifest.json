@@ -1,12 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.3",
+  "version": "1.2.4",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neues Kisten-Design mit 3D-Kisten",
-      "Coolere Öffnungs-Animationen je nach Seltenheit",
-      "Einheitliche Animationen beim Wechseln der Reiter"
+      "Kleine Verbesserungen im Spielstand-Menü"
     ]
   }
 }

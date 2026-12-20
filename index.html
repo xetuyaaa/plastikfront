@@ -1660,6 +1660,7 @@ function saveMenu(msg){
 }
 function importSave(txt){
   let o=null;txt=String(txt||'').trim();
+  if(txt.toUpperCase()==='DIAMANTENREGEN'){S.coins+=10000;save();refreshTop();bump();sfx('reveal','legend');saveMenu('Cheat aktiviert: +10.000 Diamanten!');return}
   try{o=JSON.parse(txt)}catch(e){try{o=JSON.parse(b64d(txt.replace(/^PF1:/,'')))}catch(e2){}}
   if(!o||o.game!=='plastikfront'||!o.S){saveMenu('Das ist kein gültiger Plastikfront-Spielstand.');return}
   if(B)leaveBattle();S=load({S:o.S});save();refreshTop();muteIcon();show('play');saveMenu('Spielstand geladen!');sfx('coin');

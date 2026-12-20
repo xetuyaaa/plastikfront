@@ -1,3 +1,1 @@
-Neues Kisten-Design mit 3D-Kisten
-Coolere Öffnungs-Animationen je nach Seltenheit
-Einheitliche Animationen beim Wechseln der Reiter
+Kleine Verbesserungen im Spielstand-Menü
