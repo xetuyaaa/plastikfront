@@ -1,2 +1,1 @@
-Rechtsklick-Menü im Spiel deaktiviert
-Rechtsklick bricht Platzieren und Auswahl ab
+Eigener Spiel-Cursor: Zeiger, Visier im Kampf, Platzier-Visier
