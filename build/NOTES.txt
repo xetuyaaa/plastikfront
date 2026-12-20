@@ -1,3 +1,2 @@
-Oberfläche wächst auf großen Bildschirmen automatisch mit
-Neue Einstellung UI-Größe (Klein bis Riesig) im Spielstand-Menü
-Gilt für Menüs, Kampf-Leiste, Upgrade-Panel und Vollbild
+Truppen werden nach dem Platzieren automatisch abgewählt
+Mit gedrückter Umschalttaste kannst du mehrere hintereinander setzen

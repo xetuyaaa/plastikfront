@@ -1885,7 +1885,7 @@ $('mbox').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;c
 function renderSel(){
   const el=$('sel'),t=B&&B.sel;
   el.classList.toggle('idle',!t&&!(B&&B.place));if(B){if(B.lastSel!==t)B.upPrev=false;B.lastSel=t}
-  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab.</span></div>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
+  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab. Mit gedrückter Umschalttaste setzt du mehrere.</span></div>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
   const s=stat(t),u=U[t.k],modes=['Erster','Stärkster','Letzter'];
   const F=t.fx||NOFX,info=t.k==='cmdr'?`Tempo-Bonus ${Math.round((s.aura-1)*100)} % · Radius ${Math.round(s.range)}${F.ad?` · Schaden-Bonus ${Math.round(F.ad*100)} %`:''}${F.fight?` · Schaden ${s.dmg.toFixed(1)}`:''}`:t.k==='radio'?`Bringt ${income(t)} Geld nach jeder Welle${F.ra?` · Umkreis ${F.ra}`:''}`:t.k==='mines'?`Minen-Schaden ${s.dmg.toFixed(0)} · bis zu ${4+(F.mx||0)} Minen · Reichweite ${Math.round(s.range)}`:t.k==='bomber'?`${5+2*s.m} Bomben à ${s.dmg.toFixed(0)} Schaden · alle ${(1/s.rate).toFixed(1)} s · Reichweite ${Math.round(s.range)}`:`Schaden ${s.dmg.toFixed(1)} · Reichweite ${Math.round(s.range)} · ${s.rate.toFixed(2)} Schuss/s${t.buff>1?' · Kommandant-Bonus':''}`;
   el.innerHTML=`<div class="selh"><canvas data-p="${t.k}" data-up="${upOf(t).join(',')}" width="120" height="120"></canvas><div><b>${u.n}</b><small class="mut">Pfade ${upOf(t).join(' · ')}</small></div></div>
@@ -1913,7 +1913,7 @@ cv.addEventListener('pointerdown',e=>{
     if(!validSpot(x,y)){toast('Hier ist kein Platz');sfx('hurt');return}
     if(B.cash<c){toast('Nicht genug Geld');return}
     B.cash-=c;B.towers.push({k,x,y,up:[0,0,0],fx:{},ang:-Math.PI/2,cd:0,mode:0,spent:c,buff:1,flash:0});S.stats.placed++;bits(x,y,'#7fb24e',8);B.towers[B.towers.length-1].pop=.35;ring2(x,y,34,'rgba(255,255,255,.9)');smoke(x,y+8,3);sfx('place');
-    if(B.cash<c||e.pointerType!=='mouse'){B.place=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'))}
+    if(B.cash<c||!e.shiftKey){B.place=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'))}
     renderSel();hud(true);return}
   let best=null,bd=24;for(const t of B.towers){const d=Math.min(Math.hypot(t.x-x,t.y-y),Math.hypot(t.x-x,t.y-22-y));if(d<bd){bd=d;best=t}}
   B.sel=best;renderSel();
