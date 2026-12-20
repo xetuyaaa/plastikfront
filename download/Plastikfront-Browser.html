@@ -1386,8 +1386,8 @@ function setFS(on,quiet){const was=document.body.classList.contains('fs');docume
   try{if(window.Neutralino){on?Neutralino.window.setFullScreen():Neutralino.window.exitFullScreen()}else if(on&&!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}
   if(was!==on){fitStage();setTimeout(fitStage,120);setTimeout(fitStage,400);if(on&&innerHeight>innerWidth)setTimeout(()=>toast('Tipp: Dreh dein Gerät quer für ein größeres Spielfeld'),300)}}
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('fs')&&!window.Neutralino)setFS(false);else fitStage()});
-let RS=1;const PXMAX=2.4e6;
-function resize(){const w=cv.clientWidth||960,h=w*H/W;let d=Math.min(1.5,devicePixelRatio||1)*RS*(S.perf?.75:1);if(w*h*d*d>PXMAX)d=Math.sqrt(PXMAX/(w*h));d=Math.max(.5,d);const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}SC=cv.width/W}
+let RS=1;const APP=!!window.Neutralino,PXMAX=APP?4.2e6:2.4e6;
+function resize(){const w=cv.clientWidth||960,h=w*H/W;let d=Math.min(APP?2:1.5,devicePixelRatio||1)*RS*(S.perf?.75:1);if(w*h*d*d>PXMAX)d=Math.sqrt(PXMAX/(w*h));d=Math.max(.5,d);const nw=Math.round(w*d),nh=Math.round(h*d);if(cv.width!==nw||cv.height!==nh){cv.width=nw;cv.height=nh}SC=cv.width/W}
 const PF={n:0,t:0,slow:0,good:0};
 function perfTick(dt){if(!B||B.over||document.hidden)return;PF.n++;PF.t+=dt;if(PF.n<90)return;const avg=PF.t/PF.n;PF.n=0;PF.t=0;
   if(avg>1/45&&RS>.55){RS=Math.max(.55,RS-.15);resize()}else if(avg<1/58&&RS<1&&++PF.good>=4){PF.good=0;RS=Math.min(1,RS+.15);resize()}}
@@ -1622,7 +1622,7 @@ function drawEnemy(e,t,hop){const k=e.k;if(k==='para'&&e.drop>0){drawUnit(ctx,k,
   const ds=SC;if(ds!==SPRds){SPR.clear();SPRds=ds}
   const TP=Math.PI*2,ab=Math.round(((e.a%TP)+TP)%TP/TP*16)%16,ph=(((t*9+(e.ph||0)*6)%TP)+TP)%TP,q=Math.floor(ph/TP*6)%6,vis=e.camo&&!e.vis?0:1,key=k+'|'+ab+'|'+q+'|'+vis;
   let sp=SPR.get(key);const bm=SPB[k]||1,sc=1.12,BW=120*bm,BH=135*bm,AX=60*bm,AY=105*bm;
-  if(!sp){if(SPR.size>500){let n=0;for(const kk of SPR.keys()){SPR.delete(kk);if(++n>=120)break}}
+  if(!sp){if(SPR.size>(APP?1500:500)){let n=0;for(const kk of SPR.keys()){SPR.delete(kk);if(++n>=120)break}}
     const w=Math.ceil(BW*sc*ds),h=Math.ceil(BH*sc*ds);sp=document.createElement('canvas');sp.width=w;sp.height=h;const g=sp.getContext('2d');g.setTransform(ds,0,0,ds,0,0);
     const a2=ab/16*TP;drawUnit(g,k,AX*sc,AY*sc,a2,'e',q/6*TP/9,sc,0,a2,{ph:0,vis:!!vis,drop:0,camo:e.camo});SPR.set(key,sp)}
   ctx.drawImage(sp,e.x-AX*sc,e.y-hop-AY*sc,sp.width/ds,sp.height/ds)}
@@ -1991,7 +1991,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.3.1',UPDATE_URL='';
+const APPVER='1.3.2',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;

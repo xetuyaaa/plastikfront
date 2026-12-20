@@ -38,7 +38,8 @@
       "maximize": false,
       "hidden": false,
       "resizable": true,
-      "exitProcessOnClose": true
+      "exitProcessOnClose": true,
+      "webviewArgs": "--ignore-gpu-blocklist --enable-gpu-rasterization --enable-zero-copy --force_high_performance_gpu --disable-background-timer-throttling --disable-renderer-backgrounding"
     }
   },
   "cli": {
