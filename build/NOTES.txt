@@ -1,1 +1,1 @@
-Keine blaue Text-Markierung mehr beim Doppelklicken
+Keine Scrollbalken mehr in Fenstern und im Spiel

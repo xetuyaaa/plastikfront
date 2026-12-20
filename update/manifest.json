@@ -1,10 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Keine blaue Text-Markierung mehr beim Doppelklicken"
+      "Keine Scrollbalken mehr in Fenstern und im Spiel"
     ]
   }
 }

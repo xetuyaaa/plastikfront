@@ -537,6 +537,8 @@ body.modal-open #bgfx *{animation-play-state:paused}
 #cvbg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;pointer-events:none}#cv{position:relative;z-index:1}#toast{z-index:3}
 body{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}img,canvas,svg{-webkit-user-drag:none}
 input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+.box{overflow-x:hidden}
 html,body{cursor:var(--cur)}
 button,summary,.filebtn,a[href],label,select,[data-k],[data-lv]{cursor:var(--curp)}
 button:disabled{cursor:var(--curn)}
@@ -1993,7 +1995,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.3.3',UPDATE_URL='';
+const APPVER='1.3.4',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
