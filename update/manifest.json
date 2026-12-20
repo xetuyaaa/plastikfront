@@ -1,12 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Automatische Updates direkt im Spiel",
-      "Upgrade-Vorschau beim Verbessern-Knopf",
-      "Exotische Einheit: Blitz-Titan"
+      "4 neue Gegner: Aufziehmaus-Schwarm, Tarnsoldat, Fallschirmjäger und Störsender-Laster",
+      "Feindaufklärung warnt jetzt vor Tarnsoldaten",
+      "Level 8 bis 10 etwas leichter"
     ]
   }
 }

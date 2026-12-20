@@ -1,3 +1,3 @@
-Automatische Updates direkt im Spiel
-Upgrade-Vorschau beim Verbessern-Knopf
-Exotische Einheit: Blitz-Titan
+4 neue Gegner: Aufziehmaus-Schwarm, Tarnsoldat, Fallschirmjäger und Störsender-Laster
+Feindaufklärung warnt jetzt vor Tarnsoldaten
+Level 8 bis 10 etwas leichter
