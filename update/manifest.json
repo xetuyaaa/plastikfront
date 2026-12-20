@@ -1,12 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "App nutzt jetzt die Grafikkarte stärker (auch bei Laptops mit 2 Grafikchips)",
-      "Schärfere Grafik und mehr Zwischenspeicher in der App",
-      "Hinweis: Wirkt ab dem nächsten Start der App"
+      "Keine blaue Text-Markierung mehr beim Doppelklicken"
     ]
   }
 }

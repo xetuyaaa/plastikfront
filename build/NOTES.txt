@@ -1,3 +1,1 @@
-App nutzt jetzt die Grafikkarte stärker (auch bei Laptops mit 2 Grafikchips)
-Schärfere Grafik und mehr Zwischenspeicher in der App
-Hinweis: Wirkt ab dem nächsten Start der App
+Keine blaue Text-Markierung mehr beim Doppelklicken
