@@ -1,1 +1,3 @@
-Eigener Spiel-Cursor: Zeiger, Visier im Kampf, Platzier-Visier
+Neuer Look: schwebende Spielzeuge im Hintergrund
+Weiche Seitenübergänge, 3D-Neigen mit Glanz bei Karten
+Klick-Wellen, Funken und Kreis-Übergang beim Hell/Dunkel-Wechsel

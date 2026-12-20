@@ -1,10 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.9",
+  "version": "1.3.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Eigener Spiel-Cursor: Zeiger, Visier im Kampf, Platzier-Visier"
+      "Neuer Look: schwebende Spielzeuge im Hintergrund",
+      "Weiche Seitenübergänge, 3D-Neigen mit Glanz bei Karten",
+      "Klick-Wellen, Funken und Kreis-Übergang beim Hell/Dunkel-Wechsel"
     ]
   }
 }
