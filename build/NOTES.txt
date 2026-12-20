@@ -1,3 +1,3 @@
-Truppen-Limit pro Kampf: Gewöhnlich 5, Selten 5 (Funker 3), Episch 3, Legendär 2, Exotisch 1
-Die Truppenleiste zeigt an, wie viele schon stehen (z. B. 2/5)
-Fix: Sandkasten-Knopf erschien auch in normalen Kämpfen
+Neue, angenehmere Sounds für jede Truppe
+Jede Truppe klingt eigen, leicht variierende Tonhöhe gegen Eintönigkeit
+Dezenter Raumhall, leisere Dauerfeuer-Sounds, eigener Ton beim Platzieren
