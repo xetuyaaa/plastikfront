@@ -1,3 +1,4 @@
-Neue, angenehmere Sounds für jede Truppe
-Jede Truppe klingt eigen, leicht variierende Tonhöhe gegen Eintönigkeit
-Dezenter Raumhall, leisere Dauerfeuer-Sounds, eigener Ton beim Platzieren
+Neu: Helden! Feldwebel Stahl, Ingenieurin Zange und Feuerwerkerin Funkel
+Helden steigen im Kampf bis Level 20 auf und haben je zwei Fähigkeiten (Tasten E und R)
+Heldenkiste für 240 Diamanten: 8 Splitter setzen einen Helden wie ein Puzzle zusammen
+Held auswählen unter Armee oder vor dem Einsatz
