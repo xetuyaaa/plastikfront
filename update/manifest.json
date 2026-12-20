@@ -1,10 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.3.4",
+  "version": "1.3.5",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Keine Scrollbalken mehr in Fenstern und im Spiel"
+      "Upgrade-Pfade im neuen Look: Kacheln mit Bildern wie bei BTD6",
+      "Im Kampf: aktuelles Upgrade links, nächstes Upgrade mit grünem Preis-Knopf rechts",
+      "Übersicht in der Armee: 3 Reihen mit je 5 Upgrade-Kacheln und großer Vorschau der Figur"
     ]
   }
 }
