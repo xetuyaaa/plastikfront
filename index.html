@@ -199,6 +199,7 @@ body.inb .hud{margin-bottom:10px}
 .stage{justify-self:center;width:100%}
 body:not(.fs){zoom:var(--ui,1)}
 body.fs .hud,body.fs .side,body.fs #modal,body.fs #toast{zoom:var(--ui,1)}
+#b-sb[hidden]{display:none!important}
 body.fs{overflow:hidden}
 body.fs header{display:none}
 body.fs main{padding:0}
@@ -267,6 +268,7 @@ body.fs #sel.idle{display:none}
 .bar.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.bar.many .ub{padding:5px 3px;font-size:11.5px}.bar.many .ub canvas{width:36px;height:36px}.bar.many .ub small{font-size:11px}
 .ub:hover:not(:disabled) canvas{transform:scale(1.1) rotate(-6deg)}
 .ub small{font-weight:800;display:flex;gap:5px;align-items:center;background:var(--card2);border-radius:999px;padding:1px 8px}
+.ub .lim{position:absolute;top:5px;right:6px;font-size:10.5px;font-weight:800;color:var(--mut);line-height:18px}.ub.max .lim{color:#e0503a}.ub.max{opacity:.55}body.fs .ub .lim{color:rgba(255,255,255,.7)}
 .ub .k{position:absolute;top:5px;left:6px;font-size:11px;font-weight:800;color:var(--mut);border:1.5px solid var(--line);border-radius:5px;width:18px;height:18px;display:grid;place-items:center}
 .ub.on{background:var(--army2);color:#fff;border-color:var(--hdr2);box-shadow:0 0 0 3px rgba(87,129,47,.35)}
 .ub.on small{background:rgba(0,0,0,.2)}.ub.on .k{color:#fff;border-color:rgba(255,255,255,.5)}
@@ -380,7 +382,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 .chip{display:inline-block;font-size:12.5px;font-weight:800;color:#fff;background:var(--rc);padding:1px 9px;border-radius:999px}
 .stars{color:var(--gold);letter-spacing:2px;-webkit-text-stroke:.6px #8a5d00}
 .uc p{margin:0;font-size:14px;color:var(--mut)}
-.ust{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px;font-size:13px}
+.ust{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px;font-size:13px}
 .ust span{background:var(--card2);border-radius:8px;padding:4px 6px}.ust b{display:block;font-size:15px}
 /* quests */
 .ql{display:flex;flex-direction:column;gap:10px;max-width:860px}
@@ -1802,13 +1804,13 @@ function setT(id,v){if(hc[id]!==v){const old=hc[id];hc[id]=v;$(id).textContent=v
 function hud(force){
   if(!B)return;setT('h-lives',B.sandbox&&B.sb.lives?'∞':String(B.lives));if(hc._c!==B.cash){hc._c=B.cash;setT('h-cash',B.sandbox&&B.sb.cash?'∞':fmt(B.cash))}{const ww=(B.endless?(B.wave%5||(B.wave?5:0))/5*100:B.wave/B.maxW*100)+'%';if(hc._w!==ww){hc._w=ww;$('h-wbar').style.width=ww}}setT('h-wave',B.sandbox?String(B.wave):B.endless?`${B.wave} · Rekord ${Math.max(B.best,B.wave-(B.waveOn?1:0))}`:`${B.wave}/${B.maxW}`);
   const wb=$('b-wave');const lbl=B.waveOn?'Welle läuft…':B.wave>=B.maxW?'Letzte Welle':`Welle ${B.wave+1} starten`;if(wb.textContent!==lbl)wb.textContent=lbl;wb.disabled=B.waveOn||B.over;
-  if(force||hc.cash!==B.cash){hc.cash=B.cash;document.querySelectorAll('.ub').forEach(b=>b.disabled=B.cash<costOf(b.dataset.k));
+  if(force||hc.cash!==B.cash){hc.cash=B.cash;document.querySelectorAll('.ub').forEach(b=>{const k=b.dataset.k,n=cntOf(k),L=limOf(k),m=!B.sandbox&&n>=L;b.disabled=B.cash<costOf(k)||m;b.classList.toggle('max',m);const l=b.querySelector('.lim');if(l)l.textContent=B.sandbox?n:`${n}/${L}`});
     if(B.sel)document.querySelectorAll('#sel button[data-up]').forEach(b=>{const p=+b.dataset.up;b.disabled=!canUp(B.sel,p)||B.cash<pCost(B.sel,p)})}
   const ab=document.querySelector('#sel [data-act=ab]');if(ab&&B.sel){const lbl=abLabel(B.sel);if(ab.textContent!==lbl){ab.textContent=lbl;ab.disabled=B.sel.ab>0}}
 }
 function renderBar(){
   const ks=B&&B.story?S.run.units:B&&B.sandbox?ORDER.slice():S.load.filter(k=>S.owned[k]);
-  $('bar').classList.toggle('many',ks.length>8);$('bar').innerHTML=ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><canvas data-p="${k}" width="96" height="96"></canvas><span>${U[k].n}</span><small><span class="coin" style="width:13px;height:13px"></span>${costOf(k)}</small></button>`).join('');
+  $('bar').classList.toggle('many',ks.length>8);$('bar').innerHTML=ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><span class="lim"></span><canvas data-p="${k}" width="96" height="96"></canvas><span>${U[k].n}</span><small><span class="coin" style="width:13px;height:13px"></span>${costOf(k)}</small></button>`).join('');
   portraits($('bar'));hud(true);
 }
 
@@ -1885,7 +1887,7 @@ $('mbox').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;c
 function renderSel(){
   const el=$('sel'),t=B&&B.sel;
   el.classList.toggle('idle',!t&&!(B&&B.place));if(B){if(B.lastSel!==t)B.upPrev=false;B.lastSel=t}
-  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab. Mit gedrückter Umschalttaste setzt du mehrere.</span></div>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
+  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}${B.sandbox?'':` · ${cntOf(B.place)}/${limOf(B.place)} platziert`}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab. Mit gedrückter Umschalttaste setzt du mehrere.</span></div>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
   const s=stat(t),u=U[t.k],modes=['Erster','Stärkster','Letzter'];
   const F=t.fx||NOFX,info=t.k==='cmdr'?`Tempo-Bonus ${Math.round((s.aura-1)*100)} % · Radius ${Math.round(s.range)}${F.ad?` · Schaden-Bonus ${Math.round(F.ad*100)} %`:''}${F.fight?` · Schaden ${s.dmg.toFixed(1)}`:''}`:t.k==='radio'?`Bringt ${income(t)} Geld nach jeder Welle${F.ra?` · Umkreis ${F.ra}`:''}`:t.k==='mines'?`Minen-Schaden ${s.dmg.toFixed(0)} · bis zu ${4+(F.mx||0)} Minen · Reichweite ${Math.round(s.range)}`:t.k==='bomber'?`${5+2*s.m} Bomben à ${s.dmg.toFixed(0)} Schaden · alle ${(1/s.rate).toFixed(1)} s · Reichweite ${Math.round(s.range)}`:`Schaden ${s.dmg.toFixed(1)} · Reichweite ${Math.round(s.range)} · ${s.rate.toFixed(2)} Schuss/s${t.buff>1?' · Kommandant-Bonus':''}`;
   el.innerHTML=`<div class="selh"><canvas data-p="${t.k}" data-up="${upOf(t).join(',')}" width="120" height="120"></canvas><div><b>${u.n}</b><small class="mut">Pfade ${upOf(t).join(' · ')}</small></div></div>
@@ -1903,7 +1905,9 @@ $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(a==='sell'){B.cash+=Math.round(t.spent*.6);smoke(t.x,t.y,6);bits(t.x,t.y,'#7fb24e',10);sfx('sell');B.towers=B.towers.filter(x=>x!==t);B.mines=B.mines.filter(m=>m.o!==t);B.sel=null}
   renderSel();hud(true)});
 $('bar').addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b||!B)return;pick(b.dataset.k)});
-function pick(k){if(!B||!(B.sandbox?U[k]:B.story?S.run.units.includes(k):S.owned[k]))return;B.place=B.place===k?null:k;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',b.dataset.k===B.place));renderSel()}
+const LIM={common:5,rare:5,epic:3,legend:2,exotic:1},limOf=k=>k==='radio'?3:LIM[U[k].r]||5,cntOf=k=>B?B.towers.filter(t=>t.k===k).length:0,atLim=k=>!!B&&!B.sandbox&&cntOf(k)>=limOf(k);
+function limMsg(k){toast(`Höchstens ${limOf(k)}× ${U[k].n} pro Kampf (${RAR[U[k].r].n}${k==='radio'?', Sonderregel':''})`);sfx('hurt')}
+function pick(k){if(!B||!(B.sandbox?U[k]:B.story?S.run.units.includes(k):S.owned[k]))return;if(B.place!==k&&atLim(k)){limMsg(k);return}B.place=B.place===k?null:k;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',b.dataset.k===B.place));renderSel()}
 function ptr(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
 cv.addEventListener('pointermove',e=>{if(!B)return;[B.hx,B.hy]=ptr(e)});
 cv.addEventListener('pointerleave',()=>{if(B&&!B.place){B.hx=-99}});
@@ -1912,8 +1916,9 @@ cv.addEventListener('pointerdown',e=>{
   if(B.place){const k=B.place,c=costOf(k);
     if(!validSpot(x,y)){toast('Hier ist kein Platz');sfx('hurt');return}
     if(B.cash<c){toast('Nicht genug Geld');return}
+    if(atLim(k)){limMsg(k);B.place=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'));renderSel();return}
     B.cash-=c;B.towers.push({k,x,y,up:[0,0,0],fx:{},ang:-Math.PI/2,cd:0,mode:0,spent:c,buff:1,flash:0});S.stats.placed++;bits(x,y,'#7fb24e',8);B.towers[B.towers.length-1].pop=.35;ring2(x,y,34,'rgba(255,255,255,.9)');smoke(x,y+8,3);sfx('place');
-    if(B.cash<c||!e.shiftKey){B.place=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'))}
+    if(B.cash<c||!e.shiftKey||atLim(k)){B.place=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'))}
     renderSel();hud(true);return}
   let best=null,bd=24;for(const t of B.towers){const d=Math.min(Math.hypot(t.x-x,t.y-y),Math.hypot(t.x-x,t.y-22-y));if(d<bd){bd=d;best=t}}
   B.sel=best;renderSel();
@@ -2390,7 +2395,7 @@ function renderArmy(){
   const n=ORDER.filter(k=>S.owned[k]).length;$('armyinfo').textContent=`${n} von ${ORDER.length} Soldaten freigeschaltet. Gesperrte findest du in Kisten.`;
   $('army').innerHTML=ORDER.map(k=>{const u=U[k],st=S.owned[k]||0,m=1+.12*Math.max(0,st-1);return`<div class="uc card${st?'':' lock'}${u.r==='exotic'?' exo':''}" data-k="${k}" style="--rc:${RAR[u.r].c}"><canvas data-p="${k}" width="144" height="144"></canvas>
     <h3>${st?u.n:'???'}</h3><div><span class="chip">${RAR[u.r].n}</span>${S.load.includes(k)?' <span class="chip" style="--rc:var(--army2)">Ausgerüstet</span>':''} <span class="stars">${'★'.repeat(st)}</span></div><p>${st?u.desc:'Noch nicht gefunden.'}${st&&u.air&&!u.airOnly?' <b style="color:var(--ink)">Trifft Flieger.</b>':''}</p>
-    <div class="ust">${k==='radio'?`<span>Geld<b>+80</b></span><span>Max<b>+880</b></span><span>Pro<b>Welle</b></span>`:`<span>Schaden<b>${k==='cmdr'?'–':(u.dmg*m).toFixed(u.dmg<3?1:0)}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${k==='cmdr'?'Aura':k==='mines'?'Minen':u.rate+'/s'}</b></span>`}<span>Kosten<b>${u.cost}</b></span></div>
+    <div class="ust">${k==='radio'?`<span>Geld<b>+80</b></span><span>Max<b>+880</b></span><span>Pro<b>Welle</b></span>`:`<span>Schaden<b>${k==='cmdr'?'–':(u.dmg*m).toFixed(u.dmg<3?1:0)}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${k==='cmdr'?'Aura':k==='mines'?'Minen':u.rate+'/s'}</b></span>`}<span>Kosten<b>${u.cost}</b></span><span>Max.<b>${limOf(k)}×</b></span></div>
     ${st?`<button class="ghostb" style="grid-column:1/-1;margin-top:8px" data-paths="${k}">${ic('up')}Upgrade-Pfade</button><button class="${S.load.includes(k)?'':'primary'}" style="grid-column:1/-1" data-eq="${k}" ${!S.load.includes(k)&&S.load.length>=LMAX?'disabled':''}>${S.load.includes(k)?'Ablegen':S.load.length>=LMAX?'Ausrüstung voll':'Ausrüsten'}</button>`:''}</div>`}).join('');
   $('foes').innerHTML=Object.entries(E).map(([k,e])=>`<div class="uc card" style="--rc:${e.boss?'#d6402c':e.air?'#3b8ec2':e.veh?'#6d6f72':'#c9a465'}"><canvas data-e="${k}" width="144" height="144"></canvas>
     <h3>${e.n}</h3><div><span class="chip">${e.boss?'Boss':e.camo?'Getarnt':e.para?'Luftlande':e.air?'Flieger':e.veh?'Fahrzeug':'Infanterie'}</span></div><p>${e.desc}</p>
