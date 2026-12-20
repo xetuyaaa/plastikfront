@@ -292,7 +292,7 @@ body.fs #sel .uptip{background:#1d2116;color:#fff}body.fs #sel .uptip::after{bac
 .crate.diamond{border-color:#0a7f90;background:linear-gradient(135deg,#d8fbff,#6fe3f2 40%,#1aa9bd 70%,#9b7dff);box-shadow:0 0 30px rgba(15,184,204,.7);animation:dglow 2.4s infinite}
 .crate.diamond::before{background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 45%,transparent 60%),linear-gradient(90deg,transparent 44%,#0a7f90 44% 56%,transparent 56%)}
 @keyframes dglow{50%{box-shadow:0 0 44px rgba(125,92,255,.7)}}
-.cc{align-items:stretch}
+.cc{align-items:stretch}.cc>button{margin-top:auto}.cc h2{margin:0}
 .cbox{position:relative;width:170px;height:150px;margin:2px auto 0;animation:cfloat 3.2s ease-in-out infinite}
 .cbox svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 8px rgba(0,0,0,.3))}
 .cbox .lid{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -522,8 +522,8 @@ const E={
   boss:{n:'Boss-Panzer',hp:450,sp:21,cash:150,armor:2,veh:1,boss:1,r:30,desc:'Kommt in Welle 5 und 8. Kommt er durch, kostet das 6 Leben.'}
 };
 const CRATES=[
-  {id:'wood',n:'Holzkiste',cost:100,odds:{common:70,rare:25,epic:5,legend:0}},
-  {id:'metal',n:'Stahlkiste',cost:300,odds:{common:25,rare:45,epic:24,legend:6}},
+  {id:'wood',n:'Holzkiste',cost:100,odds:{common:70,rare:25,epic:5,legend:0,exotic:0}},
+  {id:'metal',n:'Stahlkiste',cost:300,odds:{common:25,rare:45,epic:24,legend:6,exotic:0}},
   {id:'gold',n:'Goldkiste',cost:750,odds:{common:0,rare:28,epic:45,legend:24,exotic:3}},
   {id:'diamond',n:'Diamantkiste',cost:1600,odds:{common:0,rare:0,epic:40,legend:45,exotic:15}}
 ];
@@ -1781,7 +1781,7 @@ $('endless').addEventListener('click',e=>{const m=e.target.closest('.emap');if(m
   if(e.target.closest('#b-endless'))openPrep({em:S.emap})});
 
 function renderCrates(){$('ccoins').textContent=fmt(S.coins);
-  $('crates').innerHTML=CRATES.map((c,i)=>`<div class="cc card"><div class="cbox" style="animation-delay:${-i*.8}s">${crateSVG(c.id)}</div><h2 style="text-align:center">${c.n}</h2>
+  $('crates').innerHTML=CRATES.map((c,i)=>`<div class="cc card"><div class="cbox">${crateSVG(c.id)}</div><h2 style="text-align:center">${c.n}</h2>
     <div class="odds">${Object.entries(c.odds).map(([r,p])=>`<div class="odd" style="--rc:${RAR[r].c}"><span>${RAR[r].n}</span><span class="tr"><i style="width:${p}%"></i></span><b>${p} %</b></div>`).join('')}</div>
     <button class="primary" data-c="${i}" ${S.coins<c.cost?'disabled':''}><span class="dia"></span> ${c.cost} · Öffnen</button></div>`).join('');
 }
