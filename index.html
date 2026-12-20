@@ -2129,6 +2129,8 @@ async function renderLB(){
 $('lbtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LTAB=b.dataset.lb;sfx('click');renderLB()});
 $('lbmaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LMAP=+b.dataset.lbm;sfx('click');renderLB()});
 
+document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,[contenteditable]'))return;e.preventDefault();
+  if(B&&!B.over&&(B.place||B.sel)){B.place=null;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'));renderSel()}});
 /* ---------- boot ---------- */
 function start(d){
   S=load(d);MAPS.forEach(prep);

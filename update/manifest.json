@@ -1,12 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neu: 3 Upgrade-Pfade pro Truppe mit bis zu Stufe 5",
-      "Figuren verändern ihr Aussehen je nach Pfad",
-      "10 neue Spezialfähigkeiten auf Stufe 5"
+      "Rechtsklick-Menü im Spiel deaktiviert",
+      "Rechtsklick bricht Platzieren und Auswahl ab"
     ]
   }
 }

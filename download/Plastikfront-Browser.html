@@ -1915,7 +1915,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.2.7',UPDATE_URL='';
+const APPVER='1.2.8',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -2193,6 +2193,8 @@ async function renderLB(){
 $('lbtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LTAB=b.dataset.lb;sfx('click');renderLB()});
 $('lbmaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;LMAP=+b.dataset.lbm;sfx('click');renderLB()});
 
+document.addEventListener('contextmenu',e=>{if(e.target.closest('input,textarea,[contenteditable]'))return;e.preventDefault();
+  if(B&&!B.over&&(B.place||B.sel)){B.place=null;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.remove('on'));renderSel()}});
 /* ---------- boot ---------- */
 function start(d){
   S=load(d);MAPS.forEach(prep);
