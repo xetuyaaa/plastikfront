@@ -1,3 +1,1 @@
-4 neue Gegner: Aufziehmaus-Schwarm, Tarnsoldat, Fallschirmjäger und Störsender-Laster
-Feindaufklärung warnt jetzt vor Tarnsoldaten
-Level 8 bis 10 etwas leichter
+Dark Mode ist jetzt Standard

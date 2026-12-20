@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-mode="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1052,8 +1052,8 @@ const GAP={tesla:.07,flak:.06,glue:.06,gren:.05,rifle:.05,mg:.06,sniper:.05,flam
 function sfx(n,arg){if(S.mute||!audio()||AC.state!=='running')return;const now=AC.currentTime,g=GAP[n]||0;if(g&&lastS[n]&&now-lastS[n]<g)return;lastS[n]=now;try{SFX[n](arg)}catch(e){}}
 function muteIcon(){$('mute').innerHTML=S.mute?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6m0-6 6 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';$('mute').setAttribute('aria-label',S.mute?'Ton an':'Ton aus')}
 $('mute').onclick=()=>{S.mute=!S.mute;save();muteIcon();sfx('click')};
-const effTheme=()=>{if(S.theme)return S.theme;const v=document.documentElement.getAttribute('data-theme');return v==='dark'||(v!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'};
-function applyTheme(){if(S.theme)document.documentElement.setAttribute('data-mode',S.theme);else document.documentElement.removeAttribute('data-mode');const d=effTheme()==='dark';$('themebtn').innerHTML=ic(d?'sun':'moon');$('themebtn').setAttribute('aria-label',d?'Helles Design':'Dunkles Design')}
+const effTheme=()=>S.theme==='light'?'light':'dark';
+function applyTheme(){document.documentElement.setAttribute('data-mode',effTheme());const d=effTheme()==='dark';$('themebtn').innerHTML=ic(d?'sun':'moon');$('themebtn').setAttribute('aria-label',d?'Helles Design':'Dunkles Design')}
 $('themebtn').onclick=()=>{S.theme=effTheme()==='dark'?'light':'dark';save();applyTheme();sfx('click');const b=$('themebtn');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')};
 try{new MutationObserver(()=>{if(!S.theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme)applyTheme()})}catch(e){}
 document.addEventListener('click',e=>{const b=e.target.closest('nav button,.lv,.ub,#sel button,#modal button,#b-speed,#b-auto,#b-quit');if(b)sfx('click')});

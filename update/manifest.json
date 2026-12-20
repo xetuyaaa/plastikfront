@@ -1,12 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "4 neue Gegner: Aufziehmaus-Schwarm, Tarnsoldat, Fallschirmjäger und Störsender-Laster",
-      "Feindaufklärung warnt jetzt vor Tarnsoldaten",
-      "Level 8 bis 10 etwas leichter"
+      "Dark Mode ist jetzt Standard"
     ]
   }
 }
