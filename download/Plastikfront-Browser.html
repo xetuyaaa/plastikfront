@@ -135,7 +135,15 @@ section.anim{animation:vin .38s cubic-bezier(.2,.8,.3,1) both}
 .anim .stag>.node.cur{animation-name:vin,curp;animation-duration:.45s,2s;animation-iteration-count:1,infinite;animation-fill-mode:both,none}
 @keyframes vin{from{opacity:0;transform:translateY(12px)}}
 /* play */
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}@media(max-width:1180px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#sandbox{background:linear-gradient(135deg,#8a6a2a,#5c4416);border-color:#3e2d0c}
+#mbox:has(.sbx){width:min(900px,95vw);max-width:none}.sbx{display:grid;gap:12px;text-align:left;margin:6px 0 12px}
+.sbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.sbc{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;align-content:start}.sbc h3{margin:0;font-size:15px}
+.sbt{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px}.sbt small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.sbw{display:flex;align-items:center;gap:6px;justify-content:center}.sbw b{min-width:54px;text-align:center;font-family:'Black Ops One',Impact,sans-serif;font-size:22px}.sbw button{min-height:36px;padding:0 12px}
+.sbe{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px}.sbe button{display:grid!important;justify-items:center;gap:2px;padding:4px!important;min-height:0!important;font-size:11px;font-weight:700}.sbe canvas{width:56px;height:56px}
+.sbx .seg button{min-height:32px;padding:0 10px;font-size:13px}.sbx .seg button.on{background:var(--army2);color:#fff}
+.sbr{display:flex;flex-wrap:wrap;gap:8px}.sbr button{min-height:38px}
 @media(max-width:820px){.modes{grid-template-columns:minmax(0,1fr)}}
 .mode{display:block;text-align:left;padding:0;overflow:hidden;border-radius:18px;font-weight:400;background:var(--card);box-shadow:var(--sh);position:relative}
 .mode canvas{width:100%;aspect-ratio:16/7;display:block;transition:transform .5s}
@@ -273,6 +281,7 @@ body.fs .side{position:absolute;bottom:6px;left:0;right:0;margin:0 auto;z-index:
 body.fs .sidec{background:rgba(20,22,14,.72);color:#fff;border-color:rgba(255,255,255,.1);padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.35);border-radius:12px;}
 body.fs .sideh{display:none}
 body.fs .bar{display:flex;overflow-x:auto;gap:5px;padding:0}
+body.fs .bar.many .ub{min-width:74px;font-size:11px}body.fs .bar.many .ub canvas{width:32px;height:32px}
 body.fs .ub{flex:none;min-width:96px;padding:4px 6px 6px;background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.12);border-bottom:4px solid var(--rc)}
 body.fs .ub canvas{width:40px;height:40px}
 body.fs .ub small{background:rgba(255,255,255,.1)}
@@ -317,6 +326,7 @@ body.fs #sel.idle{display:none}
 @media(max-width:1020px){.side{grid-template-columns:minmax(0,1fr)}.bar{display:flex;overflow-x:auto;padding-bottom:4px}.ub{flex:none;min-width:104px}}
 .ub{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 8px;min-height:0;border-bottom:4px solid var(--rc);position:relative;font-size:14px;line-height:1.2}
 .ub canvas{width:48px;height:48px;transition:transform .2s}
+.bar.many{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.bar.many .ub{padding:5px 3px;font-size:11.5px}.bar.many .ub canvas{width:36px;height:36px}.bar.many .ub small{font-size:11px}
 .ub:hover:not(:disabled) canvas{transform:scale(1.1) rotate(-6deg)}
 .ub small{font-weight:800;display:flex;gap:5px;align-items:center;background:var(--card2);border-radius:999px;padding:1px 8px}
 .ub .k{position:absolute;top:5px;left:6px;font-size:11px;font-weight:800;color:var(--mut);border:1.5px solid var(--line);border-radius:5px;width:18px;height:18px;display:grid;place-items:center}
@@ -610,7 +620,7 @@ input[type=text],textarea{cursor:text}
 </div></header>
 <main>
   <section id="v-play">
-    <div class="phead"><div><h1>Wähle deinen Einsatz</h1><p>Drei Spielmodi. Diamanten und Soldaten aus Kisten zählen überall.</p></div></div>
+    <div class="phead"><div><h1>Wähle deinen Einsatz</h1><p>Vier Spielmodi. Diamanten und Soldaten aus Kisten zählen überall.</p></div></div>
     <div class="modes stag" id="modes"></div>
     <div id="pm-level"><div class="play">
       <div class="hero card">
@@ -620,6 +630,7 @@ input[type=text],textarea{cursor:text}
       <div><h3>Alle Level</h3><div class="lvls stag" id="lvls"></div></div>
     </div></div>
     <div class="endless card" id="endless"></div>
+    <div class="endless card" id="sandbox" hidden></div>
     <details class="how card"><summary><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.5v.5"/></svg>So funktioniert's</summary><div class="howg">
       <div><b>1 · Platzieren</b><span class="mut">Wähle rechts einen Soldaten und tippe neben die Straße. Jeder kostet Geld aus dem Match.</span></div>
       <div><b>2 · Wellen abwehren</b><span class="mut">Jede Welle wird stärker. Achtung vor Sanitätern, Hubschraubern und Bossen.</span></div>
@@ -634,6 +645,7 @@ input[type=text],textarea{cursor:text}
       <div class="stat"><span class="coin"></span><div><small>Geld</small><b id="h-cash">0</b></div></div>
       <div class="stat" id="st-wave"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div><small>Welle</small><b id="h-wave">0/8</b></div><div class="wavebar"><i id="h-wbar"></i></div></div>
       <div class="sp"></div>
+      <button id="b-sb" class="gold" hidden>Sandkasten</button>
       <button id="b-wave" class="primary">Welle starten</button>
       <button id="b-speed" class="ghostb" aria-label="Tempo"><svg class="i " viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg><span id="spd">1×</span></button>
       <button id="b-auto" class="sw ghostb" role="switch" aria-checked="false"><span class="knob"></span>Auto</button>
@@ -894,7 +906,7 @@ function load(d){let s=d&&d.S;if(!s){try{s=JSON.parse(localStorage.getItem(KEY))
   b.li=Math.max(0,Math.min(2,b.li|0));if(!b.loads[b.li].u.length&&b.li===0)b.loads[0].u=['rifle'];
   delete b.load;Object.defineProperty(b,'load',{configurable:true,enumerable:false,get(){return this.loads[this.li].u},set(v){this.loads[this.li].u=v}});
   return b}
-function save(){pushLB();const j=JSON.stringify(S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
+function save(){pushLB();const j=JSON.stringify(B&&B.sandbox?Object.assign({},S,{stats:B.realStats}):S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
 const fmt=n=>Math.floor(n).toLocaleString('de-DE');
 const reward=lv=>80+40*lv;
 const mapOf=lv=>MAPS[(lv-1)%MAPS.length];
@@ -1555,7 +1567,7 @@ const MULK=new Set(['d','r','g','s','ve','bm','ag','acd','aR','aS','aD']),ADDK=n
 const tierCost=(k,i)=>Math.round((U[k].cost*TC[i]+TA[i])*(hasP('upcheap')?.8:1)/5)*5;
 const upOf=t=>t.up||(t.up=[0,0,0]);
 const pCost=(t,p)=>tierCost(t.k,upOf(t)[p]);
-function canUp(t,p){const n=upOf(t).slice();if(n[p]>=5)return false;n[p]++;return n.filter(x=>x>0).length<=2&&n.filter(x=>x>2).length<=1}
+function canUp(t,p){const n=upOf(t).slice();if(n[p]>=5)return false;if(B&&B.sandbox&&B.sb.free)return true;n[p]++;return n.filter(x=>x>0).length<=2&&n.filter(x=>x>2).length<=1}
 function fxOf(t){const u=upOf(t),P=PATHS[t.k],o={};for(let p=0;p<3;p++)for(let i=0;i<u[p];i++){const f=P[p][3][i][2];for(const key in f){const v=f[key];
   if(MULK.has(key))o[key]=(o[key]??1)*v;else if(ADDK.has(key))o[key]=(o[key]||0)+v;else if(MAXK.has(key))o[key]=Math.max(o[key]||0,v);else o[key]=v}}return o}
 const abOf=t=>t.k==='tesla'?'overload':(t.fx&&t.fx.ab)||null;
@@ -1601,13 +1613,15 @@ function buyUp(t,p){if(!B||!t||!canUp(t,p))return;const c=pCost(t,p);if(B.cash<c
   if(tier===5){B.shake=Math.max(B.shake,.3);ring2(t.x,t.y,110,col);fx({type:'shock',x:t.x,y:t.y,r:90,life:.6});B.banner={s:P[3][4][0],sub:`${U[t.k].n} · ${P[0]} ausgebaut`,life:2,max:2};sfx('reveal','legend')}
   renderSel();hud(true)}
 
-function startBattle(lv,em,stg){
+function startBattle(lv,em,stg,sb){
   const story=stg!=null,endless=!story&&em!=null,m=story?MAPS[stg.map]:endless?MAPS[em]:mapOf(lv);if(endless)lv=1;if(story)lv=1+S.run.step*.56+(stg.type==='elite'?.7:0);
   B={lv,endless,story,node:stg,mods:story?(stg.mods||[]):[],maxW:endless?Infinity:story?(stg.boss||stg.type==='elite'?6:5):MAXW,emap:em,best:endless?(S.best[em]||0):0,rec:false,map:m,lives:story?S.run.lives:20,cash:story?Math.max(200,450+40*S.run.step+(S.run.perks.includes('cash')?150:0)+(S.run.bonus||0)-(S.run.curse||0)):endless?450:Math.min(1350,450+90*(lv-1)),wave:0,waveOn:false,towers:[],enemies:[],proj:[],fx:[],queue:[],spawnT:0,time:0,speed:1,auto:false,autoT:0,
      place:null,sel:null,over:false,pending:[],mines:[],planes:[],decals:[],banner:null,red:0,hurt:false,earned:0,kills:0,shake:0,hx:-99,hy:-99,quitArm:0,later:[],rally:0,gb:0};
-  document.body.classList.add('inb');if(story){S.run.bonus=0;S.run.curse=0;save()}$('sub').textContent=story?`Feldzug · Etappe ${S.run.step+1}: ${stg.t}`:endless?`Endlosmodus · ${m.n}`:`Level ${lv} · ${m.n}`;$('b-quit').textContent=endless?'Beenden':'Aufgeben';
+  if(sb){B.sandbox=true;B.best=0;B.cash=1e9;B.sb={cash:1,lives:1,free:0,hp:1,n:5};B.realStats=S.stats;S.stats=JSON.parse(JSON.stringify(S.stats))}
+  $('b-sb').hidden=!sb;$('b-sb').innerHTML=ic('box')+'Sandkasten';
+  document.body.classList.add('inb');if(story){S.run.bonus=0;S.run.curse=0;save()}$('sub').textContent=sb?`Sandkasten · ${m.n}`:story?`Feldzug · Etappe ${S.run.step+1}: ${stg.t}`:endless?`Endlosmodus · ${m.n}`:`Level ${lv} · ${m.n}`;$('b-quit').textContent=endless?'Beenden':'Aufgeben';
   show('battle');setFS(!!S.fs,true);fitStage();resize();renderBar();renderSel();hud(true);$('spd').textContent='1×';$('b-auto').setAttribute('aria-checked','false');
-  toast('Wähle einen Soldaten und setze ihn neben die Straße');
+  toast(sb?'Sandkasten: Oben über „Sandkasten“ stellst du Geld, Wellen und Gegner ein':'Wähle einen Soldaten und setze ihn neben die Straße');
 }
 function makeWave(w,lv){
   const en=B.endless,gm=en?Math.max(.45,1-w*.015):1;if(en)lv=1+Math.floor(w/8);
@@ -1631,7 +1645,7 @@ function makeWave(w,lv){
   return q;
 }
 function spawn(type,d,pi){if(pi==null)pi=B.map.alt?(B.sn=(B.sn||0)+1)%2:0;
-  const b=E[type],w=B.wave,hm=B.endless?(1+.15*(w-1))*Math.pow(1.045,Math.max(0,w-10))*Math.pow(1.035,Math.max(0,w-18)):(1+Math.min(.16,.125+.006*(B.lv-1))*(w-1))*(1+.13*(B.lv-1))*(b.boss?Math.min(1,.8+.1*(B.lv-1)):1),hp=b.hp*hm*(B.story?rankMul(S.run.rank)*(hasP('spion')?.92:1):1),p=posAt(B.map,d||0,pi);
+  const b=E[type],w=B.wave,hm=B.endless?(1+.15*(w-1))*Math.pow(1.045,Math.max(0,w-10))*Math.pow(1.035,Math.max(0,w-18)):(1+Math.min(.16,.125+.006*(B.lv-1))*(w-1))*(1+.13*(B.lv-1))*(b.boss?Math.min(1,.8+.1*(B.lv-1)):1),hp=b.hp*hm*(B.sandbox?B.sb.hp:1)*(B.story?rankMul(S.run.rank)*(hasP('spion')?.92:1):1),p=posAt(B.map,d||0,pi);
   if(!S.seen[type]){S.seen[type]=1;if(type!=='grunt'&&type!=='boss')toast(`Neuer Gegner: ${b.n} · ${b.desc}`)}
   const pd=b.para?ptot(B.map,pi)*(.25+Math.random()*.35):0;if(b.para){d=pd;const pp2=posAt(B.map,d,pi);p.x=pp2.x;p.y=pp2.y;p.a=pp2.a}
   B.enemies.push({drop:b.para?1.4:0,camo:b.camo,jam:b.jam,k:type,type,p:pi,hp,max:hp,sp:b.sp*(B.endless?1+Math.min(.3,.01*w):1+.03*(B.lv-1))*(hasP('slow')?.92:1)*(B.story&&B.mods.includes('storm')?1.15:1),cash:Math.round(b.cash*(B.endless?1+.02*w:1+.06*(B.lv-1))*(hasP('bounty')?1.25:1)),spawner:b.spawner,armor:(b.armor||0)+(B.endless?Math.floor(w/12):Math.floor((B.lv-1)/10))+(B.story&&B.mods.includes('armor')?1:0),shield:b.shield,veh:b.veh,boss:b.boss,air:b.air||b.para,heal:b.heal,cargo:b.cargo,r:b.r,d:d||0,x:p.x,y:p.y,a:p.a,ph:Math.random(),burn:0,bdps:0,flash:0,dead:false});
@@ -1725,7 +1739,7 @@ function step(dt){
     if(e.burn>0){e.burn-=dt;damage(e,e.bdps*dt,{pierce:1,quiet:1});if(Math.random()<dt*14)fx({type:'p',x:e.x+(Math.random()-.5)*12,y:e.y,vx:0,vy:-40,col:'#ff8a2a',sz:3+Math.random()*3,life:.35,fl:1})}else e.bdps=0;
     const p=posAt(m,e.d,e.p);e.x=p.x;e.y=p.y;e.a=p.a;
     if(e.spawner){e.st=(e.st||0)+dt;if(e.st>=5){e.st=0;for(let i=0;i<2;i++)B.pending.push({type:i?'runner':'grunt',d:Math.max(0,e.d-34-i*18),p:e.p});fx({type:'txt',x:e.x,y:e.y-50,s:'Verstärkung!',life:1.2,red:1})}}
-    if(e.d>=ptot(m,e.p)-40&&!e.dead){e.dead=true;let loss=e.k==='general'?99:e.k==='colonel'?10:e.boss?6:e.veh?3:1;if(hasP('sandbag')&&e.veh&&e.k!=='general')loss=Math.ceil(loss/2);B.lives-=loss;B.hurt=true;B.shake=.35;B.red=Math.min(1,.45+loss*.06);sfx('hurt');fx({type:'txt',x:e.x-60,y:e.y-30,s:'−'+loss+' Leben',life:1.2,red:1})}}
+    if(e.d>=ptot(m,e.p)-40&&!e.dead){e.dead=true;let loss=e.k==='general'?99:e.k==='colonel'?10:e.boss?6:e.veh?3:1;if(hasP('sandbag')&&e.veh&&e.k!=='general')loss=Math.ceil(loss/2);if(!(B.sandbox&&B.sb.lives))B.lives-=loss;B.hurt=true;B.shake=.35;B.red=Math.min(1,.45+loss*.06);sfx('hurt');fx({type:'txt',x:e.x-60,y:e.y-30,s:'−'+loss+' Leben',life:1.2,red:1})}}
   for(const md of B.enemies)if(md.heal&&!md.dead)for(const e of B.enemies)if(!e.dead&&e.hp<e.max&&Math.hypot(e.x-md.x,e.y-md.y)<70){e.hp=Math.min(e.max,e.hp+e.max*md.heal*dt);if(Math.random()<dt*3){fx({type:'txt',x:e.x,y:e.y-10,s:'+',life:.5,heal:1});sfx('heal')}}
   if(B.pending.length){for(const q of B.pending)spawn(q.type,q.d,q.p);B.pending=[]}
   for(const mn of B.mines){mn.arm-=dt;if(mn.arm>0)continue;for(const e of B.enemies)if(!e.dead&&!e.air&&Math.hypot(e.x-mn.x,e.y-mn.y)<e.r+6){mn.done=1;explode(mn.x,mn.y,mn.s.splash,mn.s);break}}
@@ -1845,15 +1859,15 @@ function draw(){
 const hc={};
 function setT(id,v){if(hc[id]!==v){const old=hc[id];hc[id]=v;$(id).textContent=v;if(id==='h-lives'&&old!=null&&+v<+old){const e=$('st-lives');e.classList.remove('hurt');void e.offsetWidth;e.classList.add('hurt')}}}
 function hud(force){
-  if(!B)return;setT('h-lives',String(B.lives));if(hc._c!==B.cash){hc._c=B.cash;setT('h-cash',fmt(B.cash))}{const ww=(B.endless?(B.wave%5||(B.wave?5:0))/5*100:B.wave/B.maxW*100)+'%';if(hc._w!==ww){hc._w=ww;$('h-wbar').style.width=ww}}setT('h-wave',B.endless?`${B.wave} · Rekord ${Math.max(B.best,B.wave-(B.waveOn?1:0))}`:`${B.wave}/${B.maxW}`);
+  if(!B)return;setT('h-lives',B.sandbox&&B.sb.lives?'∞':String(B.lives));if(hc._c!==B.cash){hc._c=B.cash;setT('h-cash',B.sandbox&&B.sb.cash?'∞':fmt(B.cash))}{const ww=(B.endless?(B.wave%5||(B.wave?5:0))/5*100:B.wave/B.maxW*100)+'%';if(hc._w!==ww){hc._w=ww;$('h-wbar').style.width=ww}}setT('h-wave',B.sandbox?String(B.wave):B.endless?`${B.wave} · Rekord ${Math.max(B.best,B.wave-(B.waveOn?1:0))}`:`${B.wave}/${B.maxW}`);
   const wb=$('b-wave');const lbl=B.waveOn?'Welle läuft…':B.wave>=B.maxW?'Letzte Welle':`Welle ${B.wave+1} starten`;if(wb.textContent!==lbl)wb.textContent=lbl;wb.disabled=B.waveOn||B.over;
   if(force||hc.cash!==B.cash){hc.cash=B.cash;document.querySelectorAll('.ub').forEach(b=>b.disabled=B.cash<costOf(b.dataset.k));
     if(B.sel)document.querySelectorAll('#sel button[data-up]').forEach(b=>{const p=+b.dataset.up;b.disabled=!canUp(B.sel,p)||B.cash<pCost(B.sel,p)})}
   const ab=document.querySelector('#sel [data-act=ab]');if(ab&&B.sel){const lbl=abLabel(B.sel);if(ab.textContent!==lbl){ab.textContent=lbl;ab.disabled=B.sel.ab>0}}
 }
 function renderBar(){
-  const ks=B&&B.story?S.run.units:S.load.filter(k=>S.owned[k]);
-  $('bar').innerHTML=ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><canvas data-p="${k}" width="96" height="96"></canvas><span>${U[k].n}</span><small><span class="coin" style="width:13px;height:13px"></span>${costOf(k)}</small></button>`).join('');
+  const ks=B&&B.story?S.run.units:B&&B.sandbox?ORDER.slice():S.load.filter(k=>S.owned[k]);
+  $('bar').classList.toggle('many',ks.length>8);$('bar').innerHTML=ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><canvas data-p="${k}" width="96" height="96"></canvas><span>${U[k].n}</span><small><span class="coin" style="width:13px;height:13px"></span>${costOf(k)}</small></button>`).join('');
   portraits($('bar'));hud(true);
 }
 
@@ -1948,7 +1962,7 @@ $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
   if(a==='sell'){B.cash+=Math.round(t.spent*.6);smoke(t.x,t.y,6);bits(t.x,t.y,'#7fb24e',10);sfx('sell');B.towers=B.towers.filter(x=>x!==t);B.mines=B.mines.filter(m=>m.o!==t);B.sel=null}
   renderSel();hud(true)});
 $('bar').addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b||!B)return;pick(b.dataset.k)});
-function pick(k){if(!B||!(B.story?S.run.units.includes(k):S.owned[k]))return;B.place=B.place===k?null:k;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',b.dataset.k===B.place));renderSel()}
+function pick(k){if(!B||!(B.sandbox?U[k]:B.story?S.run.units.includes(k):S.owned[k]))return;B.place=B.place===k?null:k;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',b.dataset.k===B.place));renderSel()}
 function ptr(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
 cv.addEventListener('pointermove',e=>{if(!B)return;[B.hx,B.hy]=ptr(e)});
 cv.addEventListener('pointerleave',()=>{if(B&&!B.place){B.hx=-99}});
@@ -1965,7 +1979,7 @@ cv.addEventListener('pointerdown',e=>{
 });
 $('b-wave').onclick=startWave;
 $('b-fs').onclick=()=>{if(B)setFS(!document.body.classList.contains('fs'))};
-$('b-speed').onclick=()=>{if(!B)return;B.speed=B.speed===1?2:B.speed===2?3:1;$('spd').textContent=`${B.speed}×`};
+$('b-speed').onclick=()=>{if(!B)return;const L=B.sandbox?[1,2,3,5]:[1,2,3];B.speed=L[(L.indexOf(B.speed)+1)%L.length];$('spd').textContent=`${B.speed}×`};
 $('b-auto').onclick=()=>{if(!B)return;B.auto=!B.auto;$('b-auto').setAttribute('aria-checked',String(B.auto));if(B.auto&&!B.waveOn)B.autoT=1.2};
 $('b-quit').onclick=()=>{if(!B||B.over)return;if(B.quitArm>Date.now()){end(false,true);return}B.quitArm=Date.now()+3000;$('b-quit').textContent='Sicher?';setTimeout(()=>{if(B)$('b-quit').textContent=B.endless?'Beenden':'Aufgeben'},3000)};
 addEventListener('keydown',e=>{if(!B||B.over||view!=='battle')return;
@@ -1991,7 +2005,39 @@ function end(win,quit){
     ${win?'':'<p class="mut">Tipp: Öffne Kisten für stärkere Soldaten und baue früh Upgrades.</p>'}
     <div class="row">${win?`<button class="primary" data-act="lv" data-lv="${lv+1}">Level ${lv+1}</button>`:`<button class="primary" data-act="lv" data-lv="${lv}">Nochmal</button>`}<button data-act="crates">Kisten öffnen</button><button data-act="home">Zur Basis</button></div>`)},quit?300:1500);
 }
-function endEndless(quit){
+function endSandbox(){B.over=true;const b=B,done=b.wave-(b.waveOn?1:0);S.stats=b.realStats;save();sfx('click');
+  setTimeout(()=>{if(B!==b)return;modal(`<h2>Sandkasten beendet</h2><p class="mut">Zuletzt Welle ${b.wave} auf ${b.map.n} · ${fmt(b.kills)} Gegner besiegt</p><p class="mut">Im Sandkasten gibt es keine Belohnungen, dein Spielstand bleibt unverändert.</p>
+    <div class="row"><button class="primary" data-act="sbagain">Nochmal</button><button data-act="home">Zur Basis</button></div>`)},250)}
+const SBHP=[[.25,'25 %'],[.5,'50 %'],[1,'100 %'],[2,'200 %'],[5,'500 %'],[20,'2000 %']];
+function sbPanel(){if(!B||!B.sandbox)return;modal(`<h2>Sandkasten</h2><div class="sbx" id="sbx"></div><div class="row"><button class="primary" data-act="close">Fertig</button></div>`);sbRender()}
+function sbRender(){const el=$('sbx');if(!el||!B)return;const o=B.sb,nx=B.wave+1;
+  const tg=(id,t,d,on)=>`<div class="sbt"><span>${t}<small>${d}</small></span><button class="sw ghostb" role="switch" aria-checked="${!!on}" data-sb="${id}"><span class="knob"></span>${on?'An':'Aus'}</button></div>`;
+  el.innerHTML=`<div class="sbg">
+   <div class="sbc"><h3>Regeln</h3>${tg('cash','Unendlich Geld','Alles kostet nichts',o.cash)}${tg('lives','Unendlich Leben','Die Basis fällt nie',o.lives)}${tg('free','Freie Pfade','Alle 3 Pfade bis Stufe 5',o.free)}
+     ${o.cash?'':`<div class="sbr"><button data-sb="add" data-v="1000">+1.000 Geld</button><button data-sb="add" data-v="10000">+10.000</button><button data-sb="add" data-v="100000">+100.000</button></div>`}</div>
+   <div class="sbc"><h3>Wellen</h3><div class="sbt"><span>Nächste Welle<small>${B.waveOn?'Gerade läuft Welle '+B.wave:'Bosse kommen alle 5 Wellen'}</small></span></div><div class="sbw"><button data-sb="w" data-v="-10">−10</button><button data-sb="w" data-v="-1">−</button><b>${nx}</b><button data-sb="w" data-v="1">+</button><button data-sb="w" data-v="10">+10</button></div>
+     <div class="sbr"><button class="primary" data-sb="go" ${B.waveOn?'disabled':''}>Welle ${nx} starten</button></div>
+     <div class="sbt"><span>Gegner-Stärke<small>Lebenspunkte der Gegner</small></span></div><div class="seg">${SBHP.map(([v,l])=>`<button data-sb="hp" data-v="${v}" class="${o.hp===v?'on':''}">${l}</button>`).join('')}</div></div>
+   <div class="sbc"><h3>Aufräumen</h3><div class="sbr"><button data-sb="clrE">${ic('x')}Alle Gegner entfernen</button><button data-sb="clrT">${ic('sell')}Alle Truppen entfernen</button><button data-sb="maxT">${ic('up')}Alle Truppen auf ${o.free?'5·5·5':'5·2·0'}</button></div></div></div>
+  <div class="sbc"><div class="sbt"><h3>Gegner herbeirufen</h3><div class="seg">${[1,5,20].map(n=>`<button data-sb="n" data-v="${n}" class="${o.n===n?'on':''}">${n}×</button>`).join('')}</div></div>
+   <div class="sbe">${Object.keys(E).map(k=>`<button data-sb="spawn" data-v="${k}"><canvas data-e="${k}" width="112" height="112"></canvas>${E[k].n}</button>`).join('')}</div></div>`;
+  portraits(el)}
+$('mbox').addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(!b||!B||!B.sandbox)return;const a=b.dataset.sb,v=b.dataset.v,o=B.sb;sfx('click');
+  if(a==='cash'){o.cash=!o.cash;if(!o.cash)B.cash=5000}
+  else if(a==='lives'){o.lives=!o.lives;if(!o.lives)B.lives=Math.max(B.lives,20)}
+  else if(a==='free'){o.free=!o.free;if(!o.free)for(const t of B.towers){const u=upOf(t);if(u.filter(x=>x>0).length>2||u.filter(x=>x>2).length>1)toast('Bereits gekaufte Upgrades bleiben erhalten')}}
+  else if(a==='add')B.cash+=+v;
+  else if(a==='w'){if(!B.waveOn)B.wave=Math.max(0,Math.min(999,B.wave+ +v))}
+  else if(a==='go'){if(!B.waveOn){closeModal();startWave();return}}
+  else if(a==='hp')o.hp=+v;
+  else if(a==='n')o.n=+v;
+  else if(a==='spawn'){for(let i=0;i<o.n;i++)B.queue.push({type:v,gap:E[v].boss?1.2:.3});toast(`${o.n}× ${E[v].n} herbeigerufen`);return}
+  else if(a==='clrE'){B.enemies=[];B.queue=[];toast('Alle Gegner entfernt')}
+  else if(a==='clrT'){B.towers=[];B.mines=[];B.planes=[];B.sel=null;renderSel();toast('Alle Truppen entfernt')}
+  else if(a==='maxT'){for(const t of B.towers){t.up=o.free?[5,5,5]:[5,2,0];t.fx=fxOf(t)}renderSel();toast('Alle Truppen ausgebaut')}
+  hud(true);renderSel();sbRender()});
+$('b-sb').onclick=()=>sbPanel();
+function endEndless(quit){if(B.sandbox)return endSandbox();
   B.over=true;const b=B,j=b.emap,done=b.wave-(b.waveOn?1:0),old=S.best[j]||0,rec=done>old;
   let coins=b.earned+Math.floor(b.kills/4);if(rec&&done>=5)coins+=50;
   if(rec)S.best[j]=done;S.coins+=coins;save();
@@ -2191,7 +2237,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='1.3.6',UPDATE_URL='';
+const APPVER='1.3.7',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -2282,12 +2328,12 @@ $('prep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b|
   if(b.dataset.pp==='go'&&S.load.length){const p=PREP;startBattle(p.em!=null?1:p.lv,p.em!=null?p.em:undefined)}});
 
 function toast(s){const el=$('toast');el.textContent=s;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
-function leaveBattle(){if(document.body.classList.contains('fs'))setFS(false,true);B=null;document.body.classList.remove('inb');$('sub').textContent='Spielzeug-Tower-Defense'}
+function leaveBattle(){if(B&&B.sandbox)S.stats=B.realStats;$('b-sb').hidden=true;if(document.body.classList.contains('fs'))setFS(false,true);B=null;document.body.classList.remove('inb');$('sub').textContent='Spielzeug-Tower-Defense'}
 
 /* ---------- loop ---------- */
 let last=0;
 function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-  if(B&&view==='battle'){if(!B.over)for(let i=0;i<B.speed&&!B.over;i++)step(dt);else{updFx(dt);B.shake=Math.max(0,B.shake-dt)}draw();hud();perfTick(dt)}
+  if(B&&view==='battle'){if(B.sandbox&&B.sb.cash)B.cash=1e9;if(!B.over)for(let i=0;i<B.speed&&!B.over;i++)step(dt);else{updFx(dt);B.shake=Math.max(0,B.shake-dt)}draw();hud();perfTick(dt)}
   requestAnimationFrame(frame)}
 
 /* ---------- lobby screens ---------- */
@@ -2311,12 +2357,13 @@ function renderModes(){
   const pm=S.pmode||'level',okE=S.maxLv>=2,r=S.run;
   const cards=[['level','Level',`Level ${S.lv} · ${mapOf(S.lv).n}`,S.maxLv>1?`${S.maxLv-1} Level geschafft`:'Noch kein Level geschafft',mapOf(S.lv)],
     ['story','Feldzug',r?`Etappe ${Math.min(r.step+1,STEPS)} von ${STEPS} · ${r.lives} Leben · Rang ${r.rank}`:'11 Etappen, 3 Akte, 3 Bosse',r?'Feldzug läuft – weiter geht\'s':`Bester Feldzug: ${Math.min(S.story.best||0,STEPS)}/${STEPS} · Siege: ${S.story.wins}`,MAPS[4]],
-    ['endless','Endlos',okE?'Unendlich viele Wellen':'Gewinne Level 1 zum Freischalten',okE?`Rekord: ${Math.max(0,...Object.values(S.best||{}))} Wellen`:'Gesperrt',MAPS[S.emap||0]]];
+    ['endless','Endlos',okE?'Unendlich viele Wellen':'Gewinne Level 1 zum Freischalten',okE?`Rekord: ${Math.max(0,...Object.values(S.best||{}))} Wellen`:'Gesperrt',MAPS[S.emap||0]],
+    ['sandbox','Sandkasten','Unendlich Geld, alle Truppen, Wellen nach Wahl','Zum Ausprobieren · ohne Belohnungen',MAPS[S.sbmap||0]]];
   $('modes').innerHTML=cards.map(([id,t,d,p])=>`<button class="mode${id===pm&&id!=='story'?' on':''}" data-mode="${id}">${id==='story'&&r?'<span class="badge">Läuft</span>':''}${id==='endless'&&!okE?`<span class="badge">${ic('lock')}</span>`:''}<canvas width="640" height="280"></canvas><span class="mb"><span class="mt">${t}</span><span>${d}</span><span class="mp">${p}</span></span></button>`).join('');
   $('modes').querySelectorAll('canvas').forEach((c,i)=>modeArt(c,cards[i][4],cards[i][0]));
-  $('pm-level').hidden=pm!=='level';$('endless').hidden=pm!=='endless';
+  $('pm-level').hidden=pm!=='level';$('endless').hidden=pm!=='endless';$('sandbox').hidden=pm!=='sandbox';
 }
-$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m==='story'){show('story');return}S.pmode=m;save();renderModes();const t=m==='level'?$('pm-level'):$('endless');t.classList.remove('anim');void t.offsetWidth;t.classList.add('anim');t.style.animation='vin .35s both';setTimeout(()=>t.style.animation='',400)});
+$('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m==='story'){show('story');return}S.pmode=m;save();renderModes();const t=m==='level'?$('pm-level'):m==='sandbox'?$('sandbox'):$('endless');t.classList.remove('anim');void t.offsetWidth;t.classList.add('anim');t.style.animation='vin .35s both';setTimeout(()=>t.style.animation='',400)});
 function renderPlay(){renderModes();
   if(S.lv>S.maxLv)S.lv=S.maxLv;const lv=S.lv,m=mapOf(lv);
   $('pt').textContent=`Level ${lv} · ${m.n}`;$('pd').textContent=`${MAXW} Wellen${m.path2?' · 2 Wege':''} · Boss in Welle 5 und ${MAXW} · Sieg bringt ${reward(lv)}+ Diamanten`;
@@ -2334,10 +2381,15 @@ function renderPlay(){renderModes();
     ${ok?`<button class="gold big" id="b-endless">Endlos starten · ${MAPS[em].n}</button>`:''}</div>
     <div class="emaps stag">${MAPS.map((mm,j)=>{const un=ok&&j<S.maxLv-1;return`<button class="emap${un&&j===em?' on':''}" data-em="${j}" ${un?'':'disabled'}><canvas data-map="${j}" width="192" height="120"></canvas><b>${mm.n}</b><small>${un?(S.best[j]?`Rekord: ${S.best[j]} Wellen`:'Noch kein Rekord'):'Gesperrt'}</small></button>`}).join('')}</div>`;
   $('endless').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,192,120));
+  const sm=S.sbmap||0;$('sandbox').innerHTML=`<div class="top"><div><h2>Sandkasten</h2><p>Unendlich Geld und Leben, alle 15 Truppen, freie Wahl der Welle und Gegner zum Herbeirufen. Perfekt zum Ausprobieren von Upgrades. Hier gibt es keine Diamanten, Rekorde oder Quest-Fortschritte.</p></div>
+    <button class="gold big" id="b-sbx">Sandkasten starten · ${MAPS[sm].n}</button></div>
+    <div class="emaps stag">${MAPS.map((mm,j)=>`<button class="emap${j===sm?' on':''}" data-sm="${j}"><canvas data-map="${j}" width="192" height="120"></canvas><b>${mm.n}</b><small>Alle Karten offen</small></button>`).join('')}</div>`;
+  $('sandbox').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,192,120));
   $('lvls').innerHTML=h;$('lvls').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,160,100));
 }
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||b.disabled)return;S.lv=+b.dataset.lv;save();renderPlay()});
 $('b-go').onclick=()=>openPrep({lv:S.lv});
+$('sandbox').addEventListener('click',e=>{const m=e.target.closest('[data-sm]');if(m){S.sbmap=+m.dataset.sm;save();renderPlay();sfx('click');return}if(e.target.closest('#b-sbx'))startBattle(1,S.sbmap||0,null,true)});
 $('endless').addEventListener('click',e=>{const m=e.target.closest('.emap');if(m&&!m.disabled){S.emap=+m.dataset.em;save();renderPlay();sfx('click');return}
   if(e.target.closest('#b-endless'))openPrep({em:S.emap})});
 
@@ -2424,6 +2476,7 @@ $('modal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(a==='newrun'){leaveBattle();newRun()}
   if(a==='freegold'){leaveBattle();show('crates');openCrate(2,true)}
   if(a==='home'){leaveBattle();show('play')}
+  if(a==='sbagain'){leaveBattle();startBattle(1,S.sbmap||0,null,true)}
   if(a==='crates'){leaveBattle();show('crates')}});
 
 
@@ -2432,7 +2485,7 @@ let LDB=null,LUSR=null,LUID=null,LROWS=null,LERR='',LCAN=null,LMINE=null,LLAST='
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const num=v=>Number.isFinite(+v)?Math.max(0,Math.floor(+v)):0;
 function myLB(){const e={};MAPS.forEach((m,j)=>{const v=S.best?.[j]|0;if(v>0)e[j]=v});
-  return{endless:e,endlessMax:Math.max(0,...Object.values(e)),storyWins:S.story?.wins|0,storyBest:Math.min(S.story?.best|0,STEPS),storyRank:S.story?.rank|0,levels:Math.max(0,(S.maxLv|0)-1),kills:S.stats?.kills|0}}
+  return{endless:e,endlessMax:Math.max(0,...Object.values(e)),storyWins:S.story?.wins|0,storyBest:Math.min(S.story?.best|0,STEPS),storyRank:S.story?.rank|0,levels:Math.max(0,(S.maxLv|0)-1),kills:(B&&B.sandbox?B.realStats:S.stats)?.kills|0}}
 function mergeLB(a,b){if(!b)return a;const e={...a.endless};for(const k in(b.endless||{}))e[k]=Math.max(e[k]|0,num(b.endless[k]));
   const o={endless:e,endlessMax:Math.max(0,...Object.values(e))};for(const k of['storyWins','storyBest','storyRank','levels','kills'])o[k]=Math.max(a[k]|0,num(b[k]));return o}
 function pushLB(){if(!LDB||!LUID||LMINE===undefined||LCAN===false)return;clearTimeout(LT);LT=setTimeout(writeLB,2500)}

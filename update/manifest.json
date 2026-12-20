@@ -1,12 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neue Upgrade-Skins: jede Truppe sieht pro Pfad passend aus",
-      "Stufe 5 färbt die ganze Figur in der Pfadfarbe (z. B. goldener Schütze, Geister-Scharfschütze)",
-      "Panzer, Flugzeug und Tesla-Roboter bekommen eigene Umbauten statt Umhang und Krone"
+      "Neuer Spielmodus: Sandkasten",
+      "Unendlich Geld und Leben, alle 15 Truppen, freie Wahl der Welle",
+      "Gegner herbeirufen, Gegner-Stärke einstellen, freie Pfade bis 5/5/5, Tempo bis 5x",
+      "Keine Belohnungen, dein Spielstand bleibt unverändert"
     ]
   }
 }
