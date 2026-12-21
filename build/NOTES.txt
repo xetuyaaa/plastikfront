@@ -1,1 +1,1 @@
-Einstellungen: Lautstärke-Regler ragen nicht mehr über den Rand, Prozentanzeige wieder sichtbar
+Einstellungen neu gestaltet: alles auf einen Blick in drei Bereichen, Fertig-Knopf oben rechts

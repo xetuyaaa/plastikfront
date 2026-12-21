@@ -860,6 +860,17 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--hdr) 88%,#fff),
 .setr{grid-template-columns:minmax(0,1fr) minmax(100px,170px) 50px!important;overflow:hidden}.setr input[type=range]{width:100%!important;min-width:0;margin:0}.setr em{min-width:0!important}.setr>button{grid-column:2/-1;justify-self:end}
 @media(max-width:600px){.setr{grid-template-columns:minmax(0,1fr) 50px!important}.setr input[type=range]{grid-column:1/-1}.setr>button{grid-column:2}}
 .setr:has(>button){grid-template-columns:minmax(0,1fr) auto!important}.setr:has(>button)>button{grid-column:2!important}.setr:has(>.seg){grid-template-columns:minmax(0,1fr)!important}.setr:has(>.seg)>.seg{grid-column:1!important}
+.box.setbox{max-width:min(900px,96vw);text-align:left;padding:18px 20px 20px}
+.seth{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.seth h2{margin:0;font-family:'Black Ops One',Impact,sans-serif;font-size:28px}
+.setx{min-height:40px;padding:0 16px;gap:6px}.setx svg{width:18px;height:18px}
+.setgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:860px){.setgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.setgrid{grid-template-columns:1fr}}
+.setc{display:grid;gap:8px;align-content:start;padding:12px 14px 14px;border-radius:18px;background:linear-gradient(180deg,color-mix(in srgb,var(--sc) 14%,var(--card2)),var(--card2));border:1.5px solid color-mix(in srgb,var(--sc) 35%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.setc h3{margin:0 0 2px;display:flex;gap:8px;align-items:center;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--sc)}.setc h3 svg{width:20px;height:20px;padding:5px;box-sizing:content-box;border-radius:10px;background:color-mix(in srgb,var(--sc) 22%,transparent)}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center;min-height:36px;font-weight:700;font-size:14.5px}
+.sr .sw{min-height:32px;padding:0 10px 0 6px;font-size:13px;gap:6px}
+.sr.sl input{grid-column:1/-1;width:100%;margin:0;accent-color:#f2b632;height:22px}.sr.sl em{font-style:normal;font-weight:800;font-size:13px;color:var(--mut)}
+.sr.ss{grid-template-columns:1fr}.sr.ss .seg{flex-wrap:nowrap;justify-content:stretch}.sr.ss .seg button{flex:1;min-height:30px;padding:0 6px;font-size:12.5px}
+.setbtns{display:grid;gap:6px;margin-top:4px}.setbtns button{min-height:36px;font-size:13.5px;width:100%}
 </style>
 </head>
 <body>
@@ -2031,21 +2042,20 @@ function musTick(){if(!MUS||AC.state!=='running')return;const want=view==='battl
     else if(b8===0||b8===4)mnote('sine',mf(ch[0]-12),t0,e8*3.5,.08,600);
     const m=mel[s];if(m!=null){mnote('triangle',mf(m),t0,e8*1.9,.045,2600);mnote('sine',mf(m+12),t0,e8*1.2,.012)}
     MUS.next+=e8;MUS.step++}}
-function settingsMenu(){const ui=(UIS.find(x=>x[0]===(S.uis||1))||UIS[1]);
-  modal(`<h2>Einstellungen</h2><div class="setg">
-   <div class="setr"><span><b>Effekte</b><small>Schüsse, Explosionen, Knöpfe</small></span><input type="range" min="0" max="100" value="${Math.round((S.vol??.8)*100)}" data-set="vol"><em id="sv-vol">${Math.round((S.vol??.8)*100)} %</em></div>
-   <div class="setr"><span><b>Musik</b><small>Ruhig in der Basis, spannend im Kampf</small></span><input type="range" min="0" max="100" value="${Math.round((S.mvol??.45)*100)}" data-set="mvol"><em id="sv-mvol">${Math.round((S.mvol??.45)*100)} %</em></div>
-   <div class="setr"><span><b>Ton</b><small>Alles stummschalten</small></span><button class="sw ghostb" role="switch" aria-checked="${!S.mute}" data-set="mute"><span class="knob"></span>${S.mute?'Aus':'An'}</button></div>
-   <div class="setr"><span><b>Design</b><small>Hell oder dunkel</small></span><div class="seg">${[['dark','Dunkel'],['light','Hell']].map(([k,n])=>`<button data-set="theme" data-v="${k}" class="${effTheme()===k?'on':''}">${n}</button>`).join('')}</div></div>
-   <div class="setr"><span><b>UI-Größe</b><small>Schrift und Knöpfe</small></span><div class="seg">${UIS.map(([v,n])=>`<button data-set="ui" data-v="${v}" class="${ui[0]===v?'on':''}">${n}</button>`).join('')}</div></div>
-   <div class="setr"><span><b>Leistungsmodus</b><small>Weniger Effekte für schwächere Geräte</small></span><button class="sw ghostb" role="switch" aria-checked="${!!S.perf}" data-set="perf"><span class="knob"></span>${S.perf?'An':'Aus'}</button></div>
-   <div class="setr"><span><b>Vollbild im Kampf</b><small>Kämpfe direkt im Vollbild starten</small></span><button class="sw ghostb" role="switch" aria-checked="${!!S.fs}" data-set="fs"><span class="knob"></span>${S.fs?'An':'Aus'}</button></div>
-   <div class="setr"><span><b>Schadenszahlen</b><small>Kleine Zahlen bei jedem Treffer</small></span><button class="sw ghostb" role="switch" aria-checked="${!!S.dmgnum}" data-set="dmgnum"><span class="knob"></span>${S.dmgnum?'An':'Aus'}</button></div>
-   <div class="setr"><span><b>Farbenblind-Modus</b><small>Gut unterscheidbare Farben für Seltenheiten</small></span><button class="sw ghostb" role="switch" aria-checked="${!!S.cb}" data-set="cb"><span class="knob"></span>${S.cb?'An':'Aus'}</button></div>
-   <div class="setr"><span><b>Tastenkürzel</b><small>Alle Tasten auf einen Blick (Taste ?)</small></span><button data-set="keys">Anzeigen</button></div>
-   <div class="setr"><span><b>Tutorial</b><small>Beim nächsten Level 1 noch einmal zeigen</small></span><button data-set="tut">${S.tut?'Neu starten':'Ist aktiv'}</button></div>
-   <div class="setr"><span><b>Spielstand</b><small>Sichern, übertragen, laden${CLOUD?' · Cloud-Sync aktiv':''}</small></span><button data-set="save">Öffnen</button></div>
-  </div><div class="row"><button class="primary" data-act="close">Fertig</button></div>`)}
+function settingsMenu(){const ui=(UIS.find(x=>x[0]===(S.uis||1))||UIS[1]),pct=v=>Math.round((v)*100);
+  const sw=(k,on,lbl)=>`<div class="sr"><span>${lbl}</span><button class="sw ghostb" role="switch" aria-checked="${!!on}" data-set="${k}" aria-label="${lbl}"><span class="knob"></span>${on?'An':'Aus'}</button></div>`;
+  const sl=(k,v,lbl)=>`<div class="sr sl"><span>${lbl}</span><em id="sv-${k}">${pct(v)} %</em><input type="range" min="0" max="100" value="${pct(v)}" data-set="${k}" aria-label="${lbl}"></div>`;
+  const I={snd:'M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13',eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',pad:'M6 11h4M8 9v4M15 12h.01M18 10h.01M17.3 5H6.7A4.7 4.7 0 0 0 2 9.7V15a3 3 0 0 0 5.3 1.9L9 15h6l1.7 1.9A3 3 0 0 0 22 15V9.7A4.7 4.7 0 0 0 17.3 5z'};
+  const hd=(ic2,t)=>`<h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${I[ic2]}"/></svg>${t}</h3>`;
+  modal(`<div class="seth"><h2>Einstellungen</h2><button class="gold setx" data-act="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fertig</button></div>
+  <div class="setgrid">
+   <section class="setc" style="--sc:#2f7fd6">${hd('snd','Ton')}${sl('vol',S.vol??.8,'Effekte')}${sl('mvol',S.mvol??.45,'Musik')}${sw('mute',!S.mute,'Ton an')}</section>
+   <section class="setc" style="--sc:#9b4fd1">${hd('eye','Darstellung')}<div class="sr ss"><span>Design</span><div class="seg">${[['dark','Dunkel'],['light','Hell']].map(([k,n])=>`<button data-set="theme" data-v="${k}" class="${effTheme()===k?'on':''}">${n}</button>`).join('')}</div></div>
+     <div class="sr ss"><span>UI-Größe</span><div class="seg">${UIS.map(([v,n])=>`<button data-set="ui" data-v="${v}" class="${ui[0]===v?'on':''}" title="${n}">${n.replace('Sehr groß','XL').replace('Riesig','XXL')}</button>`).join('')}</div></div>
+     ${sw('cb',S.cb,'Farbenblind-Modus')}${sw('perf',S.perf,'Leistungsmodus')}</section>
+   <section class="setc" style="--sc:#5fae3a">${hd('pad','Spiel')}${sw('fs',S.fs,'Kämpfe im Vollbild')}${sw('dmgnum',S.dmgnum,'Schadenszahlen')}
+     <div class="setbtns"><button data-set="keys">Tastenkürzel</button><button data-set="tut">${S.tut?'Tutorial neu':'Tutorial aktiv'}</button><button data-set="save">Spielstand${CLOUD?' · Cloud':''}</button></div></section>
+  </div>`);$('mbox').classList.add('setbox')}
 $('mbox').addEventListener('input',e=>{const t=e.target.closest('input[data-set]');if(!t)return;const v=+t.value/100,k=t.dataset.set;S[k]=v;$('sv-'+k).textContent=t.value+' %';if(k==='vol'&&MG)MG.gain.value=.55*v;if(k==='mvol'){musStart();musVol()}clearTimeout(t._s);t._s=setTimeout(()=>{save();if(k==='vol')sfx('coin')},250)});
 $('mbox').addEventListener('click',e=>{const b=e.target.closest('button[data-set]');if(!b)return;const k=b.dataset.set;
   if(k==='mute'){S.mute=!S.mute;muteIcon();musVol()}else if(k==='theme'){S.theme=b.dataset.v;applyTheme()}else if(k==='ui'){S.uis=+b.dataset.v;applyUI()}else if(k==='perf'){S.perf=!S.perf;applyPerf()}else if(k==='fs'){S.fs=!S.fs}else if(k==='dmgnum'){S.dmgnum=!S.dmgnum}else if(k==='cb'){S.cb=!S.cb;applyCB();if(view!=='battle')show(view)}else if(k==='keys'){keysMenu();return}else if(k==='tut'){S.tut=0;toast('Das Tutorial startet beim nächsten Level 1')}else if(k==='save'){saveMenu();return}
@@ -3092,7 +3102,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='2.1.2',UPDATE_URL='';
+const APPVER='2.1.3',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -3577,7 +3587,7 @@ function renderQuests(){renderAch();
 $('quests').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUESTS.find(x=>x.id===b.dataset.q),i=qinfo(q);if(i.prog<i.need)return;
   S.coins+=i.rw;S.qt[q.id]=i.tier+1;S.qb[q.id]=S.stats[q.id];save();refreshTop();renderQuests();bump()});
 
-function modal(h){document.body.classList.add('modal-open');$('mbox').innerHTML=h;$('mbox').querySelectorAll('.dmgr').forEach(portraits);const m=$('modal');m.classList.remove('out');if(m.hidden){m.hidden=false}else{const b=$('mbox');b.style.animation='none';void b.offsetWidth;b.style.animation=''}}
+function modal(h){document.body.classList.add('modal-open');$('mbox').classList.remove('setbox');$('mbox').innerHTML=h;$('mbox').querySelectorAll('.dmgr').forEach(portraits);const m=$('modal');m.classList.remove('out');if(m.hidden){m.hidden=false}else{const b=$('mbox');b.style.animation='none';void b.offsetWidth;b.style.animation=''}}
 function closeModal(){const m=$('modal');document.body.classList.remove('modal-open');if(m.hidden)return;if(RM){m.hidden=true;return}m.classList.add('out');setTimeout(()=>{if(m.classList.contains('out')){m.hidden=true;m.classList.remove('out')}},180)}
 $('modal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(!a)return;
   if(a==='close'){closeModal();return}
