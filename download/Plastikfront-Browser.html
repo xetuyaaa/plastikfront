@@ -3089,7 +3089,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='2.1.0',UPDATE_URL='';
+const APPVER='2.1.1',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -3481,6 +3481,9 @@ function renderHub(){const el=$('hub');if(!el)return;const lv=S.lv,m=mapOf(lv),d
   modeArt($('hubplay'),m,'level');modeArt($('hubstory'),MAPS[4],'story');
   el.classList.remove('in');void el.offsetWidth;el.classList.add('in');startField();heroTalk(hk,1)}
 $('hub').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;sfx('click');
+  if(g==='sandbox'){startBattle(1,S.sbmap||0,null,true);return}
+  if(g==='endless'){if(S.maxLv<2){toast('Gewinne zuerst Level 1');return}openPrep({em:Math.min(S.emap||0,Math.max(0,S.maxLv-2))});return}
+  if(g==='daily'){startDaily();return}
   if(g==='play'||g==='daily'||g==='sandbox'||g==='endless'||g==='custom'){if(g==='endless'&&S.maxLv<2){toast('Gewinne zuerst Level 1');return}S.pmode=g==='play'?'level':g;save();vt(()=>show('play'));return}
   if(g==='hero'){S.atab='heroes';vt(()=>show('army'));return}
   if(g==='save'){saveMenu();return}

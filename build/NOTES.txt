@@ -1,3 +1,1 @@
-Neuer Look: Plastik-Glanz auf allen Figuren, polierte Knöpfe, Karten und Fenster
-Karten mit Lichtstimmung, weichen Schatten und Animationen (Schnee, Blätter, Blasen, Staub, Dampf, Wasserwellen)
-Skins mit eigenen Mustern: Schnee, Tarnflecken, Nacht, Neon, Retro, Glitzer, Galaxie
+Basis: Sandkasten und Tagesaufgabe starten direkt, Endlos öffnet direkt die Einsatz-Vorbereitung
