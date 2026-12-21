@@ -604,6 +604,7 @@ body.fs .hxp,body.fs .hnext{background:rgba(255,255,255,.08)}body.fs .hxp span{t
 .hlvl li span{color:var(--mut);font-size:12px}.hlvl li.ab{box-shadow:inset 0 0 0 2px var(--hc)}.hlvl li.ab em{background:var(--hc);color:#fff}.hlvl li.on em{background:#f2b632;color:#1d2310}
 @media(max-width:600px){.hlvl{grid-template-columns:1fr}}
 .hprep{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--card2);border-left:4px solid #f2b632}
+.aas{display:none}@media(max-width:600px){.aal{display:none}.aas{display:inline}}
 </style>
 </head>
 <body>
@@ -656,6 +657,7 @@ body.fs .hxp,body.fs .hnext{background:rgba(255,255,255,.08)}body.fs .hxp span{t
       <button id="b-wave" class="primary">Welle starten</button>
       <button id="b-speed" class="ghostb" aria-label="Tempo"><svg class="i " viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg><span id="spd">1×</span></button>
       <button id="b-auto" class="sw ghostb" role="switch" aria-checked="false"><span class="knob"></span>Auto</button>
+      <button id="b-autoab" class="sw ghostb" role="switch" aria-checked="false" title="Fähigkeiten von Held und Truppen automatisch einsetzen (Taste A)"><span class="knob"></span><span class="aal">Auto-Fähigkeiten</span><span class="aas">Fähigk.</span></button>
       <button id="b-fs" class="ghostb" title="Vollbild (Taste F)"></button>
       <button id="b-quit" class="ghostb">Aufgeben</button>
     </div>
@@ -1674,7 +1676,7 @@ function applyPerf(){document.body.classList.toggle('lowfx',!!S.perf);if(B)resiz
 function applyTheme(){document.documentElement.setAttribute('data-mode',effTheme());const d=effTheme()==='dark';$('themebtn').innerHTML=ic(d?'sun':'moon');$('themebtn').setAttribute('aria-label',d?'Helles Design':'Dunkles Design')}
 $('themebtn').onclick=e=>{const go=()=>{S.theme=effTheme()==='dark'?'light':'dark';save();applyTheme()};if(!RM&&document.startViewTransition){const r=$('themebtn').getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,h=document.documentElement;h.style.setProperty('--tx',x+'px');h.style.setProperty('--ty',y+'px');h.style.setProperty('--tr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');h.classList.add('thx');const t=document.startViewTransition(go);t.finished.finally(()=>h.classList.remove('thx'))}else go();sfx('click');const b=$('themebtn');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')};
 try{new MutationObserver(()=>{if(!S.theme)applyTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(!S.theme)applyTheme()})}catch(e){}
-document.addEventListener('click',e=>{const b=e.target.closest('nav button,.lv,.ub,#sel button,#modal button,#b-speed,#b-auto,#b-quit');if(b)sfx('click')});
+document.addEventListener('click',e=>{const b=e.target.closest('nav button,.lv,.ub,#sel button,#modal button,#b-speed,#b-auto,#b-autoab,#b-quit');if(b)sfx('click')});
 function bump(){const c=$('coinbox');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');sfx('coin')}
 
 /* ---------- battle ---------- */
@@ -1761,7 +1763,7 @@ function startBattle(lv,em,stg,sb){
   B.hk=S.hero&&hOwned(S.hero)?S.hero:sb?(HKEYS.includes(S.hero)?S.hero:'h_stahl'):null;B.hero=null;
   $('b-sb').hidden=!sb;$('b-sb').innerHTML=ic('box')+'Sandkasten';
   document.body.classList.add('inb');if(story){S.run.bonus=0;S.run.curse=0;save()}$('sub').textContent=sb?`Sandkasten · ${m.n}`:story?`Feldzug · Etappe ${S.run.step+1}: ${stg.t}`:endless?`Endlosmodus · ${m.n}`:`Level ${lv} · ${m.n}`;$('b-quit').textContent=endless?'Beenden':'Aufgeben';
-  show('battle');setFS(!!S.fs,true);fitStage();resize();renderBar();renderSel();renderHDock();hud(true);$('spd').textContent='1×';$('b-auto').setAttribute('aria-checked','false');
+  show('battle');setFS(!!S.fs,true);fitStage();resize();renderBar();renderSel();renderHDock();hud(true);$('spd').textContent='1×';$('b-auto').setAttribute('aria-checked','false');$('b-autoab').setAttribute('aria-checked',String(!!S.autoab));
   toast(sb?'Sandkasten: Oben über „Sandkasten“ stellst du Geld, Wellen und Gegner ein':'Wähle einen Soldaten und setze ihn neben die Straße');
 }
 function makeWave(w,lv){
@@ -1890,7 +1892,7 @@ function step(dt){
   B.mines=B.mines.filter(m=>!m.done);
   for(const t of B.towers){const ai=abOf(t);
     if(ai){const was=t.ab;t.ab=Math.max(0,(t.ab==null?10:t.ab)-dt);if(was>0&&t.ab===0){fx({type:'txt',x:t.x,y:t.y-70,s:AB[ai].n+' bereit!',life:1.2});sfx('coin')}
-      if(window.__autoAb&&t.ab===0&&B.waveOn&&(B.enemies.filter(e=>!e.dead&&Math.hypot(e.x-t.x,e.y-t.y)<stat(t).range*1.3).length>=4||['cash','rally','strike','glueall','snipe'].includes(ai)&&B.enemies.length>=5))useAbility(t)}
+      if((window.__autoAb||S.autoab)&&t.ab===0&&B.waveOn&&(B.enemies.filter(e=>!e.dead&&Math.hypot(e.x-t.x,e.y-t.y)<stat(t).range*1.3).length>=4||['cash','rally','strike','glueall','snipe'].includes(ai)&&B.enemies.length>=5))useAbility(t)}
     if(t.k==='cmdr'&&!(t.fx&&t.fx.fight)){t.ang+=dt*.6;continue}
     if(t.k==='radio')continue;
     const s=stat(t);t.rng=s.range;t.cd-=dt;t.flash=Math.max(0,t.flash-dt);let tg=null,bv=-1e9;
@@ -2053,7 +2055,12 @@ function heroTick(dt){for(const t of B.towers)if(t.hero){for(let i=0;i<2;i++){co
     t.burst=Math.max(0,(t.burst||0)-dt);t.od=Math.max(0,(t.od||0)-dt);t.cast=Math.max(0,(t.cast||0)-dt)}
   let gone=false;for(const t of B.towers)if(t.tmp!=null){t.tmp-=dt;if(t.tmp<=0){gone=true;smoke(t.x,t.y,5);bits(t.x,t.y,'#8a8f96',8)}}
   if(gone){B.towers=B.towers.filter(t=>t.tmp==null||t.tmp>0);if(B.sel&&!B.towers.includes(B.sel)){B.sel=null;renderSel()}}
-  B.gala=Math.max(0,(B.gala||0)-dt)}
+  B.gala=Math.max(0,(B.gala||0)-dt);
+  if(S.autoab&&B.hero&&B.waveOn){B.aaT=(B.aaT||0)-dt;if(B.aaT<=0){B.aaT=.4;heroAuto(B.hero)}}}
+function heroAuto(h){const live=B.enemies.filter(e=>!e.dead&&!(e.d<22&&!e.drop));if(!live.length)return;const R=stat(h).range,near=r=>live.filter(e=>Math.hypot(e.x-h.x,e.y-h.y)<r),boss=live.some(e=>e.boss);
+  HERO[h.k].ab.forEach((a,i)=>{if(h.lv<HAB[i]||h.hab[i]>0)return;const id=a[0],nr=near(R),nb=nr.some(e=>e.boss);
+    const go=id==='burst'?nr.length>=1:id==='arty'?live.length>=5||boss:id==='turret'?nr.length>=1:id==='over'?nr.length>=2||nb:id==='fan'?near(R*1.5).length>=2||near(R*1.5).some(e=>e.boss):id==='gala'?live.length>=8||boss:false;
+    if(go)heroAb(i)})}
 function heroAura(){const h=B.hero;if(!h)return;const f=h.fx||NOFX,R=U[h.k].range*(f.g||1),od=h.od>0?(f.ho?2:1.6):0;if(!(f.hR||f.hG||f.hD||f.hC||od))return;
   for(const t of B.towers){if(t===h||Math.hypot(t.x-h.x,t.y-h.y)>R)continue;if(f.hR)t.buff=Math.max(t.buff,1+f.hR);if(f.hG)t.rbuf=Math.max(t.rbuf,1+f.hG);if(f.hD)t.dbuf=Math.max(t.dbuf,1+f.hD);if(f.hC)t.det=true;if(od)t.buff*=od}}
 /* hero battle UI */
@@ -2220,10 +2227,11 @@ cv.addEventListener('pointerdown',e=>{
 $('b-wave').onclick=startWave;
 $('b-fs').onclick=()=>{if(B)setFS(!document.body.classList.contains('fs'))};
 $('b-speed').onclick=()=>{if(!B)return;const L=B.sandbox?[1,2,3,5]:[1,2,3];B.speed=L[(L.indexOf(B.speed)+1)%L.length];$('spd').textContent=`${B.speed}×`};
+$('b-autoab').onclick=()=>{S.autoab=!S.autoab;save();$('b-autoab').setAttribute('aria-checked',String(S.autoab));toast(S.autoab?'Fähigkeiten werden automatisch eingesetzt':'Fähigkeiten wieder von Hand');if(B)B.aaT=0};
 $('b-auto').onclick=()=>{if(!B)return;B.auto=!B.auto;$('b-auto').setAttribute('aria-checked',String(B.auto));if(B.auto&&!B.waveOn)B.autoT=1.2};
 $('b-quit').onclick=()=>{if(!B||B.over)return;if(B.quitArm>Date.now()){end(false,true);return}B.quitArm=Date.now()+3000;$('b-quit').textContent='Sicher?';setTimeout(()=>{if(B)$('b-quit').textContent=B.endless?'Beenden':'Aufgeben'},3000)};
 addEventListener('keydown',e=>{if(!B||B.over||view!=='battle')return;
-  const lk=e.key.toLowerCase();if(!e.ctrlKey&&!e.metaKey&&!e.altKey){if(lk==='e'){heroAb(0);return}if(lk==='r'){heroAb(1);return}if(lk==='h'&&B.hk){pick(B.hk);return}}
+  const lk=e.key.toLowerCase();if(!e.ctrlKey&&!e.metaKey&&!e.altKey){if(lk==='e'){heroAb(0);return}if(lk==='r'){heroAb(1);return}if(lk==='h'&&B.hk){pick(B.hk);return}if(lk==='a'){$('b-autoab').click();return}}
   if(e.key==='q'||e.key==='Q'){const t=B.sel&&abOf(B.sel)&&B.sel.ab===0?B.sel:B.towers.find(x=>abOf(x)&&x.ab===0);if(t)useAbility(t);return}
   const zk={z:0,x:1,c:2}[e.key.toLowerCase()];if(zk!=null&&B.sel&&!e.ctrlKey&&!e.metaKey){buyUp(B.sel,zk);return}
   if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey){setFS(!document.body.classList.contains('fs'));return}

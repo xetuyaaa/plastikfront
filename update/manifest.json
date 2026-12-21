@@ -1,13 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neu: Helden! Feldwebel Stahl, Ingenieurin Zange und Feuerwerkerin Funkel",
-      "Helden steigen im Kampf bis Level 20 auf und haben je zwei Fähigkeiten (Tasten E und R)",
-      "Heldenkiste für 240 Diamanten: 8 Splitter setzen einen Helden wie ein Puzzle zusammen",
-      "Held auswählen unter Armee oder vor dem Einsatz"
+      "Neuer Schalter „Auto-Fähigkeiten“: Held und Truppen setzen ihre Fähigkeiten selbst ein",
+      "Umschalten auch mit Taste A, die Einstellung bleibt gespeichert"
     ]
   }
 }
