@@ -794,6 +794,9 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--hdr) 88%,#fff),
 .hud.card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,#fff),var(--card))}
 .stat{background:linear-gradient(180deg,color-mix(in srgb,var(--card2) 90%,#fff),var(--card2))}
 :root[data-mode=light] .phead.phb{box-shadow:0 2px 0 rgba(60,40,10,.06),0 14px 30px -14px rgba(60,40,10,.35)}
+.setr{grid-template-columns:minmax(0,1fr) minmax(100px,170px) 50px!important;overflow:hidden}.setr input[type=range]{width:100%!important;min-width:0;margin:0}.setr em{min-width:0!important}.setr>button{grid-column:2/-1;justify-self:end}
+@media(max-width:600px){.setr{grid-template-columns:minmax(0,1fr) 50px!important}.setr input[type=range]{grid-column:1/-1}.setr>button{grid-column:2}}
+.setr:has(>button){grid-template-columns:minmax(0,1fr) auto!important}.setr:has(>button)>button{grid-column:2!important}.setr:has(>.seg){grid-template-columns:minmax(0,1fr)!important}.setr:has(>.seg)>.seg{grid-column:1!important}
 </style>
 </head>
 <body>

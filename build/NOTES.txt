@@ -1,1 +1,1 @@
-Basis: Sandkasten und Tagesaufgabe starten direkt, Endlos öffnet direkt die Einsatz-Vorbereitung
+Einstellungen: Lautstärke-Regler ragen nicht mehr über den Rand, Prozentanzeige wieder sichtbar
