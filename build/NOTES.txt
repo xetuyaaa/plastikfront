@@ -1,7 +1,3 @@
-Schwierigkeitsstufen Leicht, Normal, Schwer und Medaillen für jede Karte
-Tagesaufgabe: jeden Tag neue Regeln und geliehene Truppen, mit eigener Bestenliste
-Neue Gegner: Schildwagen, Tarnhubschrauber und der Boss Frostpanzer
-Helden-Skins für 500 Diamanten
-Schadensstatistik am Ende jedes Kampfes, Vorschau auf die nächste Welle
-Platzierte Truppen 5 Sekunden lang kostenlos zurücknehmen (Strg+Z)
-Helden-Balance überarbeitet
+Neuer Startbildschirm mit animiertem Logo, Helden und schwebenden Spielzeugen
+Neue Basis als Hauptmenü: Spielen, Held, Tagesaufgabe, Feldzug, Kisten, Armee und mehr auf einen Blick
+Saubere Animationen beim Wechsel, Esc führt zurück zur Basis
