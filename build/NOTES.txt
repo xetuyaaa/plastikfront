@@ -1,8 +1,7 @@
-Neues Einstellungsmenü: Lautstärke für Effekte und Musik, Design, UI-Größe, Leistung, Tutorial, Spielstand
-Hintergrundmusik: ruhig in der Basis, spannend im Kampf
-Pause (Taste P) und Zeitlupe 0,5x
-Fünfter Held: Hauptmann Kette, ein beweglicher Panzer (Taste M)
-Feldzug-Bosse mit Phasen und Lebensleiste
-Eigene Herausforderungen bauen und als Code teilen
-Statistik-Seite und erweiterter Upgrade-Vergleich
-Deutlich schnelleres Zeichnen bei vielen Truppen
+Aufgeräumte Kampf-Leiste: Welle, Pause und Tempo sichtbar, der Rest im Menü
+Seitenleiste im Kampf einklappbar (Taste B)
+Neue Navigation: Zurück zur Basis statt Reiterleiste
+Straßen-Abdeckung beim Platzieren, Gegner-Infos beim Darüberfahren
+Schadenszahlen (in den Einstellungen)
+Neue Seitenköpfe, Armee-Seite mit Reitern
+Benachrichtigungs-Glocke, Farbenblind-Modus, Tastenkürzel-Übersicht (Taste ?)
