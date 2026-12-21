@@ -1,12 +1,16 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neuer Startbildschirm mit animiertem Logo, Helden und schwebenden Spielzeugen",
-      "Neue Basis als Hauptmenü: Spielen, Held, Tagesaufgabe, Feldzug, Kisten, Armee und mehr auf einen Blick",
-      "Saubere Animationen beim Wechsel, Esc führt zurück zur Basis"
+      "Lebendige Basis: Soldaten laufen herum, reagieren auf dich, dein Held spricht",
+      "Tägliche Belohnung mit 7-Tage-Serie, am 7. Tag ein Heldensplitter",
+      "Vierter Held: Sanitäterin Pflaster (heilt die Basis, Adrenalin für alle Truppen)",
+      "Wochen-Boss Goliath mit eigener Bestenliste",
+      "Zwei neue Karten: Am Strand (Wasserbecken) und Gemüsegarten (Weiche)",
+      "Truppen-Wissen mit Abzeichen, 32 Erfolge, Truppen-Skins",
+      "Cloud-Spielstand im Browser und Tutorial für neue Spieler"
     ]
   }
 }
