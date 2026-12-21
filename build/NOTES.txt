@@ -1,7 +1,8 @@
-Lebendige Basis: Soldaten laufen herum, reagieren auf dich, dein Held spricht
-Tägliche Belohnung mit 7-Tage-Serie, am 7. Tag ein Heldensplitter
-Vierter Held: Sanitäterin Pflaster (heilt die Basis, Adrenalin für alle Truppen)
-Wochen-Boss Goliath mit eigener Bestenliste
-Zwei neue Karten: Am Strand (Wasserbecken) und Gemüsegarten (Weiche)
-Truppen-Wissen mit Abzeichen, 32 Erfolge, Truppen-Skins
-Cloud-Spielstand im Browser und Tutorial für neue Spieler
+Neues Einstellungsmenü: Lautstärke für Effekte und Musik, Design, UI-Größe, Leistung, Tutorial, Spielstand
+Hintergrundmusik: ruhig in der Basis, spannend im Kampf
+Pause (Taste P) und Zeitlupe 0,5x
+Fünfter Held: Hauptmann Kette, ein beweglicher Panzer (Taste M)
+Feldzug-Bosse mit Phasen und Lebensleiste
+Eigene Herausforderungen bauen und als Code teilen
+Statistik-Seite und erweiterter Upgrade-Vergleich
+Deutlich schnelleres Zeichnen bei vielen Truppen
