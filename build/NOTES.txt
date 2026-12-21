@@ -1,7 +1,3 @@
-Aufgeräumte Kampf-Leiste: Welle, Pause und Tempo sichtbar, der Rest im Menü
-Seitenleiste im Kampf einklappbar (Taste B)
-Neue Navigation: Zurück zur Basis statt Reiterleiste
-Straßen-Abdeckung beim Platzieren, Gegner-Infos beim Darüberfahren
-Schadenszahlen (in den Einstellungen)
-Neue Seitenköpfe, Armee-Seite mit Reitern
-Benachrichtigungs-Glocke, Farbenblind-Modus, Tastenkürzel-Übersicht (Taste ?)
+Neuer Look: Plastik-Glanz auf allen Figuren, polierte Knöpfe, Karten und Fenster
+Karten mit Lichtstimmung, weichen Schatten und Animationen (Schnee, Blätter, Blasen, Staub, Dampf, Wasserwellen)
+Skins mit eigenen Mustern: Schnee, Tarnflecken, Nacht, Neon, Retro, Glitzer, Galaxie
