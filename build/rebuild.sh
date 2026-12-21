@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 python3 - <<'PY'
 import json,os
 ver=open('VERSION').read().strip();base=open('update-base.txt').read().strip().rstrip('/')
-src=open('../index.html').read()
+src=open('../index.html').read().replace('<link rel="artifact-thumbnail" href="thumb.jpg">\n','')
 fonts=open('fonts-inline.css').read()
 link='<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rubik:wght@400;600;800&display=swap" rel="stylesheet">'
 assert link in src

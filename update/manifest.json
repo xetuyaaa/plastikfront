@@ -1,11 +1,16 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neuer Schalter „Auto-Fähigkeiten“: Held und Truppen setzen ihre Fähigkeiten selbst ein",
-      "Umschalten auch mit Taste A, die Einstellung bleibt gespeichert"
+      "Schwierigkeitsstufen Leicht, Normal, Schwer und Medaillen für jede Karte",
+      "Tagesaufgabe: jeden Tag neue Regeln und geliehene Truppen, mit eigener Bestenliste",
+      "Neue Gegner: Schildwagen, Tarnhubschrauber und der Boss Frostpanzer",
+      "Helden-Skins für 500 Diamanten",
+      "Schadensstatistik am Ende jedes Kampfes, Vorschau auf die nächste Welle",
+      "Platzierte Truppen 5 Sekunden lang kostenlos zurücknehmen (Strg+Z)",
+      "Helden-Balance überarbeitet"
     ]
   }
 }
