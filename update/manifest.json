@@ -1,12 +1,16 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.14.1",
+  "version": "3.14.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Armee: Jede Truppe zeigt dir jetzt live auf einem kleinen Schießstand, was sie kann",
-      "Truppen fliegen in den Trupp und landen dort mit Funken",
-      "Kacheln, Trupp-Plätze und Balken sind animiert"
+      "Wichtig: Fremde Spielstand-Codes werden jetzt vor dem Laden gesäubert und können keinen Schaden mehr anrichten",
+      "Absturz behoben, wenn man mit ausgewähltem Helden Z, X oder C drückt",
+      "Rückgängig gibt nur noch Geld zurück, solange die Truppe nichts getan hat",
+      "Belohnungen lassen sich nicht mehr durch Zurückstellen des Datums mehrfach abholen",
+      "Sternsplitter gibt es nur noch für Truppen, die wirklich im Einsatz waren",
+      "Die kostenlose Goldkiste aus dem Feldzug geht nicht mehr verloren, wenn man das Spiel vorher schließt",
+      "Viele kleinere Fehler bei schnellen Doppelklicks, Tasten und Rechtsklick behoben"
     ]
   }
 }
