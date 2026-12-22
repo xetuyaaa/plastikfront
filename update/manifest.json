@@ -1,13 +1,14 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neue Vollbild-Animation beim Aufwerten: Splitter sammeln sich, ein Stern entsteht und schlägt in seinen Platz ein",
-      "Eigene Szenen für den ersten roten Stern und für Regenbogen mit sieben kreisenden Sternen",
-      "Kein Hänger mehr beim Antippen einer Karte in der Kartenauswahl",
-      "Vorschaubilder der Karten entstehen achtmal schneller"
+      "Alle Truppen, Helden und Gegner haben echten Plastikglanz statt eines milchigen Schleiers",
+      "Neue Gesichter mit Augen, Brauen und Mund: deine Truppen schauen freundlich, die Gegner grimmig",
+      "Bosse mit Ramme, Stacheln, Warnstreifen und qualmendem Auspuff, der Boss-Panzer trägt einen Totenkopf",
+      "Beschädigte Fahrzeuge und Hubschrauber rauchen, kurz vor dem Ende brennen sie",
+      "Doppelter Boss-Balken hinter der Truppenleiste entfernt"
     ]
   }
 }
