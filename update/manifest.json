@@ -1,12 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.8.1",
+  "version": "2.9.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Flammenwerfer mit echtem Feuerstrahl",
-      "Statistik und Heldeninfo auf dem Handy besser lesbar",
-      "Kleine Fehler bei schnellem Seitenwechsel behoben"
+      "Boss-Wellen beginnen mit einer großen Ansage samt Boss im Bild",
+      "Boss-Lebensleiste oben im Kampf, mit Schild-Anzeige",
+      "Ausgewählte Truppe steht in der Seitenleiste jetzt immer oben",
+      "Wurmloch ist auch in den Kartenvorschauen zu sehen"
     ]
   }
 }
