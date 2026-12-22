@@ -1,12 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.9.2",
+  "version": "2.9.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Patronenhülsen fliegen beim Schießen, Fahrzeuge wirbeln Staub, Sand oder Schnee auf",
-      "Kistenseite mit farbigen Karten, Kisten wackeln beim Drüberfahren",
-      "Hinweis auf neue Gegner erscheint oben rechts und verdeckt den Eingang nicht mehr"
+      "Kampf läuft wieder flüssiger: Splitter, Burg und Fahne werden sparsamer gezeichnet",
+      "Leistungsmodus reduziert jetzt auch die neuen Effekte"
     ]
   }
 }
