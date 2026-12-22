@@ -1,4 +1,3 @@
-Neue exotische Einheit: Der Feldmarschall ruft Truppen aus der Basis, die den Weg rückwärts laufen
-Drei Pfade: Infanterie, Panzer und Jeeps mit MG, dazu zwei neue Fähigkeiten
-Kartenränder wie in BTD6: Bronze, Silber, Gold und Schwarz, wenn du alle Modi gewinnst
-Neuer Erfolg „Zu Befehl“ und das Wissen „Doppelt exotisch“ gilt für beide exotischen Einheiten
+Magma-Skins komplett neu: dunkles Gestein mit glühenden Fugen und feinen Rissen
+Die harte Kante am Sockel ist bei allen Skins weg
+Muster rutschen im Kleiderschrank nicht mehr über die Figur
