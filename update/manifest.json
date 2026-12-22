@@ -1,11 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.0.3",
+  "version": "3.0.4",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Die App startet jetzt zuverlässig im Vollbild, auch wenn das Fenster vorher maximiert war",
-      "Nach einem Update schließt sich das Spiel und öffnet sich nach ein paar Sekunden von selbst wieder"
+      "Im Kampf füllt die Karte jetzt den ganzen Bildschirm, ohne schwarze Balken",
+      "Gegner kommen direkt vom Bildschirmrand ins Bild",
+      "Der Rückgängig-Knopf liegt nicht mehr hinter der Truppenleiste"
     ]
   }
 }
