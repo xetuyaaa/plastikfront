@@ -1,10 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.14.3",
+  "version": "3.14.4",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Im Sandkasten lässt sich die Truppen-Leiste jetzt bewegen: mit dem Mausrad, durch Ziehen oder mit den gelben Pfeilen"
+      "Feldmarschall: Er hat jetzt eine feste Höchstzahl an Einheiten, Nachschub kommt erst, wenn eine gefallen ist oder die Karte verlassen hat",
+      "Seine gerufenen Panzer haben weniger Schaden und Leben"
     ]
   }
 }

@@ -1270,7 +1270,7 @@ const U={
   tank:{n:'Spielzeugpanzer',r:'legend',cost:900,range:200,rate:0.75,dmg:150,splash:50,veh:1.5,desc:'Schweres Geschütz mit großem Radius.'},
   bomber:{n:'Bomberpilot',r:'legend',cost:1200,range:280,rate:0.22,dmg:130,splash:48,desc:'Fordert alle paar Sekunden einen Bombenteppich an.'},
   tesla:{n:'Blitz-Titan',r:'exotic',cost:1400,range:160,rate:.85,dmg:46,chain:5,air:1,pierce:1,desc:'Aufzieh-Roboter mit Tesla-Kanone: Kettenblitze springen auf bis zu 5 Gegner. Fähigkeit „Überladung“ (Taste Q): Stampfer, der alle Gegner in der Nähe lähmt.'},
-  marsch:{n:'Feldmarschall',r:'exotic',cost:1300,range:0,rate:.4,dmg:10,air:1,desc:'Schießt nicht selbst, sondern ruft Soldaten aus deiner Basis. Sie laufen den Gegnern auf der Straße entgegen, schießen und stellen sich ihnen in den Weg. Später kommen auch Panzer oder Jeeps mit MG.'}
+  marsch:{n:'Feldmarschall',r:'exotic',cost:1300,range:0,rate:.4,dmg:10,air:1,desc:'Schießt nicht selbst, sondern ruft bis zu 3 Soldaten aus deiner Basis. Fällt einer, kommt der nächste. Sie laufen den Gegnern auf der Straße entgegen, schießen und stellen sich ihnen in den Weg. Später kommen auch Panzer oder Jeeps mit MG.'}
 };
 const ORDER=Object.keys(U),LMAX=6;
 /* ---------- heroes ---------- */
@@ -1457,9 +1457,9 @@ const PATHS={
   ['Tesla-Spule',PC.blue,['tanks','goggles','drone'],[['Kondensator','+20 % Feuerrate.',{r:1.2}],['Hochspannung','+30 % Schaden.',{d:1.3}],['Betäubungsbogen','Blitze lähmen kurz.',{st:.3}],['Plasmakanone','+80 % Schaden, +20 % Feuerrate.',{d:1.8,r:1.2}],['Blitzgewitter','Drei Kettenblitze gleichzeitig.',{m:2,d:1.5}]]]
  ],
  marsch:[
-  ['Infanterie',PC.green,['medals','cape','crown'],[['Laufschritt','Ruft Soldaten 30 % öfter.',{r:1.3}],['Doppelreihe','Ruft immer 2 Soldaten auf einmal.',{m:1}],['Veteranen','Bessere Gewehre: +50 % Schaden, Kugeln durchschlagen Panzerung.',{vet:1,d:1.5,p:1}],['Sturmtrupp','Ruft 4 Soldaten auf einmal, +30 % Schaden.',{m:2,d:1.3}],['Großer Ausmarsch','Fähigkeit: 16 goldene Elitesoldaten stürmen los. +40 % Schaden, ruft 30 % öfter.',{d:1.4,r:1.3,ab:'offens'}]]],
-  ['Panzer',PC.orange,['shoulder','banner','star'],[['Schutzwesten','Gerufene Truppen haben 60 % mehr Leben.',{ahp:1.6}],['Panzerfaust','Doppelter Schaden gegen Fahrzeuge.',{ve:2}],['Panzer rufen','Alle 24 Sekunden rollt zusätzlich ein Panzer los.',{tk:1}],['Schwerer Panzer','Panzer mit doppeltem Schaden und doppelten Leben, alle 18 Sekunden.',{tk:2}],['Panzerkeil','Fähigkeit: 3 goldene Riesenpanzer. Normale Panzer machen noch 50 % mehr Schaden und kommen alle 14 Sekunden.',{tk:3,ab:'panzer'}]]],
-  ['Fuhrpark',PC.red,['antenna','goggles','drone'],[['Fernglas','Gerufene Truppen schießen 25 % weiter.',{agr:1.25}],['Aufklärung','Gerufene Truppen entdecken getarnte Gegner.',{acm:1}],['MG-Jeep','Alle 11 Sekunden rast zusätzlich ein Jeep mit MG los.',{jp:1}],['Jeep-Streife','2 Jeeps auf einmal, doppelter Schaden.',{jp:2,d:2}],['Rasender Konvoi','4 Jeeps alle 8 Sekunden, doppelter Schaden, ihre Kugeln bremsen Gegner.',{jp:4,d:2,sl:.3}]]]
+  ['Infanterie',PC.green,['medals','cape','crown'],[['Laufschritt','Ruft Soldaten 30 % öfter.',{r:1.3}],['Doppelreihe','Ruft 2 Soldaten auf einmal, bis zu 5 gleichzeitig.',{m:1}],['Veteranen','Bessere Gewehre: +50 % Schaden, Kugeln durchschlagen Panzerung.',{vet:1,d:1.5,p:1}],['Sturmtrupp','Ruft 4 Soldaten auf einmal, bis zu 9 gleichzeitig, +30 % Schaden.',{m:2,d:1.3}],['Großer Ausmarsch','Fähigkeit: 16 goldene Elitesoldaten stürmen los. +40 % Schaden, ruft 30 % öfter.',{d:1.4,r:1.3,ab:'offens'}]]],
+  ['Panzer',PC.orange,['shoulder','banner','star'],[['Schutzwesten','Gerufene Truppen haben 60 % mehr Leben.',{ahp:1.6}],['Panzerfaust','Doppelter Schaden gegen Fahrzeuge.',{ve:2}],['Panzer rufen','Zusätzlich rollt ein Panzer los. Fällt er, kommt nach 24 Sekunden der nächste.',{tk:1}],['Schwerer Panzer','Panzer mit doppeltem Schaden und doppelten Leben, Nachschub nach 18 Sekunden.',{tk:2}],['Panzerkeil','Fähigkeit: 3 goldene Riesenpanzer. Normale Panzer machen noch 50 % mehr Schaden, Nachschub nach 14 Sekunden.',{tk:3,ab:'panzer'}]]],
+  ['Fuhrpark',PC.red,['antenna','goggles','drone'],[['Fernglas','Gerufene Truppen schießen 25 % weiter.',{agr:1.25}],['Aufklärung','Gerufene Truppen entdecken getarnte Gegner.',{acm:1}],['MG-Jeep','Zusätzlich rast ein Jeep mit MG los. Fällt er aus, kommt nach 11 Sekunden der nächste.',{jp:1}],['Jeep-Streife','2 Jeeps gleichzeitig, doppelter Schaden.',{jp:2,d:2}],['Rasender Konvoi','4 Jeeps gleichzeitig, Nachschub nach 8 Sekunden, doppelter Schaden, ihre Kugeln bremsen Gegner.',{jp:4,d:2,sl:.3}]]]
  ]
 };
 const income=t=>Math.round((1+.08*kn('e4')+.08*kn('e10'))*(80+((t.fx||NOFX).inc||0))*starMul(S.owned.radio||1)*(rbw('radio')?1.15:1));
@@ -2975,14 +2975,16 @@ function rollMarbles(dt){for(const m of B.marb){if(m.fl<.34){m.fl+=dt;if(m.fl<0)
 function drawMarble(m){if(m.fl<0)return;const r=m.r,y=m.y-r*.7-m.h;ctx.save();ctx.fillStyle='rgba(0,0,0,.28)';ell(ctx,m.x+2,m.y+2,r*1.05,r*.5);if(m.fl>=.34){const tx=Math.cos(m.a),ty=Math.sin(m.a);for(let i=1;i<4;i++){ctx.globalAlpha=.22-.05*i;ctx.fillStyle=m.col;ell(ctx,m.x+tx*i*r*.9,y+ty*i*r*.9,r*(1-i*.16),r*(1-i*.16))}ctx.globalAlpha=1}
   const g=ctx.createRadialGradient(m.x-r*.35,y-r*.4,r*.1,m.x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.35,m.col);g.addColorStop(1,mixHex(m.col,'#101418',.55));ctx.fillStyle=g;ctx.beginPath();ctx.arc(m.x,y,r,0,7);ctx.fill();ctx.save();ctx.beginPath();ctx.arc(m.x,y,r,0,7);ctx.clip();ctx.translate(m.x,y);ctx.rotate(m.rot);ctx.strokeStyle='rgba(255,255,255,.65)';ctx.lineWidth=r*.28;ctx.beginPath();ctx.moveTo(-r,-r*.2);ctx.quadraticCurveTo(0,r*.8,r,-r*.1);ctx.stroke();ctx.restore();ctx.strokeStyle='rgba(20,20,24,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(m.x,y,r,0,7);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.9)';ell(ctx,m.x-r*.35,y-r*.42,r*.22,r*.16);ctx.restore()}
 /* Feldmarschall: troops that leave the base and walk the road backwards */
-const ALY={sold:{k:'rifle',hp:52,sp:54,dmg:15,rate:1.3,R:112,r:11,sc:1.02},tank:{k:'tank',hp:560,sp:27,dmg:130,rate:.7,R:155,r:22,splash:50,sc:1.02},jeep:{k:'mgjeep',hp:280,sp:92,dmg:6.5,rate:7,R:132,r:17,sc:1.12}};
-function callAlly(t,ty,el){const A=B.allies||(B.allies=[]);if(A.length>=70)return;undoOff(t);const D=ALY[ty],s=stat(t),f=t.fx||NOFX,M=s.dmg/U.marsch.dmg,tk=ty==='tank'?(f.tk>=3?3:f.tk===2?2:1):1,x=el?1.8:1,pi=wayNo(B.map,B.map.sw?B.wave:t.lane=(t.lane|0)+1),hp=D.hp*M*(f.ahp||1)*(ty==='tank'?(f.tk>=2?2:1):1)*x;
+const ALY={sold:{k:'rifle',hp:52,sp:54,dmg:15,rate:1.3,R:112,r:11,sc:1.02},tank:{k:'tank',hp:340,sp:27,dmg:62,rate:.7,R:155,r:22,splash:50,sc:1.02},jeep:{k:'mgjeep',hp:280,sp:92,dmg:6.5,rate:7,R:132,r:17,sc:1.12}};
+/* a Feldmarschall only has so many units at once: a new one comes when an old one has fallen or left the map */
+const alyMax=(t,ty,el)=>{const f=t.fx||NOFX;return el?ty==='tank'?3:16:ty==='tank'?1:ty==='jeep'?f.jp||0:3+2*stat(t).m},alyN=(t,ty,el)=>{let n=0;for(const a of B.allies||[])if(a.t===t&&a.ty===ty&&!a.el===!el&&a.hp>0)n++;return n},alyFree=(t,ty,el)=>alyN(t,ty,el)<alyMax(t,ty,el);
+function callAlly(t,ty,el){const A=B.allies||(B.allies=[]);if(!B.towers.includes(t)||!alyFree(t,ty,el))return;undoOff(t);const D=ALY[ty],s=stat(t),f=t.fx||NOFX,M=s.dmg/U.marsch.dmg,tk=ty==='tank'?(f.tk>=3?3:f.tk===2?2:1):1,x=el?1.8:1,pi=wayNo(B.map,B.map.sw?B.wave:t.lane=(t.lane|0)+1),hp=D.hp*M*(f.ahp||1)*(ty==='tank'?(f.tk>=2?2:1):1)*x;
   A.push({ty,k:D.k,t,el:el||0,up:el?[5,0,0]:ty==='sold'&&f.vet?[3,0,0]:[0,0,0],p:pi,d:ptot(B.map,pi)-34,o:(Math.random()-.5)*(ty==='sold'?20:8),hp,max:hp,sp:D.sp*(.94+Math.random()*.12),rate:D.rate,R:D.R*(f.agr||1),r:D.r,sc:D.sc*(el&&ty==='tank'?1.3:1),cd:.3+Math.random()*.5,ang:Math.PI,aT:0,ph:Math.random()*7,ap:.5,x:-99,y:-99,cam:f.acm,
     s:Object.assign({},s,{dmg:D.dmg*M*tk*x,splash:D.splash?D.splash*(el?1.3:1):0,pierce:s.pierce||ty==='tank',src:t})})}
 function stepMarsch(t,dt){const s=stat(t),f=t.fx||NOFX;t.rng=0;t.ang=-.2;const go=B.waveOn&&(B.queue.length||B.enemies.some(e=>!e.dead));if(!go)return;
-  t.cd-=dt;if(t.cd<=0){t.cd=1/s.rate;t.pop=.2;sfx('marsch');for(let i=0;i<=s.m;i++)B.later.push({t:i*.28,f:()=>callAlly(t,'sold')})}
-  if(f.tk){t.tcd=(t.tcd==null?3:t.tcd)-dt*(t.buff||1);if(t.tcd<=0){t.tcd=[0,24,18,14][f.tk];t.pop=.3;callAlly(t,'tank');sfx('tank')}}
-  if(f.jp){t.jcd=(t.jcd==null?2:t.jcd)-dt*(t.buff||1);if(t.jcd<=0){t.jcd=f.jp>=4?8:11;t.pop=.3;for(let i=0;i<f.jp;i++)B.later.push({t:i*.45,f:()=>callAlly(t,'jeep')});sfx('port')}}}
+  if(alyFree(t,'sold'))t.cd-=dt;if(t.cd<=0){t.cd=1/s.rate;t.pop=.2;sfx('marsch');for(let i=0;i<=s.m;i++)B.later.push({t:i*.28,f:()=>callAlly(t,'sold')})}
+  if(f.tk){t.tcd=(t.tcd==null?3:t.tcd)-(alyFree(t,'tank')?dt*(t.buff||1):0);if(t.tcd<=0){t.tcd=[0,24,18,14][f.tk];t.pop=.3;callAlly(t,'tank');sfx('tank')}}
+  if(f.jp){t.jcd=(t.jcd==null?2:t.jcd)-(alyFree(t,'jeep')?dt*(t.buff||1):0);if(t.jcd<=0){t.jcd=f.jp>=4?8:11;t.pop=.3;for(let i=0;i<f.jp;i++)B.later.push({t:i*.45,f:()=>callAlly(t,'jeep')});sfx('port')}}}
 function stepAllies(dt){const A=B.allies;if(!A||!A.length)return;for(const a of A){a.ap=Math.max(0,a.ap-dt);a.aT=Math.max(0,a.aT-dt);a.fl=Math.max(0,(a.fl||0)-dt);
     a.d-=a.sp*dt;const q=posAt(B.map,Math.max(0,a.d),a.p);a.x=q.x+Math.sin(q.a)*a.o;a.y=q.y-Math.cos(q.a)*a.o;if(!(a.aT>0))a.ang=q.a+Math.PI;if(a.d<=6){a.hp=0;a.gone=1;continue}
     let tg=null,bv=-1;a.cd-=dt;for(const e of B.enemies){if(e.dead||e.d<8&&!e.drop)continue;const D=Math.hypot(e.x-a.x,e.y-a.y);
@@ -4131,7 +4133,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.14.3',UPDATE_URL='';
+const APPVER='3.14.4',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
