@@ -1,12 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.9.1",
+  "version": "2.9.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Tägliche Belohnung und Wochen-Boss mit eigener animierter Szene",
-      "Jeder Wissenspunkt hat jetzt ein eigenes Symbol",
-      "Spielstand-Fenster übersichtlicher, doppelte Einstellungen entfernt"
+      "Patronenhülsen fliegen beim Schießen, Fahrzeuge wirbeln Staub, Sand oder Schnee auf",
+      "Kistenseite mit farbigen Karten, Kisten wackeln beim Drüberfahren",
+      "Hinweis auf neue Gegner erscheint oben rechts und verdeckt den Eingang nicht mehr"
     ]
   }
 }
