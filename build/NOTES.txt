@@ -1,4 +1,3 @@
-Heldenkachel im Hauptmenü leuchtet in der Farbe deines Helden
-Farbige Kacheln und kleine Symbol-Animationen im Hauptmenü
-Lange Hinweise im Kampf bleiben länger stehen
-Wurmloch-Ton korrigiert
+Neue Heldin: Hundeführerin Pfote mit Spielzeughund Bello, der selbst zu den Gegnern rennt
+Bis zu vier Hunde, dazu die Fähigkeiten Fass! und Rudel
+20 Level und sechs eigene Skins

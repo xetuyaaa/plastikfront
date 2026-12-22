@@ -1,13 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.9.5",
+  "version": "2.10.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Heldenkachel im Hauptmenü leuchtet in der Farbe deines Helden",
-      "Farbige Kacheln und kleine Symbol-Animationen im Hauptmenü",
-      "Lange Hinweise im Kampf bleiben länger stehen",
-      "Wurmloch-Ton korrigiert"
+      "Neue Heldin: Hundeführerin Pfote mit Spielzeughund Bello, der selbst zu den Gegnern rennt",
+      "Bis zu vier Hunde, dazu die Fähigkeiten Fass! und Rudel",
+      "20 Level und sechs eigene Skins"
     ]
   }
 }
