@@ -2450,7 +2450,17 @@ function fitStage(){if(view!=='battle')return;const st=document.querySelector('.
 addEventListener('resize',fitStage);
 /* the whole game runs in fullscreen unless switched off; setFS only changes the battle layout */
 const wantFS=()=>S.vf!==false,canFS=()=>!!window.Neutralino||!!document.fullscreenEnabled;
-function winFS(on){try{if(window.Neutralino){(on?Neutralino.window.setFullScreen():Neutralino.window.exitFullScreen()).catch(()=>{});return}
+/* Windows: a window that is maximised cannot become fullscreen, yet the framework then believes that it is. So check the real size and redo it. */
+const coversScreen=()=>innerWidth>=screen.width-2&&innerHeight>=screen.height-2;
+let FSJOB=0;async function appFS(on){const job=++FSJOB,W=Neutralino.window,q=f=>Promise.resolve().then(f).catch(()=>{}),wait=n=>new Promise(f=>setTimeout(f,n));
+  if(!on){await q(()=>W.exitFullScreen());return}
+  await q(()=>W.setFullScreen());for(const n of[250,700,1500]){await wait(n);if(job!==FSJOB||coversScreen())return;await q(()=>W.exitFullScreen());if(await q(()=>W.isMaximized()))await q(()=>W.unmaximize());await wait(60);if(job!==FSJOB)return;await q(()=>W.setFullScreen());await q(()=>W.focus())}}
+/* the new process must start after this one has gone, both use the same browser data folder */
+async function appRestart(){if(window.NL_OS!=='Windows')return Neutralino.app.restartProcess();
+  const a=String((window.NL_ARGS||[])[0]||'Plastikfront-win_x64.exe').replace(/\//g,'\\'),abs=/^([a-z]:|\\\\)/i.test(a),base=String(!window.NL_PATH||NL_PATH==='.'?window.NL_CWD||'.':NL_PATH).replace(/\//g,'\\').replace(/\\$/,'');
+  let exe=abs?a:base+'\\'+a.split('\\').pop();if(!/\.exe$/i.test(exe))exe+='.exe';const dir=exe.slice(0,exe.lastIndexOf('\\'));
+  await Neutralino.os.execCommand(`ping -n 4 127.0.0.1 >nul & start "" /D "${dir}" "${exe}"`,{background:true});await Neutralino.app.exit()}
+function winFS(on){try{if(window.Neutralino){appFS(on);return}
   if(on&&!document.fullscreenElement&&canFS())document.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>{try{navigator.keyboard?.lock?.(['Escape'])?.catch(()=>{})}catch(e){}}).catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
 function toggleVF(){S.vf=!wantFS();save();winFS(S.vf||document.body.classList.contains('fs'))}
 /* browsers only allow fullscreen after the first click or key */
@@ -3585,18 +3595,18 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.0.2',UPDATE_URL='';
+const APPVER='3.0.3',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
   try{const m=await Neutralino.updater.checkForUpdates(UPDATE_URL+'?t='+Date.now());const cur=window.NL_APPVERSION||APPVER;
     if(m&&verGt(m.version,cur)){if(B&&!manual){toast(`Update ${m.version} verfügbar – nach der Schlacht installieren`);return}
       const notes=(m.data&&Array.isArray(m.data.notes)?m.data.notes:[]).map(x=>`<li>${String(x).replace(/[<>&"]/g,'')}</li>`).join('');
-      modal(`<h2>Update verfügbar!</h2><p>Version <b>${String(m.version).replace(/[<>&"]/g,'')}</b> ist da. Du hast ${cur}.</p>${notes?`<ul style="text-align:left;margin:8px 0;padding-left:20px">${notes}</ul>`:''}<p class="mut">Dein Spielstand bleibt erhalten. Das Spiel startet danach neu.</p><div class="row"><button class="primary" data-sv="install">Jetzt aktualisieren</button><button data-act="close">Später</button></div>`)}
+      modal(`<h2>Update verfügbar!</h2><p>Version <b>${String(m.version).replace(/[<>&"]/g,'')}</b> ist da. Du hast ${cur}.</p>${notes?`<ul style="text-align:left;margin:8px 0;padding-left:20px">${notes}</ul>`:''}<p class="mut">Dein Spielstand bleibt erhalten. Danach schließt sich das Spiel und öffnet sich nach ein paar Sekunden von selbst wieder.</p><div class="row"><button class="primary" data-sv="install">Jetzt aktualisieren</button><button data-act="close">Später</button></div>`)}
     else if(manual)saveMenu(`Du hast die neueste Version (${cur}).`)}
   catch(e){if(manual)saveMenu('Update-Prüfung fehlgeschlagen. Bist du mit dem Internet verbunden?')}}
 async function installUpdate(){modal('<h2>Update wird installiert …</h2><p class="mut">Einen Moment, das Spiel startet gleich neu.</p>');
-  try{save();await Neutralino.updater.install();await Neutralino.app.restartProcess()}catch(e){modal('<h2>Update fehlgeschlagen</h2><p class="mut">Bitte versuch es später noch einmal oder lade die neue Version als ZIP.</p><div class="row"><button data-act="close">OK</button></div>')}}
+  try{save();await Neutralino.updater.install();modal('<h2>Update installiert</h2><p>Das Spiel schließt sich kurz und öffnet sich nach ein paar Sekunden von selbst wieder.</p>');await new Promise(f=>setTimeout(f,1400));await appRestart()}catch(e){modal('<h2>Update fehlgeschlagen</h2><p class="mut">Bitte versuch es später noch einmal oder lade die neue Version als ZIP.</p><div class="row"><button data-act="close">OK</button></div>')}}
 function saveMenu(msg){
   modal(`<h2>${ic('save')} Spielstand</h2><p class="mut">Dein Fortschritt wird automatisch gespeichert. Hier kannst du ihn sichern, auf ein anderes Gerät mitnehmen oder einen Spielstand laden.</p>
   ${msg?`<p style="font-weight:800">${msg}</p>`:''}
@@ -4375,7 +4385,7 @@ function start(d){
   if(!window.Neutralino)initLB();
   if(window.Neutralino){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
     $('quitb').hidden=false;$('quitb').onclick=()=>{sfx('click');quitAsk()};
-    try{Neutralino.init();Neutralino.events.on('ready',()=>winFS(wantFS()));Neutralino.events.on('windowClose',()=>Neutralino.app.exit());setTimeout(()=>checkUpdate(false),1800);
+    try{Neutralino.init();winFS(wantFS());Neutralino.events.on('windowClose',()=>Neutralino.app.exit());setTimeout(()=>checkUpdate(false),1800);
       if(!had)Neutralino.storage.getData('save').then(t=>{const o=JSON.parse(t);if(o&&o.owned){S=load({S:o});save();refreshTop();muteIcon();show('hub');winFS(wantFS())}}).catch(()=>{})}catch(e){}}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

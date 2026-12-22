@@ -1,12 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Das Spiel startet immer im Vollbild und bleibt auch nach Kämpfen darin",
-      "Beenden-Knopf oben rechts und in den Einstellungen der App",
-      "F11 schaltet das Vollbild an und aus, in den Einstellungen gibt es einen Schalter"
+      "Die App startet jetzt zuverlässig im Vollbild, auch wenn das Fenster vorher maximiert war",
+      "Nach einem Update schließt sich das Spiel und öffnet sich nach ein paar Sekunden von selbst wieder"
     ]
   }
 }
