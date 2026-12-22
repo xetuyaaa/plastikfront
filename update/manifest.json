@@ -1,14 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.7.0",
+  "version": "3.8.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Alle Truppen, Helden und Gegner haben echten Plastikglanz statt eines milchigen Schleiers",
-      "Neue Gesichter mit Augen, Brauen und Mund: deine Truppen schauen freundlich, die Gegner grimmig",
-      "Bosse mit Ramme, Stacheln, Warnstreifen und qualmendem Auspuff, der Boss-Panzer trägt einen Totenkopf",
-      "Beschädigte Fahrzeuge und Hubschrauber rauchen, kurz vor dem Ende brennen sie",
-      "Doppelter Boss-Balken hinter der Truppenleiste entfernt"
+      "Elf Karten haben jetzt eigene Farben, zum Beispiel blaue Tischdecke, lila Teppich oder Abendlicht auf der Eisbahn",
+      "Gemüsebeete im Gemüsegarten und große Blumeninseln im Blumenbeet",
+      "Die Karten leben: Eisenbahn, Aufziehautos, Papierflieger, Ameisen, Spinne, Maus, Käfer, Rotkehlchen und ein Satellit",
+      "Schatten unter Stiften, Besteck und Werkzeug passen jetzt zur Form"
     ]
   }
 }
