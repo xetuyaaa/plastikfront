@@ -1056,6 +1056,18 @@ body.fs #bossb{top:var(--hudb,76px)}body.fs #toast{top:var(--hudb,76px)}body.fs 
 .knh{font-size:19px;font-weight:700}.knh b{font-size:28px;font-family:'Black Ops One',Impact,sans-serif;font-weight:400}body:has(#v-know:not([hidden])) main{padding-top:14px;padding-bottom:14px}
 .kno{width:clamp(48px,9.4vmin,80px)}.knm .kno{width:112px}
 .hud #b-wave{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -4px 0 #8e2616;padding-bottom:3px;transform:none!important}.hud #b-wave:disabled{box-shadow:none;padding-bottom:0}@media(min-width:761px){.hud #b-wave{min-width:172px}}
+.upall{width:100%;min-height:38px;padding:4px 10px;border-radius:12px;border:2px solid #f2b632!important;background:linear-gradient(180deg,rgba(242,182,50,.28),rgba(242,182,50,.12))!important;color:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 8px}.upall .i{width:18px;height:18px;color:#f2b632}.hint+.upall{margin:10px 0 0}
+.ut{position:relative}.utm{position:absolute;right:3px;top:3px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;font:900 11.5px/1 Rubik,sans-serif;color:#fff;background:rgba(0,0,0,.75);z-index:2}.utm .i{width:11px;height:11px}
+.live .own .utm{background:#3f9a2a;border:1.5px solid #fff}.live .next .utm{background:#f2b632;color:#3b2700}.live .next .utm.dear{background:#a92d1b;color:#fff}.live .ut.own{outline:2.5px solid #5fbf3a;outline-offset:-1px}.live .ut.next:not(.on){outline:2.5px dashed #f2b632;outline-offset:-1px}.live .ut.no{filter:grayscale(1) brightness(.62)}.live .ut.later{opacity:.8}
+.ulg{display:inline-flex;align-items:center;gap:6px;margin:0 8px 6px;font-weight:700}.ulg::before{content:'';width:13px;height:13px;border-radius:4px;background:#5fbf3a}.ulg.next::before{background:none;border:2.5px dashed #f2b632;box-sizing:border-box}.ulg.later::before{background:#8a927f}.ulg.no::before{background:#3a3e36;border:1.5px solid #777;box-sizing:border-box}
+#utbuy{min-height:42px}
+.uslot{font-size:var(--fs,9px)!important;word-break:normal;overflow-wrap:normal;letter-spacing:-.01em}.live .udet,.uview.live+.udet{grid-template-columns:64px 1fr auto auto;min-height:112px}@media(max-width:760px){.uview.live+.udet{grid-template-columns:64px 1fr}}
+#sel .selst:has(>div:nth-child(3):last-child){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#sel .selst:has(>div:nth-child(3):last-child)>div{display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 2px;text-align:center}#sel .selst:has(>div:nth-child(3):last-child)>div .mut{font-size:11px}
+#mbox:has(.live) h2{margin:0 0 4px}#mbox:has(.live)>p{margin:0}#mbox:has(.live) .uview{margin:4px 0 8px}#mbox:has(.live) .udet{margin-bottom:8px;min-height:104px;padding:6px 14px}#mbox:has(.live) .urow{padding:4px 8px}
+body.fs #sel{max-height:calc(100vh / var(--ui,1) - var(--selb,110px) - var(--hudb,64px) + 4px)}body.fs #sel .selb button{min-height:38px;padding:4px 10px}
+body.fs #sel .selst{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body.fs #sel .selst>div{display:grid;justify-items:center;align-content:center;gap:1px;padding:4px 2px;text-align:center;min-width:0;font-size:12px}body.fs #sel .selst .mut{font-size:11px;line-height:1.1}
+body.fs #sel .selb{display:grid;grid-template-columns:1fr 1fr;gap:6px}body.fs #sel .selb button{font-size:12.5px;padding:4px 5px;gap:5px;min-width:0;width:100%;line-height:1.1;margin:0}body.fs #sel .selb .i{width:16px;height:16px;flex:none}body.fs #sel .selb .primary,body.fs #sel .selb button:only-child,body.fs #sel .selb:not(:has(.primary)) button:last-child:nth-child(odd){grid-column:1/-1}body.fs #sel .selb .primary{order:-1}
+body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body.fs #sel .selst:has(>div:nth-child(4):last-child){grid-template-columns:1fr 1fr}body.fs #sel .selb:has(.primary) button:last-child:nth-child(2){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -2527,7 +2539,7 @@ const tierCost=(k,i)=>Math.round((U[k].cost*TC[i]+TA[i])*(hasP('upcheap')?.8:1)*
 const upOf=t=>t.up||(t.up=[0,0,0]);
 const pCost=(t,p)=>tierCost(t.k,upOf(t)[p]);
 function canUp(t,p){const n=upOf(t).slice();if(n[p]>=5)return false;if(B&&B.sandbox&&B.sb.free)return true;n[p]++;return n.filter(x=>x>0).length<=2&&n.filter(x=>x>2).length<=1}
-function fxOf(t){const u=upOf(t),P=PATHS[t.k],o=knFx(t.k);for(let p=0;p<3;p++)for(let i=0;i<u[p];i++){const f=P[p][3][i][2];for(const key in f){const v=f[key];
+function fxOf(t){const u=upOf(t),P=PATHS[t.k],o=knFx(t.k);if(!P)return t.fx||o;for(let p=0;p<3;p++)for(let i=0;i<u[p];i++){const f=P[p][3][i][2];for(const key in f){const v=f[key];
   if(MULK.has(key))o[key]=(o[key]??1)*v;else if(ADDK.has(key))o[key]=(o[key]||0)+v;else if(MAXK.has(key))o[key]=Math.max(o[key]||0,v);else o[key]=v}}return o}
 const abOf=t=>t.k==='tesla'?'overload':(t.fx&&t.fx.ab)||null;
 const AB={overload:{n:'Überladung',cd:28},strike:{n:'Luftschlag',cd:40},rally:{n:'Großangriff',cd:45},glueall:{n:'Kleberflut',cd:35},firestorm:{n:'Feuersturm',cd:40},barrage:{n:'Feuerwalze',cd:35},nuke:{n:'Erdbeben',cd:45},snipe:{n:'Präzisionsschuss',cd:20},cash:{n:'Geldsegen',cd:60},minefield:{n:'Minenteppich',cd:30},emp:{n:'EMP-Impuls',cd:42}};
@@ -3183,7 +3195,7 @@ function pathTip(t,p){const u=upOf(t),P=PATHS[t.k][p],tier=u[p];
     if(k==='tesla')row('Überladung-Schaden',a.dmg*2.5*((t.fx||NOFX).aD||1),b.dmg*2.5*(c2.fx.aD||1),0)}
   return`<div class="uptip" style="--pc:${P[1]}"><b>Stufe ${tier+1}: ${nx[0]}</b><span>${nx[1]}</span>${rows.join('')}<span class="mut">Kosten: ${fmt(pCost(t,p))} Geld</span></div>`}
 function pathRows(t){const u=upOf(t),k=t.k;return`<div class="bts">${PATHS[k].map((P,p)=>{const tier=u[p],can=canUp(t,p),nx=P[3][tier],cost=tier<5?pCost(t,p):0;
-  const cur=tier?tileC(k,p,tier):`<div class="uslot">${P[0]}</div>`;
+  const cur=tier?tileC(k,p,tier):`<div class="uslot" style="--fs:${Math.min(9.5,74/Math.max(...P[0].split(/[ -]/).map(w=>w.length))).toFixed(1)}px">${P[0]}</div>`;
   const btn=tier>=5?`<b>${ic('starp')} AUSGEBAUT</b><span style="font-size:11px">${P[3][4][0]}</span>`:!can?`<span>${ic('lock')}</span><span>Pfad gesperrt</span>`:`${tileC(k,p,tier+1)}<span class="bnm"><small>${P[0]}</small>${nx[0]}</span><span class="bpr"><span class="coin" style="width:13px;height:13px"></span>${fmt(cost)}</span>`;
   return`<div class="upr${!can&&tier<5?' lk':''}${tier>=5?' mx':''}" style="--pc:${P[1]}"><div class="btc">${cur}<span class="bpp">${[0,1,2,3,4].map(i=>`<i class="${i<tier?'on':''}"></i>`).join('')}</span></div>
    <div class="upwrap" data-pv="${p}">${pathTip(t,p)}<button data-up="${p}" class="btb" ${!can||B.cash<cost?'disabled':''}>${btn}</button></div></div>`}).join('')}</div>`}
@@ -3196,45 +3208,56 @@ function wardrobe(k,pick){const u=U[k],isH=!!HERO[k],D0=isH?'base':'',all=[{id:D
   mb.querySelector('.wrg').onclick=e=>{const b=e.target.closest('[data-ws]');if(!b)return;cur=b.dataset.ws;sfx('click');upd()};
   $('wrb').onclick=()=>{const s=all.find(x=>x.id===cur);if(!own(cur)){if(S.coins<wcost(s))return;S.coins-=wcost(s);(BAG[k]||(BAG[k]=[])).push(cur);refreshTop();bump();sfx('reveal','rare');const q=document.createElement('div');q.className='pts';mb.querySelector('.wrp').appendChild(q);burst(q,26,['#f2b632','#ffffff',(s.pal||{}).b||'#f2b632',(s.pal||{}).l||'#fff'],150);setTimeout(()=>q.remove(),1600)}else sfx('place',k);if(cur!==D0)WR[k]=cur;else delete WR[k];save();if(view==='army'){if(isH)renderHeroes();else renderArmy()}upd()};upd();
   const c=$('wrc'),g=c.getContext('2d'),o=document.createElement('canvas');o.width=o.height=560;const og=o.getContext('2d'),P=PPOS[k]||[.42,.88,50],t0=performance.now();let last=0;const loop=n=>{if(!c.isConnected||$('modal').hidden)return;requestAnimationFrame(loop);if(n-last<33)return;last=n;const t=Math.max(0,(n-t0)/1000),s=470;og.setTransform(1,0,0,1,0,0);og.clearRect(0,0,560,560);og.setTransform(1,0,0,1,45,30);drawUnit(og,k,s*P[0],s*P[1],-.25+Math.sin(t*.9)*.16,'g',t,s/P[2],Math.abs(Math.sin(t*1.8))*3,undefined,isH?{up:[0,0,0],lv:1,skin:cur}:{up:[0,0,0],tsk:cur||'none'});og.setTransform(1,0,0,1,0,0);const fy=30+s*P[1]-4;skinFX(og,cur,560,560,fy,k.length);plastic(og,560,560,fy);g.clearRect(0,0,560,560);g.drawImage(o,0,0)};requestAnimationFrame(loop)}
-function showPaths(k){const u=U[k];
-  modal(`<h2>${u.n}: Upgrade-Pfade</h2><p class="mut">Im Kampf kannst du 2 der 3 Pfade ausbauen: einen bis Stufe 5, den anderen bis Stufe 2. Tippe auf ein Upgrade für Details.</p>
-  <div class="uview" data-k="${k}"><div class="uhero"><canvas id="uhc" data-p="${k}" data-up="0,0,0" width="340" height="340"></canvas><b>${u.n}</b><span class="upips">${[0,1,2].map(p=>`<span id="uhp${p}" style="--pc:${PATHS[k][p][1]}">0</span>`).join('')}</span></div>
+/* UVT: the placed troop the overview belongs to, null in the army screen */
+let UVT=null;const utOk=(t,p,i)=>{if(B&&B.sandbox&&B.sb.free)return true;const n=upOf(t).slice();n[p]=Math.max(n[p],i+1);return n.filter(x=>x>0).length<=2&&n.filter(x=>x>2).length<=1};
+const utSt=(p,i)=>{const n=upOf(UVT)[p];return i<n?'own':!utOk(UVT,p,i)?'no':i===n?'next':'later'};
+const utSum=(p,i)=>{let c=0;for(let q=upOf(UVT)[p];q<=i;q++)c+=tierCost(UVT.k,q);return c};
+function utMark(){document.querySelectorAll('.uview .ut').forEach(b=>{const[p,i]=b.dataset.ut2.split(',').map(Number),s=utSt(p,i);b.classList.remove('own','no','next','later');b.classList.add(s);let m=b.querySelector('.utm');if(!m){m=document.createElement('i');m.className='utm';b.appendChild(m)}m.innerHTML=s==='own'?'✓':s==='no'?ic('lock'):fmt(tierCost(UVT.k,i));m.classList.toggle('dear',s==='next'&&B.cash<tierCost(UVT.k,i))})}
+function pathsBattle(t){if(!B||B.over||!t)return;if(B.qwas==null)B.qwas=!!B.paused;B.paused=true;showPaths(t.k,t)}
+function showPaths(k,t){const u=U[k];UVT=t||null;
+  modal(`<h2>${u.n}: Upgrade-Pfade</h2><p class="mut">${t?'<span class="ulg own">gekauft</span><span class="ulg next">jetzt möglich</span><span class="ulg later">später möglich</span><span class="ulg no">gesperrt</span>':'Im Kampf kannst du 2 der 3 Pfade ausbauen: einen bis Stufe 5, den anderen bis Stufe 2. Tippe auf ein Upgrade für Details.'}</p>
+  <div class="uview${t?' live':''}" data-k="${k}"><div class="uhero"><canvas id="uhc" data-p="${k}" data-up="0,0,0" width="340" height="340"></canvas><b>${u.n}</b><span class="upips">${[0,1,2].map(p=>`<span id="uhp${p}" style="--pc:${PATHS[k][p][1]}">0</span>`).join('')}</span></div>
   <div class="ugrid">${PATHS[k].map((P,p)=>`<div class="urow" style="--pc:${P[1]}"><div class="ulab">${P[0]}</div>${P[3].map((x,i)=>`<button class="ut${i===4?' t5':''}" data-ut2="${p},${i}">${tileC(k,p,i+1)}<span>${x[0]}</span></button>`).join('')}</div>`).join('')}</div></div>
   <div class="udet" id="udet"></div>
   <div class="row"><button class="primary" data-act="close">Alles klar</button></div>`);
-  paintTiles($('mbox'));selUt(k,0,0)}
+  paintTiles($('mbox'));if(t){utMark();let q=0;for(let p=0;p<3;p++)if(utSt(p,upOf(t)[p])==='next'&&(utSt(q,upOf(t)[q])!=='next'||upOf(t)[p]>upOf(t)[q]))q=p;selUt(k,q,Math.min(4,upOf(t)[q]))}else selUt(k,0,0)}
 function selUt(k,p,i){const P=PATHS[k][p],x=P[3][i],d=$('udet');if(!d)return;
   document.querySelectorAll('.ut.on').forEach(b=>b.classList.remove('on'));const b=document.querySelector(`.ut[data-ut2="${p},${i}"]`);if(b)b.classList.add('on');
   d.style.setProperty('--pc',P[1]);
-  const note=i>=2?'Stufe 3 bis 5 kann nur einer der drei Pfade erreichen.':i===1?'Ein zweiter Pfad kann bis hierher mitgenommen werden.':'Erste Stufe – günstiger Einstieg.';
-  const t0={k,up:[0,0,0]},t1={k,up:[0,0,0]};t1.up[p]=i+1;t0.fx=fxOf(t0);t1.fx=fxOf(t1);const sa=stat(t0),sb=stat(t1),ff=(v,dd)=>v.toLocaleString('de-DE',{minimumFractionDigits:dd,maximumFractionDigits:dd}),cr=[];const cw=(l,x1,y1,dd)=>{if(Math.abs(y1-x1)<1e-6||(x1&&Math.abs(y1/x1-1)<.004))return;cr.push(`<span>${l}: ${ff(x1,dd)} → <b>${ff(y1,dd)}</b></span>`)};if(k==='radio')cw('Geld/Welle',income(t0),income(t1),0);else if(k!=='cmdr'){cw('Schaden',sa.dmg,sb.dmg,1);cw('Reichweite',sa.range,sb.range,0);cw('Feuerrate',sa.rate,sb.rate,2);cw('Radius',sa.splash,sb.splash,0)}else cw('Tempo-Bonus %',(sa.aura-1)*100,(sb.aura-1)*100,0);
-  d.innerHTML=`${tileC(k,p,i+1)}<div><small>${P[0]} · Stufe ${i+1}</small><b>${x[0]}</b><p>${x[1]}</p><span class="mut">${note}</span>${cr.length?`<div class="ucmp"><small>Basiswert → mit dieser Stufe (Pfad bis hierher)</small>${cr.join('')}</div>`:''}</div><span class="bpr"><span class="coin" style="width:15px;height:15px"></span>${fmt(tierCost(k,i))}</span>`;paintTiles(d);
-  const up=[0,0,0];up[p]=i+1;const h=$('uhc');if(h){h.dataset.up=up.join(',');portraits(h.parentNode)}
+  const T=UVT,st=T?utSt(p,i):'';const note=T?(st==='own'?'Schon gekauft.':st==='no'?'Gesperrt: Nur 2 Pfade sind möglich, und nur einer davon über Stufe 2.':st==='next'?(B.cash<tierCost(k,i)?`Dir fehlen noch ${fmt(tierCost(k,i)-B.cash)} Geld.`:'Kannst du jetzt kaufen.'):`Mit allen Stufen bis hierher: ${fmt(utSum(p,i))} Geld.`):i>=2?'Stufe 3 bis 5 kann nur einer der drei Pfade erreichen.':i===1?'Ein zweiter Pfad kann bis hierher mitgenommen werden.':'Erste Stufe – günstiger Einstieg.';
+  const t0={k,up:[0,0,0]},t1={k,up:[0,0,0]};t1.up[p]=i+1;if(T){Object.assign(t0,T,{up:upOf(T).slice()});Object.assign(t1,T,{up:upOf(T).slice()});if(st!=='own')t1.up[p]=i+1;else t0.up=t0.up.map((v,q)=>q===p?i:v),t1.up=t1.up.map((v,q)=>q===p?i+1:v)}t0.fx=fxOf(t0);t1.fx=fxOf(t1);const sa=stat(t0),sb=stat(t1),ff=(v,dd)=>v.toLocaleString('de-DE',{minimumFractionDigits:dd,maximumFractionDigits:dd}),cr=[];const cw=(l,x1,y1,dd)=>{if(Math.abs(y1-x1)<1e-6||(x1&&Math.abs(y1/x1-1)<.004))return;cr.push(`<span>${l}: ${ff(x1,dd)} → <b>${ff(y1,dd)}</b></span>`)};if(k==='radio')cw('Geld/Welle',income(t0),income(t1),0);else if(k!=='cmdr'){cw('Schaden',sa.dmg,sb.dmg,1);cw('Reichweite',sa.range,sb.range,0);cw('Feuerrate',sa.rate,sb.rate,2);cw('Radius',sa.splash,sb.splash,0)}else cw('Tempo-Bonus %',(sa.aura-1)*100,(sb.aura-1)*100,0);
+  d.innerHTML=`${tileC(k,p,i+1)}<div><small>${P[0]} · Stufe ${i+1}</small><b>${x[0]}</b><p>${x[1]}</p><span class="mut">${note}</span>${cr.length&&st!=='no'?`<div class="ucmp"><small>${T?(st==='own'?'Was die Stufe gebracht hat':'Jetzt → mit dieser Stufe'):'Basiswert → mit dieser Stufe (Pfad bis hierher)'}</small>${cr.join('')}</div>`:''}</div><span class="bpr"><span class="coin" style="width:15px;height:15px"></span>${fmt(tierCost(k,i))}</span>${st==='next'?`<button class="primary" id="utbuy" ${B.cash<tierCost(k,i)?'disabled':''}>Kaufen</button>`:''}`;paintTiles(d);const ub=$('utbuy');if(ub)ub.onclick=()=>{if(!B||!B.towers.includes(T))return;buyUp(T,p);utMark();selUt(k,p,Math.min(4,utSt(p,Math.min(4,i+1))==='next'?i+1:i))};
+  const up=T?upOf(T).slice():[0,0,0];if(!T||st==='next'||st==='later')up[p]=i+1;const h=$('uhc');if(h){h.dataset.up=up.join(',');portraits(h.parentNode)}
   for(let q=0;q<3;q++){const e=$('uhp'+q);if(e){e.textContent=up[q];e.style.opacity=up[q]?1:.45}}
   const hero=document.querySelector('.uhero');if(hero)hero.style.setProperty('--hc',P[1])}
 $('mbox').addEventListener('click',e=>{const b=e.target.closest('.ut');if(!b)return;const v=b.closest('.uview');const[p,i]=b.dataset.ut2.split(',').map(Number);selUt(v.dataset.k,p,i);sfx('click')});
 $('mbox').addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.ut');if(!b||b.classList.contains('on'))return;const v=b.closest('.uview');const[p,i]=b.dataset.ut2.split(',').map(Number);selUt(v.dataset.k,p,i)});
-function renderSel(){if(B&&B.sel&&!B.sel.hero)setTimeout(()=>tutEv('sel'),0);
+/* shrink the side panel when its content is higher than the space between the two bars */
+function selFit(){const el=$('sel');el.style.zoom='';el.style.bottom='';el.style.maxHeight='';if(!document.body.classList.contains('fs')||innerWidth<=760||!B||!B.sel)return;const h=el.scrollHeight,a=el.clientHeight;if(h<=a+1)return;let f=a/(h+2);for(let i=0;i<5;i++){f=Math.max(.6,f);el.style.zoom=f.toFixed(3);el.style.bottom=`calc(var(--selb,110px) / ${f.toFixed(3)})`;el.style.maxHeight=Math.floor((a+2)/f)+'px';if(f<=.6||el.scrollHeight<=el.clientHeight+1)break;f*=el.clientHeight/el.scrollHeight*.995}}
+addEventListener('resize',()=>setTimeout(selFit,80));if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>selFit());
+function renderSel(){renderSel0();selFit()}
+function renderSel0(){if(B&&B.sel&&!B.sel.hero)setTimeout(()=>tutEv('sel'),0);
   const el=$('sel'),t=B&&B.sel;
   el.classList.toggle('idle',!t&&!(B&&B.place));if(B){if(B.lastSel!==t)B.upPrev=false;B.lastSel=t}
   if(t&&t.hero){heroSel(el,t);return}
-  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}${B.sandbox?'':` · ${cntOf(B.place)}/${limOf(B.place)} platziert`}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab. Mit gedrückter Umschalttaste setzt du mehrere.</span></div>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
+  if(!t){el.innerHTML=B&&B.place?`<div class="selh"><canvas data-p="${B.place}" width="120" height="120"></canvas><div><b>${U[B.place].n}</b><small class="mut">Kosten ${costOf(B.place)} · Reichweite ${U[B.place].range}${B.sandbox?'':` · ${cntOf(B.place)}/${limOf(B.place)} platziert`}</small></div></div><div class="hint">${ic('target')}<span>Tippe auf einen freien Platz neben der Straße. Erneut tippen oder Esc bricht ab. Mit gedrückter Umschalttaste setzt du mehrere.</span></div><button data-act="ppaths" class="upall">${ic('info')}${HERO[B.place]?'Alle Level ansehen':'Alle Upgrades ansehen'}</button>`:`<div class="hint">${ic('info')}<span>Wähle oben einen Soldaten und setze ihn neben die Straße. Tippe auf einen platzierten Soldaten, um ihn zu verbessern. Leertaste startet die nächste Welle.</span></div>`;portraits(el);return}
   const s=stat(t),u=U[t.k],modes=['Erster','Stärkster','Letzter'];
   const F=t.fx||NOFX,info=t.k==='cmdr'?`Tempo-Bonus ${Math.round((s.aura-1)*100)} % · Radius ${Math.round(s.range)}${F.ad?` · Schaden-Bonus ${Math.round(F.ad*100)} %`:''}${F.fight?` · Schaden ${s.dmg.toFixed(1)}`:''}`:t.k==='radio'?`Bringt ${income(t)} Geld nach jeder Welle${F.ra?` · Umkreis ${F.ra}`:''}`:t.k==='mines'?`Minen-Schaden ${s.dmg.toFixed(0)} · bis zu ${4+(F.mx||0)} Minen · Reichweite ${Math.round(s.range)}`:t.k==='marble'?`Schaden ${s.dmg.toFixed(1)} · ${1+s.m} ${s.m?'Murmeln':'Murmel'} pro Wurf · Treffer pro Murmel ${6+(F.mp||0)} · Reichweite ${Math.round(s.range)} · Wurf alle ${(1/s.rate).toFixed(1)} s`:t.k==='drone'?`Schaden ${s.dmg.toFixed(1)} · Drohnen ${1+s.m} · Reichweite ${Math.round(s.range)} · Tempo ${s.rate.toFixed(2)}/s`:t.k==='bomber'?`${5+2*s.m} Bomben à ${s.dmg.toFixed(0)} Schaden · alle ${(1/s.rate).toFixed(1)} s · Reichweite ${Math.round(s.range)}`:`Schaden ${s.dmg.toFixed(1)} · Reichweite ${Math.round(s.range)} · Tempo ${s.rate.toFixed(2)}/s${t.buff>1?' · Kommandant-Bonus':''}`;
   el.innerHTML=`<div class="selh"><canvas data-p="${t.k}" data-up="${upOf(t).join(',')}" width="120" height="120"></canvas><div><b>${u.n}</b><small class="mut">Pfade ${upOf(t).join(' · ')}</small></div></div>
    <div class="selst">${info.replace(/(\d)\.(\d)/g,'$1,$2').split(' · ').map(x=>{const m=x.match(/^(.*?) ([\d.,]+ ?%?.*)$/);return m?`<div><span class="mut">${m[1]}</span><b>${m[2]}</b></div>`:`<div><span>${x}</span></div>`}).join('')}</div>
-   ${pathRows(t)}<div class="selb">
+   <button data-act="paths" class="upall">${ic('info')}Alle Upgrades ansehen</button>${pathRows(t)}<div class="selb">
    ${['cmdr','radio','mines','marble'].includes(t.k)?'':`<button data-act="mode">${ic('target')}Ziel: ${modes[t.mode]}</button>`}
    ${abOf(t)?`<button data-act="ab" class="primary" ${t.ab>0?'disabled':''}>${abLabel(t)}</button>`:''}
    <button data-act="sell" class="ghostb">${ic('sell')}Verkaufen · +${Math.round(t.spent*(kn('e6')?.7:.6))}</button></div>`;portraits(el);paintTiles(el);
   el.querySelectorAll('[data-pv]').forEach(w=>{const p=+w.dataset.pv,on=v=>{if(B)B.upPrev=v?p:false};w.addEventListener('mouseenter',()=>on(1));w.addEventListener('mouseleave',()=>on(0));const b=w.querySelector('button');b.addEventListener('focus',()=>on(1));b.addEventListener('blur',()=>on(0))});
 }
-$('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!B||!B.sel)return;const t=B.sel,a=b.dataset.act;
+$('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&B&&!B.sel&&B.place&&b.dataset.act==='ppaths'){sfx('click');if(B.qwas==null)B.qwas=!!B.paused;B.paused=true;if(HERO[B.place])heroInfo(B.place,1);else showPaths(B.place);return}if(!b||!B||!B.sel)return;const t=B.sel,a=b.dataset.act;
   if(b.dataset.up!=null){buyUp(t,+b.dataset.up);return}
   if(b.dataset.hab!=null){heroAb(+b.dataset.hab);return}
   if(a==='hlv'){heroBuyLv();return}
   if(a==='hmove'){heroMove();return}
   if(a==='hinfo'){heroInfo(t.k,t.lv);return}
+  if(a==='paths'){sfx('click');pathsBattle(t);return}
   if(a==='mode')t.mode=(t.mode+1)%3;
   if(a==='ab'){useAbility(t);return}
   if(a==='sell'){if(B.dm&&B.dm.nosell){toast('In diesem Modus kannst du nichts verkaufen');sfx('hurt');return}if(t===B.hero){B.hero=null;renderHDock()}B.cash+=Math.round(t.spent*(kn('e6')?.7:.6));smoke(t.x,t.y,6);bits(t.x,t.y,'#7fb24e',10);sfx('sell');B.towers=B.towers.filter(x=>x!==t);B.mines=B.mines.filter(m=>m.o!==t);B.sel=null}
@@ -3535,7 +3558,7 @@ $('mbox').addEventListener('click',e=>{const b=e.target.closest('[data-sb]');if(
   else if(a==='spawn'){for(let i=0;i<o.n;i++)B.queue.push({type:v,gap:E[v].boss?1.2:.3});toast(`${o.n}× ${E[v].n} herbeigerufen`);return}
   else if(a==='clrE'){B.enemies=[];B.queue=[];toast('Alle Gegner entfernt')}
   else if(a==='clrT'){B.towers=[];B.mines=[];B.planes=[];B.sel=null;renderSel();toast('Alle Truppen entfernt')}
-  else if(a==='maxT'){for(const t of B.towers){t.up=o.free?[5,5,5]:[5,2,0];t.fx=fxOf(t)}renderSel();toast('Alle Truppen ausgebaut')}
+  else if(a==='maxT'){for(const t of B.towers){if(!PATHS[t.k])continue;t.up=o.free?[5,5,5]:[5,2,0];t.fx=fxOf(t)}renderSel();toast('Alle Truppen ausgebaut')}
   hud(true);renderSel();sbRender()});
 $('b-sb').onclick=()=>sbPanel();
 function endEndless(quit){if(B.sandbox)return endSandbox();recordBattle(B);
@@ -3766,7 +3789,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.2.1',UPDATE_URL='';
+const APPVER='3.3.0',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;

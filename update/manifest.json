@@ -1,11 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.2.1",
+  "version": "3.3.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Der Wellen-Knopf ist jetzt auf einer Höhe mit den anderen Knöpfen",
-      "Die obere Leiste ändert ihre Breite nicht mehr, wenn eine Welle startet"
+      "Neuer Knopf „Alle Upgrades ansehen“ bei jeder Truppe im Kampf, auch schon vor dem Aufstellen",
+      "Die Vorschau zeigt, was gekauft, möglich oder gesperrt ist, und du kannst direkt dort kaufen",
+      "Die Seitenleiste passt jetzt immer ganz auf den Bildschirm",
+      "Fehler behoben: „Alle Truppen ausbauen“ im Sandkasten stürzt mit Helden und Geschütztürmen nicht mehr ab"
     ]
   }
 }
