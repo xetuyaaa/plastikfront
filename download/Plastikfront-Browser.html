@@ -1129,6 +1129,7 @@ body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body
 .chg .aif{animation:apnl .3s cubic-bezier(.2,1,.3,1)}@keyframes apnl{from{transform:translateY(10px) scale(.98);opacity:.35}}.chg .aib u,#army.ent .aib u{animation:abar .65s .1s cubic-bezier(.2,.8,.2,1) backwards;transform-origin:0 50%}@keyframes abar{from{transform:scaleX(0)}}.chg .ait i,#army.ent .ait i{animation:atck .36s calc(.08s + var(--i,0)*70ms) cubic-bezier(.2,1.8,.4,1) backwards}@keyframes atck{from{transform:scale(0) rotate(-90deg)}}
 .aic .primary.big{position:relative;overflow:hidden}.aic .primary.big::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:26%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:ashn2 3s ease-in-out infinite}@keyframes ashn2{0%,55%{left:-40%}100%{left:125%}}}
 body.lowfx .asi canvas,body.lowfx .atl canvas,body.lowfx .atl .atp,body.lowfx .atl.shn .atp::after{animation:none!important}
+#bar.drg{cursor:grabbing;user-select:none}#bar.drg .ub{pointer-events:none}.barr{position:absolute;z-index:6;bottom:12%;height:76%;width:38px;min-height:0!important;padding:0!important;display:grid;place-items:center;border-radius:12px;color:#3b2700!important;border:2px solid #fff3c4!important;background:linear-gradient(180deg,#ffe48a,#f7b92a 55%,#e09a10)!important;box-shadow:0 3px 10px rgba(0,0,0,.5)!important}.barr[hidden]{display:none!important}.barr svg{width:22px;height:22px}.barr.l{left:4px}.barr.r{right:4px}.barr:hover{filter:brightness(1.1)}body:not(.fs) .sidec{position:relative}
 </style>
 </head>
 <body>
@@ -1194,7 +1195,7 @@ body.lowfx .asi canvas,body.lowfx .atl canvas,body.lowfx .atl .atp,body.lowfx .a
     <div class="bt">
       <div class="stage"><canvas id="cvbg" aria-hidden="true"></canvas><canvas id="cv"></canvas><div id="toast"></div><div id="bossb" hidden><canvas id="bossc" width="144" height="144"></canvas><div><b id="bossn"></b><span class="bbar"><i id="bossl"></i><i id="bossf"></i><u></u><u></u><u></u></span><small id="bossh"></small></div></div><div id="hdock" hidden></div><div id="wprev" hidden></div><button id="undo" hidden></button></div>
       <aside class="side">
-        <div class="card sidec"><div class="sideh"><b>Truppe</b><small class="mut">Tasten 1–6</small></div><div class="bar" id="bar"></div></div>
+        <div class="card sidec"><div class="sideh"><b>Truppe</b><small class="mut">Tasten 1–6</small></div><div class="bar" id="bar"></div><button class="barr l" id="bar-l" aria-label="Leiste nach links" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button class="barr r" id="bar-r" aria-label="Leiste nach rechts" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
         <div id="sel" class="card"></div>
       </aside>
     </div>
@@ -3460,8 +3461,8 @@ function updETip(){const el=$('etip');let e=null;if(B&&!B.over&&!B.place&&!B.mov
 function renderBar(){
   const ks=barUnits();
   const hk=B&&B.hk,hb=hk?`<button class="ub hb${B.place===hk?' on':''}" data-k="${hk}" style="--rc:#f2b632" aria-label="${U[hk].n} platzieren"><span class="k">H</span><span class="lim"></span><canvas data-p="${hk}" data-lv="1" width="96" height="96"></canvas><span class="hbt"><em>Held</em><span>${U[hk].n}</span><small><span class="coin" style="width:13px;height:13px"></span><b class="upc">${costOf(hk)}</b></small></span></button>`:'';
-  $('bar').classList.toggle('many',ks.length>8);$('bar').innerHTML=hb+ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><span class="lim"></span><canvas data-p="${k}" width="96" height="96"></canvas><span class="ubn">${U[k].n.replace(/([a-zäöü])(panzer|schütze|werfer|pilot)$/,"$1\u00AD$2")}</span><small><span class="coin" style="width:13px;height:13px"></span><b class="upc">${costOf(k)||'Gratis'}</b></small></button>`).join('');
-  portraits($('bar'));hud(true);
+  $('bar').classList.toggle('many',ks.length>8);const bsl=$('bar').scrollLeft;setTimeout(()=>{if(bsl)$('bar').scrollLeft=bsl;barArr()},0);$('bar').innerHTML=hb+ks.map((k,i)=>`<button class="ub${B&&B.place===k?' on':''}" data-k="${k}" style="--rc:${RAR[U[k].r].c}" aria-label="${U[k].n} platzieren"><span class="k">${i+1}</span><span class="lim"></span><canvas data-p="${k}" width="96" height="96"></canvas><span class="ubn">${U[k].n.replace(/([a-zäöü])(panzer|schütze|werfer|pilot)$/,"$1\u00AD$2")}</span><small><span class="coin" style="width:13px;height:13px"></span><b class="upc">${costOf(k)||'Gratis'}</b></small></button>`).join('');
+  portraits($('bar'));hud(true);barArr();
 }
 
 const PPOS={marsch:[.44,.95,72],mgjeep:[.5,.8,54],marble:[.38,.88,52],drone:[.44,.94,66],h_kette:[.5,.8,64],goliath:[.45,.8,178],h_pflaster:[.42,.88,52],h_pfote:[.38,.88,54],shield:[.5,.8,54],frost:[.46,.78,94],cheli:[.58,.98,70],h_funkel:[.42,.9,56],h_stahl:[.42,.88,52],h_zange:[.42,.88,52],para:[.45,.97,112],mouse:[.5,.78,30],jam:[.5,.8,56],colonel:[.48,.8,90],tank:[.5,.8,58],general:[.45,.78,126],boss:[.45,.78,92],apc:[.5,.8,54],heli:[.58,.98,70],jeep:[.5,.8,46],bomber:[.5,.9,44],tesla:[.45,.96,68]};
@@ -3581,7 +3582,14 @@ $('sel').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&B
   if(a==='ab'){useAbility(t);return}
   if(a==='sell'){if(B.dm&&B.dm.nosell){toast('In diesem Modus kannst du nichts verkaufen');sfx('hurt');return}if(t===B.hero){B.hero=null;renderHDock()}B.cash+=Math.round(t.spent*(kn('e6')?.7:.6));smoke(t.x,t.y,6);bits(t.x,t.y,'#7fb24e',10);sfx('sell');B.towers=B.towers.filter(x=>x!==t);B.mines=B.mines.filter(m=>m.o!==t);B.sel=null}
   renderSel();hud(true)});
-$('bar').addEventListener('click',e=>{const b=e.target.closest('.ub');if(!b||!B)return;pick(b.dataset.k)});
+/* the troop bar can be wider than the screen: wheel, dragging and arrows move it */
+function barArr(){const b=$('bar'),m=b.scrollWidth-b.clientWidth,on=m>4&&getComputedStyle(b).overflowX!=='visible';$('bar-l').hidden=!on||b.scrollLeft<4;$('bar-r').hidden=!on||b.scrollLeft>m-4}
+let BDRG=null,BNOC=0;{const b=$('bar');b.addEventListener('scroll',barArr,{passive:true});b.addEventListener('wheel',e=>{if(b.scrollWidth-b.clientWidth<=4||e.ctrlKey)return;e.preventDefault();b.scrollLeft+=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?30:1)},{passive:false});
+  b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;BDRG={x:e.clientX,s:b.scrollLeft,on:false,z:b.getBoundingClientRect().width/b.offsetWidth||1}});
+  addEventListener('pointermove',e=>{if(!BDRG)return;if(!(e.buttons&1)){BDRG=null;b.classList.remove('drg');return}const d=e.clientX-BDRG.x;if(!BDRG.on&&Math.abs(d)>7&&b.scrollWidth-b.clientWidth>4){BDRG.on=true;b.classList.add('drg')}if(BDRG.on)b.scrollLeft=BDRG.s-d/BDRG.z});
+  addEventListener('pointerup',()=>{if(BDRG&&BDRG.on)BNOC=performance.now();BDRG=null;b.classList.remove('drg')});
+  for(const[id,s]of[['bar-l',-1],['bar-r',1]])$(id).onclick=()=>{sfx('click');b.scrollBy({left:s*b.clientWidth*.6,behavior:RM?'auto':'smooth'})};try{new ResizeObserver(barArr).observe(b)}catch(e){}}
+$('bar').addEventListener('click',e=>{if(performance.now()-BNOC<120)return;const b=e.target.closest('.ub');if(!b||!B)return;pick(b.dataset.k)});
 const LIM={hero:1,common:5,rare:5,epic:3,legend:2,exotic:1},limOf=k=>k==='radio'?3+kn('e14'):(LIM[U[k].r]||5)+(U[k].r==='common'?kn('i14'):k==='tank'||k==='bomber'?kn('s14'):U[k].r==='exotic'?kn('t14'):0),cntOf=k=>B?B.towers.filter(t=>t.k===k).length:0,atLim=k=>!!B&&(U[k].r==='hero'?cntOf(k)>=1:!B.sandbox&&cntOf(k)>=limOf(k));
 function limMsg(k){toast(`Höchstens ${limOf(k)}× ${U[k].n} pro Kampf (${RAR[U[k].r].n}${k==='radio'?', Sonderregel':''})`);sfx('hurt')}
 function pick(k){setTimeout(()=>tutEv('pick'),0);if(!B||!(k===B.hk||(U[k]&&U[k].r!=='hero'&&barUnits().includes(k))))return;if(B.place!==k&&atLim(k)){limMsg(k);return}B.place=B.place===k?null:k;B.sel=null;document.querySelectorAll('.ub').forEach(b=>b.classList.toggle('on',b.dataset.k===B.place));renderSel()}
@@ -4123,7 +4131,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.14.2',UPDATE_URL='';
+const APPVER='3.14.3',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
