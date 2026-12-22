@@ -1,4 +1,5 @@
-Neue Karte Sternenteppich: Gegner springen durch ein Wurmloch an eine andere Stelle
-Neue Karte Schneegarten: Auf Glatteis rutschen Gegner schneller, dazu ein gefrorener Teich
-Neue Deko: Raketen, Planeten, UFO, Schneemänner, Tannen und Schlitten
-Behoben: Feldzug konnte bei den Karten Strand und Gemüsegarten hängen bleiben
+Ergebnisfenster mit animierter Bühne: Podest für deine drei stärksten Truppen, gefallene Festung bei Niederlage
+Vier neue Skins für jeden Helden: Zuckerstange, Magma, Chrom und Echtgold
+Kleiderschrank jetzt auch für Helden
+Heldeninfo breiter und mit Bild
+Hinweise im Vollbild verschwinden nicht mehr hinter der Leiste
