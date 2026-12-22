@@ -1,3 +1,2 @@
-Heldenkisten enthalten jetzt 1 bis 3 Splitter: 55 % für einen, 30 % für zwei, 15 % für drei
-Mehrere Splitter gehen zuerst an denselben Helden, so wird er schneller fertig
-Die Chancen stehen direkt bei der Heldenkiste
+Truppen-Wissen: Fährst du mit der Maus über ein Upgrade, siehst du sofort, was es bringt
+Bei gesperrten Upgrades steht dabei, was noch fehlt
