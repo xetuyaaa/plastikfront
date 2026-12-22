@@ -1,6 +1,5 @@
-Ganz neue Kartenauswahl: 6 Karten pro Seite, Pfeile und vier Schwierigkeits-Reiter
-11 neue Karten, jetzt insgesamt 24
-Danach wählst du Leicht, Mittel oder Schwer und einen Modus im Modus-Baum
-9 neue Modi, darunter Festes Budget, Dauerangriff, Halbes Geld, Unmöglich und EISERN
-Medaillen für jede Schwierigkeit direkt auf der Karte
-Nach der Modus-Wahl geht es sofort in den Kampf, den Trupp änderst du auf derselben Seite
+Behoben: Nach dem Anklicken erschien ein zweiter Kreis unter den Modi
+Neuer animierter Hintergrund: Wolken, Heißluftballons, Fallschirmspringer, Flugzeug und die marschierende Sandarmee
+Jede Schwierigkeit hat ihre eigene Tageszeit, von Mittag bis Nacht
+Karten, Schwierigkeiten und Modi schweben und fliegen animiert ins Bild
+Passt jetzt bei jeder UI-Größe ohne Scrollen auf den Bildschirm
