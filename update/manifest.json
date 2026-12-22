@@ -1,13 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Elf Karten haben jetzt eigene Farben, zum Beispiel blaue Tischdecke, lila Teppich oder Abendlicht auf der Eisbahn",
-      "Gemüsebeete im Gemüsegarten und große Blumeninseln im Blumenbeet",
-      "Die Karten leben: Eisenbahn, Aufziehautos, Papierflieger, Ameisen, Spinne, Maus, Käfer, Rotkehlchen und ein Satellit",
-      "Schatten unter Stiften, Besteck und Werkzeug passen jetzt zur Form"
+      "Alle Gegenstände auf den Karten neu gezeichnet: Spiegelei mit Würstchen, Teddy, Truhe, Geschenke, Weihnachtsbaum, Rakete, Ufo und viele mehr",
+      "Ganz neue Explosionen im Comic-Stil mit Blitz, Feuerball und aufsteigendem Rauch",
+      "Zerstörte Fahrzeuge explodieren richtig, Räder fliegen durch die Gegend, Bosse gehen in einer Kette von Explosionen unter"
     ]
   }
 }
