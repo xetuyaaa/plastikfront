@@ -1,15 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neue Gegner stellen sich mit eigener Bildkarte vor",
-      "Exerzierplatz mit Zelten, Lagerfeuer, Zielscheiben und wehender Fahne",
-      "Eigene Symbole und Bronze, Silber, Gold für alle Erfolge",
-      "Statistik mit farbigen Symbolen, eigenes Bild für den Feldzug",
-      "Sandkasten: Ausgewählte Truppe steht jetzt oben",
-      "Handy: Hauptmenü nicht mehr breiter als der Bildschirm"
+      "Sechs neue Truppen-Skins: Holz, Zuckerstange, Magma, Galaxie, Chrom und Echtgold",
+      "Kleiderschrank mit großer, bewegter Vorschau vor dem Kauf",
+      "Gekaufte Skins bleiben jetzt auch mit allen Upgrades sichtbar",
+      "Der Blitz-Titan nimmt Skins jetzt komplett an"
     ]
   }
 }
