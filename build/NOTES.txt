@@ -1,4 +1,3 @@
-Alle 12 Feldzug-Ereignisse haben eine eigene Illustration mit deiner Truppe im Bild
-Nachschublager und Lazarett als eigene Szenen
-Belohnungen als Sammelkarten, Orden mit eigenen Symbolen
-Wegauswahl zeigt die Gegner auf der Karte
+Flammenwerfer mit echtem Feuerstrahl
+Statistik und Heldeninfo auf dem Handy besser lesbar
+Kleine Fehler bei schnellem Seitenwechsel behoben
