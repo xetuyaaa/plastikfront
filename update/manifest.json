@@ -1,14 +1,14 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Viel längere Spiele: Leicht 40, Mittel 60, Schwer 80, Unmöglich und EISERN 100 Wellen",
-      "Ganz neue Wellen mit eigenem Thema und Bossen alle 10 Wellen",
-      "Das Spiel wird nach jeder Welle gespeichert und lässt sich in der Kartenauswahl fortsetzen",
-      "Mehr Diamanten für einen Sieg und Tempo 5× im Kampf",
-      "Größere Oberfläche im Kampf, der Boss-Balken liegt nicht mehr hinter der oberen Leiste"
+      "Truppen-Wissen komplett neu: 6 Wissensbäume mit 84 Fähigkeiten",
+      "Jedes Wissen kostet 1 Punkt, deine bisher ausgegebenen Punkte bekommst du zurück",
+      "Wissen lässt sich jederzeit kostenlos zurücksetzen oder ausschalten",
+      "Mehr Wissenspunkte für Siege: Leicht 1, Mittel 2, Schwer 3, 100-Wellen-Modi 5",
+      "In EISERN gilt das Truppen-Wissen nicht"
     ]
   }
 }
