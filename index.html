@@ -1597,13 +1597,13 @@ function fTorso(c,C,hy,sy,lean,w){w=w||4.6;
   pth(c,[-2.6+lean,sy-.2,1+lean,sy+2.9,3.8+lean,sy-.2]);fo(c,C.l,C.d,.6);c.fillStyle=C.d;circ(c,lean*.5+.4,sy+7.4,.45,C.d);circ(c,lean*.4+.3,sy+9.4,.45,C.d);
 }
 function fPack(c,C,hy,sy,lean){rrf(c,-9.4+lean*.5,sy+2.2,5.8,hy-sy-4,2,C.m,C.o,1);eli(c,-6.5+lean*.5,sy+2.4,3.8,1.9,C.d,C.o,.9);c.fillStyle=C.d;c.fillRect(-8.6+lean*.5,sy+6,4.2,1)}
-let FOE=false;
+let FOE=false,BLINK=false;
 function fHead(c,C,x,y,hat,t){
   c.fillStyle=C.b;c.fillRect(x-1.5,y+3,3,2.6);
   circ(c,x,y,4.3,C.b,C.o,1.1);
   c.fillStyle=C.l;hl(c,()=>{c.beginPath();c.ellipse(x+1.6,y+.7,1.6,2.2,0,0,7);c.fill()});
   circ(c,x-1.5,y+1.1,1.05,C.m,C.d,.5);eli(c,x+4.2,y+1,.85,.75,C.b,C.o,.6);
-  eli(c,x+2.35,y+.05,1.25,1.4,'#fbfaf2',C.o,.45);c.fillStyle='#14110c';c.beginPath();c.arc(x+2.85,y+.2,.72,0,7);c.fill();c.fillStyle='#fff';c.fillRect(x+2.85,y-.25,.4,.4);
+  if(BLINK){eli(c,x+2.35,y+.05,1.25,1.4,C.b,C.o,.45);c.strokeStyle=C.o;c.lineWidth=.7;c.beginPath();c.moveTo(x+1.2,y+.35);c.lineTo(x+3.5,y+.35);c.stroke()}else{eli(c,x+2.35,y+.05,1.25,1.4,'#fbfaf2',C.o,.45);c.fillStyle='#14110c';c.beginPath();c.arc(x+2.85,y+.2,.72,0,7);c.fill();c.fillStyle='#fff';c.fillRect(x+2.85,y-.25,.4,.4)}
   c.strokeStyle=C.o;c.lineCap='round';c.lineWidth=.85;c.beginPath();if(FOE){c.moveTo(x+1,y-1.75);c.lineTo(x+3.7,y-.75)}else{c.moveTo(x+1.1,y-1.45);c.lineTo(x+3.5,y-1.6)}c.stroke();
   c.lineWidth=.7;c.beginPath();if(FOE){c.moveTo(x+2,y+2.75);c.lineTo(x+3.6,y+2.35)}else{c.moveTo(x+1.8,y+2.3);c.quadraticCurveTo(x+2.7,y+2.95,x+3.6,y+2.2)}c.stroke();c.lineCap='butt';
   if(hat==='helmet'||hat==='medic'||hat==='visor'){
@@ -2739,7 +2739,11 @@ function startWave(){
   B.banner={s:gen?'General Sand!':boss?'Boss-Welle!':`Welle ${B.wave}`,sub:gen?'Der Riesenpanzer ruft Verstärkung':col?'Oberst Kies und sein Schutzschild':boss?(nb>1?`${nb} Boss-Panzer rollen an`:'Ein Boss-Panzer rollt an'):B.wave===B.maxW?'Letzte Welle':'',life:boss||gen?2.6:1.8,max:boss||gen?2.6:1.8,boss,fig:gen?'general':col?'colonel':boss?'boss':null};
   hud(true);
 }
+/* the troops hop for joy, one after the other */
+function cheer(n){if(RM||S.perf)return;const now=performance.now();for(const t of B.towers)if(t.k!=='tank'&&t.k!=='h_kette'&&t.k!=='sentry'){t.jt=now+Math.random()*320;t.jn=n;t.jh=9+Math.random()*7}}
+const jumpY=(w,now)=>{if(!w.jt)return 0;const u=(now-w.jt)/290;if(u<0)return 0;if(u>=w.jn){w.jt=0;w.sq=.26;return 0}return Math.sin(u%1*Math.PI)*w.jh*(1-u/w.jn*.45)};
 function waveDone(){
+  cheer(B.wave>=B.maxW?14:B.wb&&B.wb.length&&B.gm?5:2);
   B.waveOn=false;setTimeout(()=>tutEv('done'),400);const bonus=Math.round((B.gm?60+6*B.wave:50+10*Math.min(B.wave,15))*(kn('e3')?1.1:1)*(B.dm?B.dm.noinc?0:B.dm.half?.5:1:1));B.cash+=bonus;
   if(B.hero&&B.hero.fx&&B.hero.fx.hlife){const hh=B.hero;B.lifeAcc=(B.lifeAcc||0)+hh.fx.hlife;const n=Math.floor(B.lifeAcc+1e-9);if(n){B.lifeAcc-=n;const add=Math.min(n,Math.max(0,B.lifeCap-B.lives));if(add){B.lives+=add;fx({type:'txt',x:hh.x,y:hh.y-62,s:`+${add} Leben`,life:1.6,heal:1})}}}
   if(B.hero){const hh=B.hero,hi=(hh.fx&&hh.fx.hinc)||0;if(hi&&!(B.dm&&B.dm.noinc)){B.cash+=hi;fx({type:'txt',x:hh.x,y:hh.y-46,s:'+'+hi,life:1.6})}heroXP(hh,hxpWave(B.wave)*(1+.1*kn('h1')+.1*kn('h12')))}
@@ -2940,7 +2944,7 @@ function validSpot(x,y){
   if(inWater(m,x,y)&&!(B.place&&canSwim(B.place)))return false;
   return true;
 }
-let SPNEW=0;const SPLAST=new Map();
+let SPNEW=0,NOWT=0;const SPLAST=new Map();
 const SPR=new Map(),SPB={goliath:2.8,frost:1.6,general:1.9,colonel:1.6,boss:1.5,jam:1.2};let SPRds=0;
 const PLC=new Map();/* work canvases by size: copying a much larger one would be slow */
 function plPair(w,h){const W2=Math.ceil(w/48)*48,H2=Math.ceil(h/48)*48,k=W2+'x'+H2;let q=PLC.get(k);if(!q){if(PLC.size>14)PLC.clear();q=[0,1].map(()=>{const c=document.createElement('canvas');c.width=W2;c.height=H2;return c});PLC.set(k,q)}return q}
@@ -2975,14 +2979,14 @@ function skinFX0(g,id,w,h,foot,seed,u){const fx=SKFX[id];const R=rng((seed||7)+i
   g.restore()}
 const HSP=new Map();
 function drawHeroC(w,t,x,y,sc,hop){const ds=SC,sk=HERO[w.k]?hSkin(w.k,w):null,id=HERO[w.k]?(sk?sk.id:''):((S.tskin||{})[w.k]||''),BW=150,BH=150,AX=75,AY=120;let c=HSP.get(w);const cw=Math.ceil(BW*sc*ds),ch=Math.ceil(BH*sc*ds);if(!c||c.width!==cw||c.height!==ch){c=document.createElement('canvas');c.width=cw;c.height=ch;HSP.set(w,c)}
-  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(ds,0,0,ds,0,0);drawUnit(g,w.k,AX*sc,AY*sc,w.ang,'g',t,sc,hop,w.ang,w);g.setTransform(1,0,0,1,0,0);const fy=(AY-2)*sc*ds;if(!(w.lv>=20))skinFX(g,id,cw,ch,fy,HERO[w.k]?9:w.k.length,sc*ds,hop*sc*ds);plastic(g,cw,ch,fy-hop*sc*ds,sc*ds);
+  const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cw,ch);g.setTransform(ds,0,0,ds,0,0);BLINK=((t+w.x*.37)%3.7)<.13;drawUnit(g,w.k,AX*sc,AY*sc,w.ang,'g',t,sc,hop,w.ang,w);BLINK=false;g.setTransform(1,0,0,1,0,0);const fy=(AY-2)*sc*ds;if(!(w.lv>=20))skinFX(g,id,cw,ch,fy,HERO[w.k]?9:w.k.length,sc*ds,hop*sc*ds);plastic(g,cw,ch,fy-hop*sc*ds,sc*ds);
   ctx.drawImage(c,x-AX*sc,y-AY*sc,BW*sc,BH*sc)}
 const TSP=new Map(),TANIM=new Set(['marsch','drone','radio','cmdr','flame','glue','mines']);let TSPds=0;const TSLAST=new Map();
 function drawTowerC(w,t,x,y,sc){const ds=SC;if(ds!==TSPds){TSP.clear();TSLAST.clear();TSPds=ds}
-  const TP=Math.PI*2,ab=Math.round(((w.ang%TP)+TP)%TP/TP*24)%24,q=TANIM.has(w.k)?Math.floor(t*5)%5:0,key=w.k+'|'+upOf(w).join('')+'|'+((S.tskin||{})[w.k]||'')+'|'+ab+'|'+q+'|'+sc.toFixed(2);
+  const TP=Math.PI*2,ab=Math.round(((w.ang%TP)+TP)%TP/TP*24)%24,q=TANIM.has(w.k)?Math.floor(t*5)%5:0,bk=!S.perf&&w.k!=='tank'&&w.k!=='bomber'&&((t+w.x*.37+w.y*.11)%3.7)<.13,key=(bk?'b':'')+w.k+'|'+upOf(w).join('')+'|'+((S.tskin||{})[w.k]||'')+'|'+ab+'|'+q+'|'+sc.toFixed(2);
   let sp=TSP.get(key);const bm=w.k==='tank'||w.k==='bomber'?1.5:1.2,BW=110*bm,BH=125*bm,AX=55*bm,AY=100*bm*(w.k==='marsch'?1.04:1);
   const lk=w.k+'|'+upOf(w).join('')+'|'+((S.tskin||{})[w.k]||'')+'|'+(Math.cos(w.ang)<-.05?1:0)+sc.toFixed(2);if(!sp&&SPNEW>=4)sp=TSLAST.get(lk);
-  if(!sp){SPNEW++;if(TSP.size>700){let n=0;for(const kk of TSP.keys()){TSP.delete(kk);if(++n>=150)break}}sp=document.createElement('canvas');sp.width=Math.ceil(BW*sc*ds);sp.height=Math.ceil(BH*sc*ds);const g=sp.getContext('2d');g.setTransform(ds,0,0,ds,0,0);const a2=ab/24*TP;drawUnit(g,w.k,AX*sc,AY*sc,a2,'g',q/5,sc,0,a2,{up:upOf(w),nd:1});g.setTransform(1,0,0,1,0,0);const fy=(AY-2)*sc*ds;skinFX(g,(S.tskin||{})[w.k],sp.width,sp.height,fy,w.k.length,sc*ds);plastic(g,sp.width,sp.height,fy,sc*ds);TSP.set(key,sp)}TSLAST.set(lk,sp);
+  if(!sp){SPNEW++;if(TSP.size>700){let n=0;for(const kk of TSP.keys()){TSP.delete(kk);if(++n>=150)break}}sp=document.createElement('canvas');sp.width=Math.ceil(BW*sc*ds);sp.height=Math.ceil(BH*sc*ds);const g=sp.getContext('2d');g.setTransform(ds,0,0,ds,0,0);const a2=ab/24*TP;BLINK=bk;drawUnit(g,w.k,AX*sc,AY*sc,a2,'g',q/5,sc,0,a2,{up:upOf(w),nd:1});BLINK=false;g.setTransform(1,0,0,1,0,0);const fy=(AY-2)*sc*ds;skinFX(g,(S.tskin||{})[w.k],sp.width,sp.height,fy,w.k.length,sc*ds);plastic(g,sp.width,sp.height,fy,sc*ds);TSP.set(key,sp)}TSLAST.set(lk,sp);
   const wd=sp.width/ds,hd=sp.height/ds,sq=w.sq>0?Math.sin(w.sq/.26*Math.PI)*.2:0,br=(w.k==='tank'||w.frz>0)?0:Math.sin(t*2.3+w.x*.7)*.011,kx=1+sq*.8-br*.5,ky=1-sq+br;ctx.drawImage(sp,x-AX*sc*kx,y-AY*sc*ky,wd*kx,hd*ky)}
 const AMB={room:'dust',attic:'dust',desk:'dust',garage:'dust',snow:'snow',space:'sparkle',sand:'sparkle',beach:'sparkle',bath:'bubble',garden:'leaf',xmas:'snow',kitchen:'dust'};
 /* small moving things on the floor, drawn below the troops and close to the edge of the picture */
@@ -3060,7 +3064,7 @@ function paintStageBg(){const key=VX+'/'+VY;if(bgMap===B.map&&bgW===cv.width&&bg
   g.setTransform(1,0,0,1,0,0)}
 function draw(){
   if(cv.classList.contains('placing')!==!!B.place)cv.classList.toggle('placing',!!B.place);
-  SPNEW=0;const m=B.map,t=B.time,sh=B.shake>0?(Math.random()-.5)*10*B.shake:0;
+  SPNEW=0;NOWT=performance.now();const m=B.map,t=B.time,sh=B.shake>0?(Math.random()-.5)*10*B.shake:0;
   paintStageBg();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(SC,0,0,SC,(sh+VX)*SC,(sh+VY)*SC);
   if(sh!==lastSh){lastSh=sh;const k=sh*cv.clientWidth/VW;cvbg.style.transform=sh?`translate(${k.toFixed(1)}px,${k.toFixed(1)}px)`:''}
   for(const d of B.decals){ctx.save();ctx.globalAlpha=Math.min(1,d.life/d.max*1.5)*.55;ctx.translate(d.x,d.y);ctx.rotate(d.rot);ctx.drawImage(SCORCH,-d.r,-d.r*.8,d.r*2,d.r*1.6);ctx.restore()}
@@ -3079,7 +3083,7 @@ function draw(){
       if(w.jam){ctx.save();ctx.strokeStyle='#d6402c';ctx.lineWidth=2;ctx.beginPath();const jx=w.x+14,jy=w.y-58+Math.sin(t*20)*1.5;ctx.moveTo(jx-7,jy);for(let i=1;i<6;i++)ctx.lineTo(jx-7+i*2.8,jy+(i%2?-4:4));ctx.stroke();ctx.restore()}
       if(w.wet){const bb=Math.sin(t*2+w.x)*1.2;ctx.save();ctx.translate(w.x,w.y+2+bb);ctx.scale(1,.45);ctx.lineWidth=7;ctx.strokeStyle='#ff7a3a';ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.stroke();ctx.strokeStyle='#ffffff';ctx.setLineDash([9,9]);ctx.beginPath();ctx.arc(0,0,17,0,7);ctx.stroke();ctx.restore();ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;const rp=(t*.8+w.x)%1;ctx.beginPath();ctx.ellipse(w.x,w.y+3,22+rp*14,8+rp*5,0,0,7);ctx.globalAlpha=1-rp;ctx.stroke();ctx.globalAlpha=1}
       if(w.hero)heroUnder(w,t);else if(w.tmp==null&&S.owned[w.k]>=14)rbRing(w,t);tierRing(w,t);if(abOf(w)){const f=1-(w.ab==null?10:w.ab)/abCd(w),ac=abCol(w);ctx.save();ctx.translate(w.x,w.y+1);ctx.scale(1,.42);ctx.lineWidth=4;ctx.strokeStyle='rgba(0,0,0,.25)';ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.stroke();ctx.strokeStyle=ac;ctx.globalAlpha=w.ab===0?.6+.4*Math.sin(t*8):.8;ctx.beginPath();ctx.arc(0,0,24,-Math.PI/2,-Math.PI/2+f*Math.PI*2);ctx.stroke();ctx.restore()}
-      const pp=w.pop>0?Math.sin(w.pop/.35*Math.PI)*.35:0,kb=w.kick>0?w.kick*22:0,dx=Math.cos(w.ang)<-.05?1:-1;const hs=w.hero?1.36*(1+Math.sin(t*2.6+w.x)*.014):w.k==='sentry'?1:1.2,usc=hs*(1+pp*.5)*(Math.max(...upOf(w))>=5?1.08:1);const dh=w.dropT>0?Math.pow(w.dropT/.26,1.6)*95:0;if(dh>0){ctx.save();ctx.globalAlpha=.35*(1-w.dropT/.26);ctx.fillStyle='#000';ell(ctx,w.x,w.y,17,7);ctx.restore()}if(!w.hero&&w.k!=='sentry'&&w.k!=='tesla'&&!(pp>0)&&!(w.kick>0&&w.k==='gren'))drawTowerC(w,t,w.x+dx*kb,w.y-dh,usc);else if((w.hero&&w.k!=='h_kette')||(!w.hero&&(S.tskin||{})[w.k]))drawHeroC(w,t,w.x+dx*kb,w.y-dh,usc,pp*16+(w.cast>0?Math.sin(w.cast/.7*Math.PI)*14:0));else drawUnit(ctx,w.k,w.x+dx*kb,w.y-dh,w.ang,'g',t,usc,pp*16+(w.cast>0?Math.sin(w.cast/.7*Math.PI)*14:0),w.ang,w);
+      const pp=w.pop>0?Math.sin(w.pop/.35*Math.PI)*.35:0,kb=w.kick>0?w.kick*22:0,dx=Math.cos(w.ang)<-.05?1:-1;const hs=w.hero?1.36*(1+Math.sin(t*2.6+w.x)*.014):w.k==='sentry'?1:1.2,usc=hs*(1+pp*.5)*(Math.max(...upOf(w))>=5?1.08:1);const dh=(w.dropT>0?Math.pow(w.dropT/.26,1.6)*95:0)+jumpY(w,NOWT);if(dh>0){ctx.save();ctx.globalAlpha=w.dropT>0?.35*(1-w.dropT/.26):.22;ctx.fillStyle='#000';ell(ctx,w.x,w.y,17,7);ctx.restore()}if(!w.hero&&w.k!=='sentry'&&w.k!=='tesla'&&!(pp>0)&&!(w.kick>0&&w.k==='gren'))drawTowerC(w,t,w.x+dx*kb,w.y-dh,usc);else if((w.hero&&w.k!=='h_kette')||(!w.hero&&(S.tskin||{})[w.k]))drawHeroC(w,t,w.x+dx*kb,w.y-dh,usc,pp*16+(w.cast>0?Math.sin(w.cast/.7*Math.PI)*14:0));else drawUnit(ctx,w.k,w.x+dx*kb,w.y-dh,w.ang,'g',t,usc,pp*16+(w.cast>0?Math.sin(w.cast/.7*Math.PI)*14:0),w.ang,w);
       if(w.flash>0&&!['flame','bomber','glue','mines','radio','cmdr','gren','mortar','h_funkel','h_pfote','marble','drone'].includes(w.k)){const[fx2,fy2]=muzzle(w),mf=(w.k==='tank'||w.k==='h_kette')?2:w.k==='sniper'||w.k==='bazooka'?1.4:1,ma=w.x*3+Math.floor(t*30);ctx.save();ctx.globalCompositeOperation='lighter';blob('#ff9a2e',fx2,fy2,17*mf);ctx.globalCompositeOperation='source-over';burstStar(fx2,fy2,9*mf,5,ma,'#ffd75a');burstStar(fx2,fy2,5*mf,5,ma+.4,'#ffffff');ctx.restore()}
       if(w.frz>0){const a=Math.min(1,w.frz*2);ctx.save();ctx.globalAlpha=.55*a;ctx.fillStyle='#bfefff';rr(ctx,w.x-15,w.y-50,30,52,8);ctx.fill();ctx.globalAlpha=.9*a;ctx.strokeStyle='#ffffff';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.moveTo(w.x-8,w.y-42);ctx.lineTo(w.x-2,w.y-30);ctx.moveTo(w.x+6,w.y-20);ctx.lineTo(w.x+10,w.y-10);ctx.stroke();ctx.restore()}
       tierPips(w);if(w.hero)heroOver(w,t);else if(w.tmp!=null){const f=Math.max(0,w.tmp/w.tmax);ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(w.x-12,w.y+8,24,4);ctx.fillStyle='#ffb238';ctx.fillRect(w.x-11.5,w.y+8.5,23*f,3)}
@@ -4045,7 +4049,7 @@ function cpSave(){if(!B||!B.gm||B.over)return;const ok=v=>v==null||typeof v==='n
 function cpDrop(j){if(S.sv&&S.sv[j]){delete S.sv[j];save()}}
 const cpOf=j=>{const c=S.sv&&S.sv[j];return c&&c.v===1&&GMODES[c.df]&&Array.isArray(c.tw)&&c.wave<wavesOf(c.df,c.gm)?c:null};
 function cpLoad(j){const c=cpOf(j);if(!c)return;S.diff=c.df;S.lv=c.rl;NEXTGM=c.gm;startBattle(c.rl);B.tut=-1;Object.assign(B,{wave:c.wave,cash:c.cash,lives:c.lives,hk:c.hk,hurt:c.hurt,earned:c.earned,kills:c.kills,ups:c.ups,ptime:c.pt,lifeAcc:c.la,frR:c.ot&&c.ot[0],net:c.ot&&c.ot[1],res:c.ot&&c.ot[2],dmgK:c.dk||{},killK:c.kk||{},nqW:0,nextQ:null});
-  B.towers=c.tw.filter(o=>U[o.k]).map(o=>{const t=Object.assign({up:[0,0,0],ang:0,cd:0,mode:0,spent:0,buff:1,flash:0},JSON.parse(JSON.stringify(o)));if(t.hero){t.fx=heroFx(t);B.hero=t}else t.fx=fxOf(t);t.pr=null;return t});
+  B.towers=c.tw.filter(o=>U[o.k]).map(o=>{const t=Object.assign({up:[0,0,0],ang:0,cd:0,mode:0,spent:0,buff:1,flash:0},JSON.parse(JSON.stringify(o)));if(t.hero){t.fx=heroFx(t);B.hero=t}else t.fx=fxOf(t);t.pr=null;t.jt=0;return t});
   renderBar();renderSel();renderHDock();hud(true);toast(`Weiter geht’s mit Welle ${B.wave+1}`)}
 function cpAsk(j,go){const c=cpOf(j);modal(`<h2>${MAPS[j].n}</h2><p>Du hast hier ein gespeichertes Spiel:<br><b>${DIFF[c.df].n} · ${gmOf(c.df,c.gm).n} · Welle ${c.wave} von ${wavesOf(c.df,c.gm)}</b></p><p class="mut">${c.lives} Leben · ${fmt(c.cash)} Geld · ${c.tw.length} Truppen</p><div class="row"><button class="primary big" id="cpgo">Fortsetzen</button><button id="cpnew">Neu anfangen</button></div>`);$('cpgo').onclick=()=>{closeModal();cpLoad(j)};$('cpnew').onclick=()=>{closeModal();go()}}
 function quitLong(){const j=mapJ(),c=cpOf(j),was=B.paused,b=B;B.paused=true;B.qwas=was;modal(`<h2>Spiel verlassen?</h2><p>${c?`Dein Spiel ist nach <b>Welle ${c.wave}</b> gespeichert. Du kannst es später in der Kartenauswahl fortsetzen.`:'Gespeichert wird nach jeder geschafften Welle. Noch ist nichts gespeichert.'}</p>${c&&b.waveOn?'<p class="mut">Die laufende Welle beginnt dann von vorn.</p>':''}<div class="row"><button class="primary" id="qstay">Weiterspielen</button><button id="qsave">${c?'Speichern und verlassen':'Verlassen'}</button><button id="qgive">Aufgeben</button></div>`);

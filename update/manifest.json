@@ -1,12 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.9.0",
+  "version": "3.10.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Alle Gegenstände auf den Karten neu gezeichnet: Spiegelei mit Würstchen, Teddy, Truhe, Geschenke, Weihnachtsbaum, Rakete, Ufo und viele mehr",
-      "Ganz neue Explosionen im Comic-Stil mit Blitz, Feuerball und aufsteigendem Rauch",
-      "Zerstörte Fahrzeuge explodieren richtig, Räder fliegen durch die Gegend, Bosse gehen in einer Kette von Explosionen unter"
+      "Deine Truppen blinzeln ab und zu",
+      "Nach jeder geschafften Welle hüpfen sie vor Freude, nach Boss-Wellen besonders lange"
     ]
   }
 }
