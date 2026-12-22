@@ -1,15 +1,15 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Alle 11 Karten neu ausgestaltet: Spielteppich-Stadt, Blumenwiese, Schlachtplan auf dem Papier, Garagenmarkierungen und mehr",
-      "Schmetterlinge, Krabben, Wolkenschatten, blinkende Baumlichter und flackernde Lampe",
-      "Besiegte Gegner fliegen als Plastikfiguren durch die Luft",
-      "Neue Explosionen, Mündungsfeuer, Plastiksplitter und Leuchtspuren",
-      "Truppen fallen beim Platzieren aufs Feld und federn nach",
-      "Neue Lebensbalken und Münzanzeige, schnellerer Spielstart"
+      "Neue Gegner stellen sich mit eigener Bildkarte vor",
+      "Exerzierplatz mit Zelten, Lagerfeuer, Zielscheiben und wehender Fahne",
+      "Eigene Symbole und Bronze, Silber, Gold für alle Erfolge",
+      "Statistik mit farbigen Symbolen, eigenes Bild für den Feldzug",
+      "Sandkasten: Ausgewählte Truppe steht jetzt oben",
+      "Handy: Hauptmenü nicht mehr breiter als der Bildschirm"
     ]
   }
 }
