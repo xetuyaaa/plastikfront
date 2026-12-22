@@ -1089,13 +1089,20 @@ body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body
 .stft h2{margin:0;font-family:'Black Ops One',Impact,sans-serif;font-weight:400;font-size:clamp(30px,6.4vh,58px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.6))}.stft .ylt{color:#ffd24a}.stft .rdt{color:#ff4a3a}.stfn{font-size:18px}.stfs{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;padding:5px 18px;border-radius:999px;background:rgba(255,255,255,.1)}.stfs s{text-decoration:none;opacity:.65}.stfs i{font-style:normal;color:#ffd24a}.stfs b{color:#7dff7a;font-size:25px}.stft p{margin:0;font-weight:700}.stfb{display:flex;gap:10px;margin-top:4px}
 .ub .upc{font:inherit;color:inherit;margin:0}
 #quitb:not([hidden]){display:inline-flex;align-items:center;gap:7px;width:auto;padding:0 13px;font-weight:800;font-size:14px}
+#backhub,.mst .msr{display:flex;align-items:center;justify-content:center;gap:9px;color:#3b2700;font-weight:900;border:2.5px solid #fff3c4;background:linear-gradient(180deg,#ffe48a,#f7b92a 55%,#e09a10);box-shadow:0 4px 0 #8a5a04,0 8px 18px rgba(0,0,0,.4);text-shadow:0 1px 0 rgba(255,255,255,.45);transition:transform .14s,filter .14s}
+#backhub{min-height:44px;padding:0 20px 0 14px;font-size:18px;border-radius:14px;margin-bottom:4px}#backhub .i{width:22px;height:22px}
+.mst .msr{width:auto;height:60px;justify-self:start;padding:0 22px 0 16px;font-size:21px;border-radius:19px;border-width:3px}.mst .msr svg{width:28px;height:28px;margin:0}.mst{grid-template-columns:190px 1fr 190px}
+#backhub:hover,.mst .msr:hover{background:linear-gradient(180deg,#fff0b0,#ffc93f 55%,#eba71c);transform:translateY(-2px);filter:brightness(1.05)}#backhub:active,.mst .msr:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a04}
+#backhub svg,.mst .msr svg{animation:bkn 1.9s ease-in-out infinite}@keyframes bkn{0%,60%,100%{transform:none}75%{transform:translateX(-5px)}88%{transform:translateX(1px)}}
+@media(max-width:760px){.mst{grid-template-columns:52px 1fr 52px}.mst .msr{width:48px;height:48px;padding:0;border-radius:15px}.mst .msr span{display:none}#backhub{min-height:40px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#backhub svg,.mst .msr svg{animation:none}}
 </style>
 </head>
 <body>
 <div id="bgfx" aria-hidden="true"></div>
 <header><div class="in">
   <div class="logo">Plastikfront<small id="sub">Spielzeug-Tower-Defense</small></div>
-  <div id="crumb" hidden><button id="backhub" class="ghostb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Basis</button><b id="crumbt"></b></div>
+  <div id="crumb" hidden><button id="backhub" class="ghostb"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5l-7 7 7 7M4.5 12H20"/></svg>Zurück</button><b id="crumbt"></b></div>
   <nav id="nav" aria-label="Hauptmenü"><span id="navpill"></span>
     <button data-v="hub"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Basis</span></button>
     <button data-v="play" class="on"><svg class="i " viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Spielen</span></button>
@@ -4018,7 +4025,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.11.2',UPDATE_URL='';
+const APPVER='3.11.3',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -4201,7 +4208,7 @@ function knFit(){if(view!=='know')return;const h=innerHeight/UIZ-document.queryS
 addEventListener('resize',()=>setTimeout(knFit,60));
 function msFit(){const el=$('ms');if(!el||el.hidden)return;const h=innerHeight/UIZ,w=innerWidth/UIZ,mob=innerWidth<=760,hh=document.querySelector('header').offsetHeight+56,z=mob?1:Math.min(1,(h-hh)/610,w/1120);el.style.zoom=z.toFixed(3);el.style.setProperty('--mh',((h-hh)/z).toFixed(1)+'px')}
 addEventListener('resize',()=>setTimeout(msFit,60));
-function renderMS(){msFit();const el=$('ms'),q=msQ();if(q!=='level')MS.st='maps';const j=MS.j,m=MAPS[j],top=(t,s)=>`<div class="mst"><button class="msr" data-ms="back" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><span class="msc" title="Gewonnene Modi">${ic('medal')}${MAPS.reduce((a,_,i)=>a+gmTotal(i),0)}/${MAPS.length*GMALL}</span></div>`;
+function renderMS(){msFit();const el=$('ms'),q=msQ();if(q!=='level')MS.st='maps';const j=MS.j,m=MAPS[j],top=(t,s)=>`<div class="mst"><button class="msr" data-ms="back" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5l-7 7 7 7M4.5 12H20"/></svg><span>Zurück</span></button><div><h1>${t}</h1>${s?`<p>${s}</p>`:''}</div><span class="msc" title="Gewonnene Modi">${ic('medal')}${MAPS.reduce((a,_,i)=>a+gmTotal(i),0)}/${MAPS.length*GMALL}</span></div>`;
   if(MS.st==='maps'){const C=MCAT[MS.pg];
     el.innerHTML=top(q==='endless'?'Endlos: Karte wählen':q==='sandbox'?'Sandkasten: Karte wählen':'Karte wählen')+`<div class="msw"><button class="msa" data-ms="prev" aria-label="Vorherige Seite"><svg viewBox="0 0 60 80"><path d="M46 8L14 40l32 32"/></svg></button>
      <div class="msg n${C.m.length}" style="--dir:${MS.dir}">${C.m.map(i=>{const lk=msLock(i),nw=!lk&&q==='level'&&!gmTotal(i),rk=msRank(i);return`<button class="msmap${lk?' lk':''}${rk?` rk rk${rk}`:''}" data-map="${i}" style="--i:${C.m.indexOf(i)}"><span class="msn">${MAPS[i].n}</span><span class="msi"><canvas data-mt="${i}" width="640" height="400"></canvas>${lk?`<span class="mslk">${ic('lock')}<small>${q==='endless'?'Gewinne erst diese Karte':`Gewinne erst ${mapOf(S.maxLv).n}`}</small></span>`:''}${q==='level'&&cpOf(i)?`<em class="cpt">Welle ${cpOf(i).wave}</em>`:nw?'<em>Neu</em>':''}</span>${q==='level'?msMed(i):`<span class="msrec">${q==='endless'?(S.best[i]?`Rekord: Welle ${S.best[i]}`:'Noch kein Rekord'):'Freies Spiel'}</span>`}</button>`}).join('')}</div>
