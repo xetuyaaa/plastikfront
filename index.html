@@ -775,21 +775,20 @@ body.inb #achs{top:auto;bottom:96px;left:16px;right:auto}
 .hrow .ht,.hdock3 .ht{flex-direction:column;justify-content:center;text-align:center;gap:8px;padding:14px 8px}.hrow .htt,.hdock3 .htt{justify-items:center}.hrow .htt b,.hdock3 .htt b{font-size:16px;line-height:1.15}.hrow .htt small,.hdock3 .htt small{font-size:12px}
 .hdock3{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
 /* polish v2 */
-button:not(.ghostb):not(.primary):not(.gold){background:linear-gradient(180deg,color-mix(in srgb,var(--card) 88%,#fff),var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 color-mix(in srgb,var(--line) 85%,#000)}
-button:not(:disabled):hover{transform:translateY(-1px)}button:not(:disabled):active{transform:translateY(1px) scale(.98)}
+button{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 88%,#fff),var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 color-mix(in srgb,var(--line) 85%,#000)}
+:where(button:not(:disabled):hover){transform:translateY(-1px)}
 .primary{background:linear-gradient(180deg,#f07055,#d6402c 55%,#c13421);border-color:#a92d1b;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 0 #8e2616,0 8px 18px -8px rgba(214,64,44,.6);text-shadow:0 1px 0 rgba(0,0,0,.2)}
 .gold{background:linear-gradient(180deg,#ffd970,#f2b632 55%,#e0a114);border-color:#c88c0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 4px 0 #a5730a,0 8px 18px -8px rgba(242,182,50,.7)}
 .ghostb{box-shadow:none}
-.card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 94%,#fff),var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--sh)}
+:where(.card){background-image:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 60%)}
 header{background:linear-gradient(180deg,color-mix(in srgb,var(--hdr) 88%,#fff),var(--hdr))}
 #modal{background:radial-gradient(circle at 50% 40%,rgba(25,22,10,.45),rgba(8,6,2,.78));backdrop-filter:blur(7px) saturate(1.2)}
 #mbox{box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);border:1.5px solid color-mix(in srgb,var(--line) 70%,#f2b632 30%)}
 .seg{background:linear-gradient(180deg,var(--card2),color-mix(in srgb,var(--card2) 85%,#000));box-shadow:inset 0 2px 4px rgba(0,0,0,.18)}
-.seg button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 85%,#fff),var(--card))}
+.seg button.on{background:linear-gradient(180deg,#ffd970,#f2b632 60%,#e0a114);color:#2a1d00;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(0,0,0,.3)!important}.seg button:not(.on){background:transparent}.seg button:not(.on):hover{background:rgba(255,255,255,.07)}
 .chip{box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
 .ub{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 90%,#fff),var(--card));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 color-mix(in srgb,var(--rc) 55%,#000)!important;border-bottom-width:3px}
 .ub.on{background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 35%,var(--card)),var(--card))}
-.uc.card,.hcard,.cc.card,.stc,.ach,.kn,.lday,.dun{background-image:linear-gradient(180deg,rgba(255,255,255,.035),transparent 40%)}
 .stage{box-shadow:0 0 0 2px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.08)}
 .hud.card{background:linear-gradient(180deg,color-mix(in srgb,var(--card) 92%,#fff),var(--card))}
 .stat{background:linear-gradient(180deg,color-mix(in srgb,var(--card2) 90%,#fff),var(--card2))}
@@ -808,6 +807,13 @@ header{background:linear-gradient(180deg,color-mix(in srgb,var(--hdr) 88%,#fff),
 .sr.sl input{grid-column:1/-1;width:100%;margin:0;accent-color:#f2b632;height:22px}.sr.sl em{font-style:normal;font-weight:800;font-size:13px;color:var(--mut)}
 .sr.ss{grid-template-columns:1fr}.sr.ss .seg{flex-wrap:nowrap;justify-content:stretch}.sr.ss .seg button{flex:1;min-height:30px;padding:0 6px;font-size:12.5px}
 .setbtns{display:grid;gap:6px;margin-top:4px}.setbtns button{min-height:36px;font-size:13.5px;width:100%}
+.ust{gap:4px!important}.ust span{padding:5px 2px!important;text-align:center;font-size:10.5px;line-height:1.35;color:var(--mut);overflow:hidden}.ust span b{display:block;font-size:14px;color:var(--ink);white-space:nowrap}
+.ql{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));max-width:none}
+.hcrate{padding:22px}.hsec{padding:18px}.play{align-items:start}.play .hero.card{position:sticky;top:88px}
+.ach{flex-wrap:wrap}.ach>span:nth-child(2){flex:1 1 140px}.ach em{margin-left:auto}
+.sthero .seg button:disabled{opacity:.4}
+.hmid{grid-template-rows:1fr auto;align-content:stretch}.hplay{aspect-ratio:auto;min-height:275px}
+.hhl b{line-height:1.15}
 </style>
 </head>
 <body>
@@ -3154,7 +3160,7 @@ try{new ResizeObserver(movePill).observe($('nav'))}catch(e){}
 let shownCoins=null;
 function refreshTop(){setTimeout(refreshNotif,0);const to=S.coins,from=shownCoins==null?to:shownCoins;shownCoins=to;if(RM||from===to)$('coins').textContent=fmt(to);else{const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/650),e=1-Math.pow(1-k,3);$('coins').textContent=fmt(from+(to-from)*e);if(k<1&&shownCoins===to)requestAnimationFrame(f)};requestAnimationFrame(f)}$('qdot').classList.toggle('on',QUESTS.some(q=>{const i=qinfo(q);return i.prog>=i.need}))}
 function portraits(root){root.querySelectorAll('canvas[data-p],canvas[data-e]').forEach(c=>{const g=c.getContext('2d'),s=c.width,k=c.dataset.p||c.dataset.e,P=PPOS[k]||[.42,.88,50];g.clearRect(0,0,s,s);drawUnit(g,k,s*P[0],s*P[1],-.25,c.dataset.e?'e':'g',.3,s/P[2],0,undefined,c.dataset.up?{up:c.dataset.up.split(',').map(Number)}:c.dataset.lv?{up:[0,0,0],lv:+c.dataset.lv,skin:c.dataset.sk}:c.dataset.tsk?{up:[0,0,0],tsk:c.dataset.tsk}:undefined);const fy=s*P[1]-2;if(c.dataset.p&&!c.dataset.up){const hk=HERO[k],id=hk?((c.dataset.sk??(S.hskin||{})[k])||''):((c.dataset.tsk??(S.tskin||{})[k])||'');if(!(hk&&+c.dataset.lv>=20))skinFX(g,id,s,s,fy,k.length)}plastic(g,s,s,fy)})}
-function modeArt(c,m,kind){const g=c.getContext('2d'),k=c.width/960;g.setTransform(k,0,0,k,0,-150*k);g.drawImage(m.bg,0,0,960,600);
+function modeArt(c,m,kind){const g=c.getContext('2d'),k=Math.max(c.width/960,c.height/450);g.setTransform(k,0,0,k,(c.width-960*k)/2,-150*k);g.drawImage(m.bg,0,0,960,600);
   const ks=(S.load||['rifle']).filter(x=>S.owned[x]);
   if(kind==='story'){const q=posAt(m,m.total*.45);drawUnit(g,'general',q.x,q.y,q.a,'e',0,1.3,0,q.a);for(let i=1;i<4;i++){const r=posAt(m,m.total*.45-i*60);drawUnit(g,'grunt',r.x,r.y,r.a,'e',0,1.2)}}
   else{const n=kind==='endless'?9:4;for(let i=0;i<n;i++){const r=posAt(m,120+i*(kind==='endless'?70:90));drawUnit(g,kind==='endless'&&i%3===2?'heli':i===2?'heavy':'grunt',r.x,r.y,r.a,'e',0,1.2)}}
@@ -3346,7 +3352,7 @@ function renderHeroes(){const el=$('heroes');if(!el)return;
   el.innerHTML=`<div class="lh"><h3 style="margin:0">Helden</h3><span class="mut" style="font-size:14px">Ein Held pro Kampf. Er sammelt nach jeder Welle Erfahrung, steigt bis Level 20 auf und schaltet zwei Fähigkeiten frei. Splitter gibt es in der Heldenkiste.</span></div>
    <div class="hgrid">${HKEYS.map(k=>{const own=hOwned(k),on=own&&S.hero===k,H=HERO[k],u=U[k];return`<div class="hcard${own?'':' lock'}${on?' on':''}" style="--hc:${H.col}">${own?`<canvas data-p="${k}" data-lv="${on?14:1}" width="150" height="150"></canvas>`:`<div class="pzb" data-pz="${k}"></div>`}
      <div class="hct"><b>${u.n}</b><small>${H.t}</small></div><p>${u.desc}</p>
-     <div class="ust"><span>Kosten<b>${u.cost}</b></span><span>Schaden<b>${u.dmg}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${u.rate}/s</b></span><span>Level<b>1–20</b></span></div>
+     <div class="ust"><span>Kosten<b>${u.cost}</b></span><span>Schaden<b>${u.dmg}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${String(u.rate).replace('.',',')}/s</b></span><span>Level<b>1–20</b></span></div>
      ${own?`<div class="hskins"><small>Skins</small><div>${[{id:'base',n:'Standard'},...HSKIN[k]].map(s=>{const has=s.id==='base'||((S.hsk[k]||[]).includes(s.id)),on=((S.hskin[k]||'base')===s.id);return`<button class="hsk${on?' on':''}" data-skin="${k}|${s.id}" ${!has&&S.coins<HSKC?'disabled':''}><canvas data-p="${k}" data-lv="1" data-sk="${s.id}" width="88" height="88"></canvas><b>${s.n}</b><small>${on?'Ausgerüstet':has?'Anlegen':`<span class="dia" style="width:12px;height:12px"></span> ${HSKC}`}</small></button>`}).join('')}</div></div>`:''}
      <div class="hcb"><button class="ghostb" data-hinfo="${k}">${ic('info')}Level & Fähigkeiten</button>${own?`<button class="${on?'':'primary'}" data-hset="${k}">${on?'Ausgewählt ✓':'Auswählen'}</button>`:`<span class="chip">${hCnt(k)} / 8 Splitter</span>`}</div></div>`}).join('')}</div>`;
   portraits(el);el.querySelectorAll('[data-pz]').forEach(b=>pzBoard(b,b.dataset.pz,S.hs[b.dataset.pz]||0))}
@@ -3507,7 +3513,7 @@ function renderArmy(){
   const n=ORDER.filter(k=>S.owned[k]).length;$('armyinfo').textContent=`${n} von ${ORDER.length} Soldaten freigeschaltet. Gesperrte findest du in Kisten.`;
   $('army').innerHTML=ORDER.map(k=>{const u=U[k],st=S.owned[k]||0,m=1+.12*Math.max(0,st-1);return`<div class="uc card${st?'':' lock'}${u.r==='exotic'?' exo':''}" data-k="${k}" style="--rc:${RAR[u.r].c}"><canvas data-p="${k}" width="144" height="144"></canvas>
     <h3>${st?u.n:'???'}</h3><div><span class="chip">${RAR[u.r].n}</span>${S.load.includes(k)?' <span class="chip" style="--rc:var(--army2)">Ausgerüstet</span>':''} <span class="stars">${'★'.repeat(st)}</span></div><p>${st?u.desc:'Noch nicht gefunden.'}${st&&u.air&&!u.airOnly?' <b style="color:var(--ink)">Trifft Flieger.</b>':''}</p>
-    <div class="ust">${k==='radio'?`<span>Geld<b>+80</b></span><span>Max<b>+880</b></span><span>Pro<b>Welle</b></span>`:`<span>Schaden<b>${k==='cmdr'?'–':(u.dmg*m).toFixed(u.dmg<3?1:0)}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${k==='cmdr'?'Aura':k==='mines'?'Minen':u.rate+'/s'}</b></span>`}<span>Kosten<b>${u.cost}</b></span><span>Max.<b>${limOf(k)}×</b></span></div>
+    <div class="ust">${k==='radio'?`<span>Geld<b>+80</b></span><span>Max<b>+880</b></span><span>Pro<b>Welle</b></span>`:`<span>Schaden<b>${k==='cmdr'?'–':(u.dmg*m).toFixed(u.dmg<3?1:0).replace('.',',')}</b></span><span>Reichw.<b>${u.range}</b></span><span>Tempo<b>${k==='cmdr'?'Aura':k==='mines'?'Minen':String(u.rate).replace('.',',')+'/s'}</b></span>`}<span>Kosten<b>${u.cost}</b></span><span>Max.<b>${limOf(k)}×</b></span></div>
     ${st?`<div class="tsks">${[{id:'',n:'Standard'},...TSKIN].map(s=>{const has=!s.id||(S.tsk[k]||[]).includes(s.id),on=(S.tskin[k]||'')===s.id;return`<button class="tsk${on?' on':''}" data-tskin="${k}|${s.id}" title="${s.n}${has?'':` · ${TSKC} Diamanten`}" ${!has&&S.coins<TSKC?'disabled':''}><canvas data-p="${k}" data-tsk="${s.id||'none'}" width="72" height="72"></canvas><small>${on?'✓':has?s.n:TSKC}</small></button>`}).join('')}</div>`:''}${st?`<button class="ghostb" style="grid-column:1/-1;margin-top:8px" data-paths="${k}">${ic('up')}Upgrade-Pfade</button><button class="${S.load.includes(k)?'':'primary'}" style="grid-column:1/-1" data-eq="${k}" ${!S.load.includes(k)&&S.load.length>=LMAX?'disabled':''}>${S.load.includes(k)?'Ablegen':S.load.length>=LMAX?'Ausrüstung voll':'Ausrüsten'}</button>`:''}</div>`}).join('');
   $('foes').innerHTML=Object.entries(E).map(([k,e])=>`<div class="uc card" style="--rc:${e.boss?'#d6402c':e.air?'#3b8ec2':e.veh?'#6d6f72':'#c9a465'}"><canvas data-e="${k}" width="144" height="144"></canvas>
     <h3>${e.n}</h3><div><span class="chip">${e.boss?'Boss':e.camo?'Getarnt':e.para?'Luftlande':e.air?'Flieger':e.veh?'Fahrzeug':'Infanterie'}</span></div><p>${e.desc}</p>

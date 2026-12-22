@@ -1,1 +1,3 @@
-Einstellungen neu gestaltet: alles auf einen Blick in drei Bereichen, Fertig-Knopf oben rechts
+Auswahlschalter zeigen wieder, was ausgewählt ist (Gold)
+Truppen-, Kisten- und Heldenkarten nicht mehr durchsichtig
+Werte auf Truppenkarten nicht mehr abgeschnitten, Quests zweispaltig, Basis ohne Lücken
