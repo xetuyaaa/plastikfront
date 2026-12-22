@@ -1,14 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Ergebnisfenster mit animierter Bühne: Podest für deine drei stärksten Truppen, gefallene Festung bei Niederlage",
-      "Vier neue Skins für jeden Helden: Zuckerstange, Magma, Chrom und Echtgold",
-      "Kleiderschrank jetzt auch für Helden",
-      "Heldeninfo breiter und mit Bild",
-      "Hinweise im Vollbild verschwinden nicht mehr hinter der Leiste"
+      "Die Basis ist jetzt eine richtige Pappburg mit Türmen, Zugbrücke, Wachposten und wehender Fahne",
+      "Schäden werden sichtbar: Risse, Löcher und Rauch, je weniger Leben du hast",
+      "Treffer auf die Basis lassen die Burg wackeln"
     ]
   }
 }
