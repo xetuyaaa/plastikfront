@@ -1,14 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Behoben: Nach dem Anklicken erschien ein zweiter Kreis unter den Modi",
-      "Neuer animierter Hintergrund: Wolken, Heißluftballons, Fallschirmspringer, Flugzeug und die marschierende Sandarmee",
-      "Jede Schwierigkeit hat ihre eigene Tageszeit, von Mittag bis Nacht",
-      "Karten, Schwierigkeiten und Modi schweben und fliegen animiert ins Bild",
-      "Passt jetzt bei jeder UI-Größe ohne Scrollen auf den Bildschirm"
+      "Das Spiel startet immer im Vollbild und bleibt auch nach Kämpfen darin",
+      "Beenden-Knopf oben rechts und in den Einstellungen der App",
+      "F11 schaltet das Vollbild an und aus, in den Einstellungen gibt es einen Schalter"
     ]
   }
 }
