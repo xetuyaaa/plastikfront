@@ -1,3 +1,3 @@
-Neue Heldin: Hundeführerin Pfote mit Spielzeughund Bello, der selbst zu den Gegnern rennt
-Bis zu vier Hunde, dazu die Fähigkeiten Fass! und Rudel
-20 Level und sechs eigene Skins
+Einsatzseite öffnet sich viel schneller, Kartenbilder laden im Hintergrund
+Kartenauswahl mit großen Bildkacheln
+Quests mit eigenen Symbolen und Farben

@@ -969,6 +969,10 @@ body.fs #toast{top:78px}
 .hhero>*:not(canvas):not(.hbub):not(.hglow){background:none!important}
 .hhero>*:not(canvas):not(.hbub) *{color:inherit!important}.hhero>*:not(canvas):not(.hbub){color:#fff}.hhero>*:not(canvas):not(.hbub) :last-child{opacity:.85}@media(max-width:700px){.hhero{min-height:350px!important}.hhero canvas{width:215px!important;top:30px!important}}
 @media(min-width:900px){.hgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.emap{position:relative;padding:0!important;overflow:hidden;border:2px solid var(--line)!important;border-radius:16px!important;background:#1a1f12!important;min-height:0;gap:0;display:block!important;aspect-ratio:16/10}.emap canvas{width:100%!important;height:100%;border-radius:0!important;display:block;transition:transform .35s}.emap:hover:not(:disabled) canvas{transform:scale(1.07)}.emap::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(8,10,4,.88));pointer-events:none}.emap b,.emap small{position:absolute;left:10px;right:8px;z-index:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}.emap b{bottom:8px;font-size:14.5px;line-height:1.15;text-wrap:balance}.emap:has(small) b{bottom:25px}.emap small{bottom:7px;font-size:12px;opacity:.9}.emap.on{border-color:#f2b632!important;box-shadow:0 0 0 3px rgba(242,182,50,.45)!important}.emap.on::before{content:'✓';position:absolute;right:7px;top:7px;z-index:2;width:22px;height:22px;border-radius:50%;background:#f2b632;color:#2a1c00;font-weight:900;font-size:14px;display:grid;place-items:center}.emaps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+.q{grid-template-columns:46px minmax(0,1fr) auto!important;background:linear-gradient(110deg,color-mix(in srgb,var(--qc) 16%,var(--card)),var(--card) 55%)!important;--sc:var(--qc)}.qic{position:static!important;transform:none!important;width:46px;height:46px;border-radius:14px}.q .pb i{background:linear-gradient(90deg,color-mix(in srgb,var(--qc) 75%,#000),var(--qc))!important}@media(max-width:520px){.q{grid-template-columns:40px minmax(0,1fr)!important}.qic{width:40px;height:40px}.q>button{grid-column:1/-1}}
+.q .mut{white-space:nowrap}
+canvas.bgin{animation:bgin .35s ease both}@keyframes bgin{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -1450,7 +1454,10 @@ const mapOf=lv=>MAPS[(lv-1)%MAPS.length];
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mkSegs(path){let cum=0;const segs=[];let port=0;for(let i=0;i<path.length-1;i++){const[ax,ay]=path[i],[bx,by,j]=path[i+1];if(j){port=cum;continue}const len=Math.hypot(bx-ax,by-ay);segs.push({ax,ay,bx,by,len,cum,ang:Math.atan2(by-ay,bx-ax)});cum+=len}return{segs,total:cum,port}}
 const onIce=(m,d)=>{for(const[a,b]of m.ice)if(d>=a&&d<=b)return true;return false};
-function prep(m){const a=mkSegs(m.path);m.segs=a.segs;if(a.port){const i=m.path.findIndex(q=>q[2]);m.port=a.port;m.pA=m.path[i-1];m.pB=m.path[i]}m.total=a.total;if(m.path2)m.alt=mkSegs(m.path2);let bg=null;Object.defineProperty(m,'bg',{configurable:true,enumerable:false,get(){return bg||(bg=paintBg(m))}})}
+function prep(m){const a=mkSegs(m.path);m.segs=a.segs;if(a.port){const i=m.path.findIndex(q=>q[2]);m.port=a.port;m.pA=m.path[i-1];m.pB=m.path[i]}m.total=a.total;if(m.path2)m.alt=mkSegs(m.path2);let bg=null;Object.defineProperty(m,'bg',{configurable:true,enumerable:false,get(){return bg||(bg=paintBg(m))}});m.bgReady=()=>!!bg}
+const BGQ=[];let BGT=0;function whenBg(m,c,f){if(m.bgReady()){f();return}BGQ.push([m,c,f]);if(!BGT)BGT=setTimeout(bgPump,30)}
+function bgPump(){BGT=0;while(BGQ.length&&!BGQ[0][1].isConnected)BGQ.shift();if(!BGQ.length)return;const m=BGQ[0][0];m.bg;for(let i=BGQ.length-1;i>=0;i--)if(BGQ[i][0]===m){const[,c,f]=BGQ.splice(i,1)[0];if(c.isConnected){f();c.classList.add('bgin')}}BGT=setTimeout(bgPump,16)}
+const mapThumb=c=>{const m=MAPS[c.dataset.map];whenBg(m,c,()=>c.getContext('2d').drawImage(m.bg,0,0,c.width,c.height))};
 const idleW=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,400);
 setTimeout(()=>{let i=0;const nx=()=>{if(i>=MAPS.length)return;if(!B&&MAPS[i].segs)MAPS[i].bg;if(!B)i++;setTimeout(()=>idleW(nx),B?3000:120)};idleW(nx)},2500);
 const ptot=(m,p)=>p&&m.alt?m.alt.total:m.total;
@@ -3496,7 +3503,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='2.10.0',UPDATE_URL='';
+const APPVER='2.10.1',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -3631,7 +3638,7 @@ function renderModes(){
     ['custom','Eigene Regeln','Karte, Regeln, Truppen und Held selbst wählen','Als Code mit Freunden teilen',MAPS[(S.cust&&S.cust.map)||6]],
     ['sandbox','Sandkasten','Unendlich Geld, alle Truppen, Wellen nach Wahl','Zum Ausprobieren · ohne Belohnungen',MAPS[S.sbmap||1]]];
   $('modes').innerHTML=cards.map(([id,t,d,p])=>`<button class="mode${id===pm&&id!=='story'?' on':''}" data-mode="${id}">${id==='story'&&r?'<span class="badge">Läuft</span>':''}${id==='endless'&&!okE?`<span class="badge">${ic('lock')}</span>`:''}<canvas width="640" height="280"></canvas><span class="mb"><span class="mt">${t}</span><span>${d}</span><span class="mp">${p}</span></span></button>`).join('');
-  $('modes').querySelectorAll('canvas').forEach((c,i)=>modeArt(c,cards[i][4],cards[i][0]));
+  $('modes').querySelectorAll('canvas').forEach((c,i)=>{if(cards[i][0]==='story')modeArt(c,cards[i][4],'story');else whenBg(cards[i][4],c,()=>modeArt(c,cards[i][4],cards[i][0]))});
   $('pm-level').hidden=pm!=='level';$('endless').hidden=pm!=='endless';$('sandbox').hidden=pm!=='sandbox';$('daily').hidden=pm!=='daily';$('custom').hidden=pm!=='custom';
 }
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;const m=b.dataset.mode;if(m==='story'){show('story');return}S.pmode=m;save();renderModes();const t=m==='level'?$('pm-level'):m==='sandbox'?$('sandbox'):m==='daily'?$('daily'):m==='custom'?$('custom'):$('endless');t.classList.remove('anim');void t.offsetWidth;t.classList.add('anim');t.style.animation='vin .35s both';setTimeout(()=>t.style.animation='',400)});
@@ -3650,12 +3657,12 @@ function renderPlay(){renderModes();
   const ok=S.maxLv>=2,em=Math.min(S.emap||0,Math.max(0,S.maxLv-2));S.emap=em;
   $('endless').innerHTML=`<div class="top"><div><h2>Endlosmodus</h2><p>${ok?'Unendlich viele Wellen, jede härter. Alle 5 Wellen kommen Bosse. Diamanten gibt es für jede überlebte Welle, plus Bonus für neue Rekorde.':'Gewinne Level 1, um den Endlosmodus freizuschalten.'}</p></div>
     ${ok?`<button class="gold big" id="b-endless">Endlos starten · ${MAPS[em].n}</button>`:''}</div>
-    <div class="emaps stag">${MAPS.map((mm,j)=>{const un=ok&&j<S.maxLv-1;return`<button class="emap${un&&j===em?' on':''}" data-em="${j}" ${un?'':'disabled'}><canvas data-map="${j}" width="192" height="120"></canvas><b>${mm.n}</b><small>${un?(S.best[j]?`Rekord: ${S.best[j]} Wellen`:'Noch kein Rekord'):'Gesperrt'}</small></button>`}).join('')}</div>`;
-  $('endless').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,192,120));
+    <div class="emaps stag">${MAPS.map((mm,j)=>{const un=ok&&j<S.maxLv-1;return`<button class="emap${un&&j===em?' on':''}" data-em="${j}" ${un?'':'disabled'}><canvas data-map="${j}" width="400" height="250"></canvas><b>${mm.n}</b><small>${un?(S.best[j]?`Rekord: ${S.best[j]} Wellen`:'Noch kein Rekord'):'Gesperrt'}</small></button>`}).join('')}</div>`;
+  $('endless').querySelectorAll('canvas[data-map]').forEach(mapThumb);
   const sm=S.sbmap||0;$('sandbox').innerHTML=`<div class="top"><div><h2>Sandkasten</h2><p>Unendlich Geld und Leben, alle ${ORDER.length} Truppen, freie Wahl der Welle und Gegner zum Herbeirufen. Perfekt zum Ausprobieren von Upgrades. Hier gibt es keine Diamanten, Rekorde oder Quest-Fortschritte.</p></div>
     <button class="gold big" id="b-sbx">Sandkasten starten · ${MAPS[sm].n}</button></div>
-    <div class="emaps stag">${MAPS.map((mm,j)=>`<button class="emap${j===sm?' on':''}" data-sm="${j}"><canvas data-map="${j}" width="192" height="120"></canvas><b>${mm.n}</b><small>Alle Karten offen</small></button>`).join('')}</div>`;
-  $('sandbox').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,192,120));
+    <div class="emaps stag">${MAPS.map((mm,j)=>`<button class="emap${j===sm?' on':''}" data-sm="${j}"><canvas data-map="${j}" width="400" height="250"></canvas><b>${mm.n}</b></button>`).join('')}</div>`;
+  $('sandbox').querySelectorAll('canvas[data-map]').forEach(mapThumb);
   {const dl=genDaily(dkey()),D=dState(),dm=MAPS[dl.map],dd=new Date();
   $('daily').innerHTML=`<div class="top"><div><h2>Tagesaufgabe · ${dd.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})}</h2><p>Jeden Tag eine neue Herausforderung: feste Karte, feste Regeln und geliehene Truppen samt Held – du musst nichts davon besitzen. Überlebe ${DMAXW} Wellen. Der erste Sieg des Tages bringt 150 Diamanten, deine Punkte landen in der Bestenliste.</p></div>
     <button class="gold big" id="b-daily">${D.tries?'Nochmal versuchen':'Tagesaufgabe starten'}</button></div>
@@ -3663,9 +3670,9 @@ function renderPlay(){renderModes();
     <div class="dinfo"><h3>Regeln</h3><div class="drules">${dl.rules.map(x=>`<span class="drule${DRULES[x].neg?'':' pos'}"><b>${DRULES[x].n}</b><small>${DRULES[x].d}</small></span>`).join('')}</div>
     <h3>Deine Truppe heute</h3><div class="dunits"><span class="dun dh" style="--rc:${HERO[dl.hero].col}"><canvas data-p="${dl.hero}" data-lv="1" width="96" height="96"></canvas><b>${U[dl.hero].n}</b><small>Held</small></span>${dl.units.map(k=>`<span class="dun" style="--rc:${RAR[U[k].r].c}"><canvas data-p="${k}" width="96" height="96"></canvas><b>${U[k].n}</b><small>${RAR[U[k].r].n}</small></span>`).join('')}</div>
     <p class="dstat">${D.won?`${ic('starp')} Heute geschafft`:'Heute noch nicht geschafft'} · Rekord heute: <b>${fmt(D.best)}</b> Punkte · ${D.tries} ${D.tries===1?'Versuch':'Versuche'}</p></div></div>`;
-  $('daily').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,320,200));portraits($('daily'))}
+  $('daily').querySelectorAll('canvas[data-map]').forEach(mapThumb);portraits($('daily'))}
   renderCustom();
-  $('lvls').innerHTML=h;$('lvls').querySelectorAll('canvas[data-map]').forEach(c=>c.getContext('2d').drawImage(MAPS[c.dataset.map].bg,0,0,160,100));
+  $('lvls').innerHTML=h;$('lvls').querySelectorAll('canvas[data-map]').forEach(mapThumb);
 }
 $('lvls').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||b.disabled)return;S.lv=+b.dataset.lv;save();renderPlay()});
 $('b-go').onclick=()=>openPrep({lv:S.lv});
@@ -3677,13 +3684,13 @@ function custParse(t){try{t=String(t).trim().replace(/^PF-/,'');const o=JSON.par
 function renderCustom(){const el=$('custom');if(!el)return;const c=custOf();const seg=(k,arr,f)=>`<div class="seg">${arr.map(v=>`<button data-cu="${k}" data-v="${v}" class="${c[k]===v?'on':''}">${f?f(v):v}</button>`).join('')}</div>`;
   el.innerHTML=`<div class="top"><div><h2>Eigene Herausforderung</h2><p>Stell dir deinen Kampf selbst zusammen. Alle Truppen und Helden sind geliehen, du musst sie nicht besitzen. Teile den Code, damit Freunde genau dieselbe Herausforderung spielen können. Hier gibt es keine Diamanten oder Rekorde.</p></div>
     <button class="gold big" id="b-cust" ${c.units.length||c.hero?'':'disabled'}>Herausforderung starten</button></div>
-   <div class="cug"><div><h3>Karte</h3><div class="emaps cmaps">${MAPS.map((mm,j)=>`<button class="emap${j===c.map?' on':''}" data-cu="map" data-v="${j}"><canvas data-map="${j}" width="160" height="100"></canvas><b>${mm.n}</b></button>`).join('')}</div></div>
+   <div class="cug"><div><h3>Karte</h3><div class="emaps cmaps">${MAPS.map((mm,j)=>`<button class="emap${j===c.map?' on':''}" data-cu="map" data-v="${j}"><canvas data-map="${j}" width="320" height="200"></canvas><b>${mm.n}</b></button>`).join('')}</div></div>
    <div><h3>Regeln</h3><div class="drules">${Object.entries(DRULES).map(([k,d])=>`<button class="drule${d.neg?'':' pos'}${c.rules.includes(k)?' on':''}" data-cu="rule" data-v="${k}"><b>${d.n}</b><small>${d.d}</small></button>`).join('')}</div>
    <h3>Truppen <span class="mut">${c.units.length}/${LMAX}</span></h3><div class="cunits">${ORDER.map(k=>`<button class="cun${c.units.includes(k)?' on':''}" data-cu="unit" data-v="${k}" style="--rc:${RAR[U[k].r].c}"><canvas data-p="${k}" width="80" height="80"></canvas><small>${U[k].n}</small></button>`).join('')}</div>
    <h3>Held</h3><div class="seg cuh"><button data-cu="hero" data-v="" class="${c.hero?'':'on'}">Ohne</button>${HKEYS.map(k=>`<button data-cu="hero" data-v="${k}" class="${c.hero===k?'on':''}">${U[k].n}</button>`).join('')}</div>
    <div class="cuset"><div><h3>Wellen</h3>${seg('waves',CWAVES)}</div><div><h3>Startgeld</h3>${seg('cash',CCASH,fmt)}</div><div><h3>Leben</h3>${seg('lives',CLIVES)}</div></div>
    <h3>Teilen</h3><div class="cucode"><input id="cucode" value="${custCode(c)}" readonly aria-label="Herausforderungs-Code"><button data-cu="copy">Kopieren</button></div><div class="cucode"><input id="cuin" placeholder="Code eines Freundes einfügen" aria-label="Code einfügen"><button data-cu="load">Laden</button></div></div></div>`;
-  el.querySelectorAll('canvas[data-map]').forEach(cc=>cc.getContext('2d').drawImage(MAPS[cc.dataset.map].bg,0,0,160,100));portraits(el)}
+  el.querySelectorAll('canvas[data-map]').forEach(mapThumb);portraits(el)}
 $('custom').addEventListener('click',e=>{if(e.target.closest('#b-cust')){const c=custOf();startBattle(1,undefined,undefined,false,Object.assign({custom:1,d:'custom'},c));return}
   const b=e.target.closest('[data-cu]');if(!b)return;const c=custOf(),k=b.dataset.cu,v=b.dataset.v;
   if(k==='map')c.map=+v;else if(k==='rule'){const i=c.rules.indexOf(v);if(i>=0)c.rules.splice(i,1);else c.rules.push(v)}else if(k==='unit'){const i=c.units.indexOf(v);if(i>=0)c.units.splice(i,1);else if(c.units.length<LMAX)c.units.push(v);else{toast(`Höchstens ${LMAX} Truppen`);return}c.units.sort((a,b2)=>ORDER.indexOf(a)-ORDER.indexOf(b2))}
@@ -4068,9 +4075,10 @@ function renderArmy(){
   portraits($('v-army'));filterArmy();renderHeroes();armyTab();
 }
 function qinfo(q){const tier=S.qt[q.id]||0,base=S.qb[q.id]||0,need=Math.ceil(q.base*Math.pow(1.6,tier)),rw=Math.round(q.rw*Math.pow(1.35,tier)/5)*5;return{tier,need,rw,prog:Math.min(need,(S.stats[q.id]||0)-base)}}
+const QI={kills:['target','#d6402c'],wins:['trophy','#f2b632'],crates:['box','#2f7fd6'],placed:['helmet','#6fae3a'],bosses:['skull','#9b4fd1'],ewaves:['loop','#3fa7c9'],stages:['flag','#e0683a'],flawless:['heart','#e0507a']};
 function renderQuests(){renderAch();
   const rdy=QUESTS.filter(q=>{const i=qinfo(q);return i.prog>=i.need}).length;$('qready').innerHTML=rdy?`<span class="dia"></span><b>${rdy}</b> bereit zum Abholen`:'Keine Belohnung offen';
-  $('quests').innerHTML=QUESTS.map(q=>{const i=qinfo(q),done=i.prog>=i.need;return`<div class="q card${done?' ready':''}"><div><b>${q.t(i.need)}</b> <span class="mut">· Stufe ${i.tier+1}</span>
+  $('quests').innerHTML=QUESTS.map(q=>{const i=qinfo(q),done=i.prog>=i.need;return`<div class="q card${done?' ready':''}" style="--qc:${QI[q.id][1]}"><span class="sti qic">${ic(QI[q.id][0])}</span><div><b>${q.t(i.need)}</b> <span class="mut">· Stufe ${i.tier+1}</span>
     <div class="pb" style="margin-top:8px"><i style="width:${i.prog/i.need*100}%"></i></div><small class="mut">${fmt(i.prog)} / ${fmt(i.need)}</small></div>
     <button class="${done?'gold':''}" data-q="${q.id}" ${done?'':'disabled'}><span class="dia"></span> ${i.rw}${done?' · Abholen':''}</button></div>`}).join('');
 }
