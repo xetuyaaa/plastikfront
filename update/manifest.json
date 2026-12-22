@@ -1,11 +1,14 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.12.1",
+  "version": "3.13.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Truppen-Wissen: Fährst du mit der Maus über ein Upgrade, siehst du sofort, was es bringt",
-      "Bei gesperrten Upgrades steht dabei, was noch fehlt"
+      "Alle 24 Karten haben neue Wege mit eigener Form: Schnecke, Kleeblatt, Stern, Kreisverkehr, Kringel, Loopings und mehr",
+      "Neu: Tunnel, in denen deine Truppen die Gegner nicht sehen",
+      "Neu: Karten mit drei oder vier Wegen und Karten mit zwei Basen",
+      "Die Basis steht nicht mehr immer rechts, manchmal sogar mitten auf der Karte",
+      "Laufende Kämpfe bleiben erhalten: Truppen auf den neuen Wegen ziehen auf den nächsten freien Platz um"
     ]
   }
 }
