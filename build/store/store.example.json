@@ -1,0 +1,7 @@
+{
+  "_hinweis": "Als store.json speichern und die drei Werte aus dem Partner Center eintragen: App > Produktverwaltung > Produktidentität",
+  "identityName": "12345DeinName.Plastikfront",
+  "publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "publisherDisplayName": "Dein Name",
+  "displayName": "Plastikfront"
+}

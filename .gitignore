@@ -3,3 +3,5 @@ build/plastikfront-app/dist/
 build/plastikfront-app/resources/index.html
 build/plastikfront.html
 .storage/
+build/store/store.json
+build/store/out/

@@ -1,0 +1,15 @@
+Plastikfront benutzt diese Bausteine anderer Leute:
+
+Neutralinojs (App-Gerüst), MIT-Lizenz
+Copyright (c) 2021 Neutralinojs and contributors
+https://github.com/neutralinojs/neutralinojs
+
+Schrift "Rubik", SIL Open Font License 1.1
+Copyright 2015 The Rubik Project Authors
+https://github.com/googlefonts/rubik
+
+Schrift "Black Ops One", SIL Open Font License 1.1
+Copyright (c) 2011-2012, James Grieshaber (Sorkin Type Co)
+https://fonts.google.com/specimen/Black+Ops+One
+
+Lizenztexte: https://opensource.org/license/mit und https://openfontlicense.org
