@@ -1,12 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.14.0",
+  "version": "3.14.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Der Armee-Bereich ist neu: Oben siehst du deinen Trupp, darunter alle Truppen auf einen Blick",
-      "Klicke eine Truppe an und du siehst rechts, wofür sie gut ist, was sie trifft und was sie kostet",
-      "Freie Plätze im Trupp leuchten auf, wenn du noch Truppen dafür hast"
+      "Armee: Jede Truppe zeigt dir jetzt live auf einem kleinen Schießstand, was sie kann",
+      "Truppen fliegen in den Trupp und landen dort mit Funken",
+      "Kacheln, Trupp-Plätze und Balken sind animiert"
     ]
   }
 }
