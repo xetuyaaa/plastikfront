@@ -1,12 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.9.4",
+  "version": "2.9.5",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Hinweis, wenn ein Tarnsoldat ungesehen oder ein Flieger ungetroffen durchkommt",
-      "Truppen auf Stufe 5 haben eine Bodenplatte mit Goldrand und Sternen",
-      "Tank des Flammenwerfers sitzt jetzt richtig auf dem Rücken"
+      "Heldenkachel im Hauptmenü leuchtet in der Farbe deines Helden",
+      "Farbige Kacheln und kleine Symbol-Animationen im Hauptmenü",
+      "Lange Hinweise im Kampf bleiben länger stehen",
+      "Wurmloch-Ton korrigiert"
     ]
   }
 }

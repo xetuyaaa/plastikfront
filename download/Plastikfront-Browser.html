@@ -963,6 +963,11 @@ body.fs #toast{top:78px}
 .cc.card{--cc:#b98249;position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--cc) 45%,var(--line));background:radial-gradient(circle at 50% 96px,color-mix(in srgb,var(--cc) 46%,var(--card)) 0,var(--card) 230px)}.cc.card:nth-child(2){--cc:#8fa3b8}.cc.card:nth-child(3){--cc:#f2b632}.cc.card:nth-child(4){--cc:#35cfe6}.cc.card::before{content:'';position:absolute;left:50%;top:100px;width:460px;height:460px;margin:-230px;background:repeating-conic-gradient(color-mix(in srgb,var(--cc) 26%,transparent) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 12%,transparent 60%);mask:radial-gradient(circle,#000 12%,transparent 60%);pointer-events:none}.cc.card>*{position:relative}.cc.card:hover::before{animation:spin 14s linear infinite}
 .cc:hover .cbox svg,.hcl:hover .cbox svg{animation:cwob .7s ease-in-out infinite}@keyframes cwob{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-4deg) translateY(-5px)}40%{transform:rotate(3.5deg) translateY(-2px)}60%{transform:rotate(-2.5deg) translateY(-6px)}80%{transform:rotate(2deg)}}.cbox svg{transform-origin:50% 90%}
 .foein{left:auto!important;right:14px;flex-direction:row-reverse;text-align:right;padding:8px 8px 8px 16px;animation-name:fiinr}.foein.out{animation-name:fioutr}@keyframes fiinr{from{transform:translateX(110%);opacity:0}}@keyframes fioutr{to{transform:translateX(110%);opacity:0}}@media(max-width:600px){.foein{right:6px;max-width:78%}}
+.hhero{color:#fff!important;border-color:color-mix(in srgb,var(--hc) 60%,var(--line));background:linear-gradient(180deg,transparent 62%,rgba(8,10,4,.86)),radial-gradient(ellipse 60% 9% at 50% 71%,rgba(255,255,255,.35),transparent 70%),radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--hc) 82%,#fff),color-mix(in srgb,var(--hc) 60%,#14170d) 52%,color-mix(in srgb,var(--hc) 24%,#14170d))!important}
+.hhero::before{content:'';position:absolute;left:50%;top:42%;width:780px;height:780px;margin:-390px;background:repeating-conic-gradient(rgba(255,255,255,.1) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);animation:spin 60s linear infinite;pointer-events:none}.hhero>*:not(.hbub){position:relative;z-index:1}.hhero canvas{position:absolute!important;filter:drop-shadow(0 14px 12px rgba(0,0,0,.35))}.hhero .hglow{display:none}.hhero .hbub{z-index:3}.hhero small,.hhero .mut{color:rgba(255,255,255,.82)!important}
+.ht{--tc:#57812f;background:radial-gradient(circle at 50% -10%,color-mix(in srgb,var(--tc) 26%,var(--card)),var(--card) 78%)}.ht[data-go=crates]{--tc:#2f7fd6}.ht[data-go=quests]{--tc:#9b4fd1}.ht[data-go=know]{--tc:#e0a417}.ht[data-go=stats]{--tc:#1f9f8a}.ht[data-go=daily]{--tc:#f2b632}.ht[data-go=event]{--tc:#d6402c}.ht[data-go=story]{--tc:#d6402c}.ht:hover .hti{animation:hwig .5s ease}@keyframes hwig{30%{transform:rotate(-9deg) scale(1.1)}65%{transform:rotate(7deg) scale(1.08)}}@media(prefers-reduced-motion:reduce){.hhero::before{animation:none}}body.lowfx .hhero::before{animation:none}
+.hhero>*:not(canvas):not(.hbub):not(.hglow){background:none!important}
+.hhero>*:not(canvas):not(.hbub) *{color:inherit!important}.hhero>*:not(canvas):not(.hbub){color:#fff}.hhero>*:not(canvas):not(.hbub) :last-child{opacity:.85}@media(max-width:700px){.hhero{min-height:350px!important}.hhero canvas{width:215px!important;top:30px!important}}
 </style>
 </head>
 <body>
@@ -2220,7 +2225,7 @@ function noise(type,freq,dur,vol,delay,f1,q){const t=AC.currentTime+(delay||0),s
   f.type=type;freq*=PV;if(f1)f1*=PV;f.frequency.setValueAtTime(freq,t);if(f1)f.frequency.exponentialRampToValueAtTime(f1,t+dur);f.Q.value=q||1;env(g,t,.004,vol,dur);src.connect(f);f.connect(g);g.connect(MG);src.start(t,Math.random()*.5);src.stop(t+dur+.05)}
 const notes=(arr,type,vol,step,filt)=>arr.forEach((f,i)=>tone(type,f,0,step*1.6,vol,i*step,filt));
 const SFX={
-  port:()=>{tone('sine',420,980,.05,.12);tone('sine',980,560,.04,.14,.09)},
+  port:()=>{tone('sine',420,980,.13,.055);tone('sine',980,560,.15,.045,.1)},
   marble:()=>{tone('sine',1500,1050,.05,.09);tone('triangle',420,260,.07,.09,0,1400);tone('sine',1900,1500,.05,.04,.07)},
   mhit:()=>{tone('sine',2100,1500,.05,.05);tone('triangle',700,400,.04,.05,0,2200)},
   drone:()=>{tone('triangle',1250,760,.035,.045,0,3000);noise('highpass',3200,.02,.025)},
@@ -3459,7 +3464,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='2.9.4',UPDATE_URL='';
+const APPVER='2.9.5',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -3559,7 +3564,7 @@ function bossBar(){const el=$('bossb');if(!B){if(!el.hidden)el.hidden=true;retur
   const f=Math.max(0,e.hp/e.max);if(BBR.l>f)BBR.l=Math.max(f,BBR.l-.006);if(Math.abs(f-BBR.f)>.0005||BBR.l>f){BBR.f=f;$('bossf').style.transform=`scaleX(${f.toFixed(4)})`;$('bossl').style.transform=`scaleX(${Math.max(f,BBR.l).toFixed(4)})`;const n=B.enemies.reduce((a,q)=>a+(q.boss&&!q.dead?1:0),0);$('bossh').textContent=`${fmt(Math.ceil(Math.max(0,e.hp)))} Leben${n>1?` · ${n} Bosse auf dem Feld`:''}`}el.classList.toggle('sh',!!(e.shOn||e.gsh>0))}
 function foeIntro(k){FQ.push(k);if(FQ.length===1)foeNext()}
 function foeNext(){const k=FQ[0],st=document.querySelector('.stage');if(!k||!st)return;const b=E[k],el=document.createElement('div');el.className='foein';el.style.setProperty('--rc',b.boss?'#d6402c':b.air?'#3b8ec2':b.veh?'#7d8188':'#c9a465');el.innerHTML=`<span class="fip"><canvas data-e="${k}" width="144" height="144"></canvas></span><span><small>Neuer Gegner</small><b>${b.n}</b><em>${b.desc.replace(/(\d) %/g,'$1\u00a0%')}</em></span>`;st.appendChild(el);portraits(el);const done=()=>{el.remove();FQ.shift();foeNext()};setTimeout(()=>el.classList.add('out'),FQ.length>2?2200:4200);setTimeout(done,FQ.length>2?2500:4500)}
-function toast(s){const el=$('toast');el.textContent=s;el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
+function toast(s){const el=$('toast');el.textContent=s;el.style.animationDuration=Math.min(6,Math.max(2.6,String(s).length*.055)).toFixed(1)+'s';el.classList.remove('show');void el.offsetWidth;el.classList.add('show')}
 function leaveBattle(){if(B&&B.sandbox)S.stats=B.realStats;$('hdock').hidden=true;$('hdock').innerHTML='';$('b-sb').hidden=true;if(document.body.classList.contains('fs'))setFS(false,true);B=null;document.body.classList.remove('inb');$('sub').textContent='Spielzeug-Tower-Defense'}
 
 /* ---------- loop ---------- */
