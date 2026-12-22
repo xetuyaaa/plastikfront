@@ -1,12 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.15.0",
+  "version": "3.15.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Alle Truppen und Helden kosten im Kampf 30 bis 40 % mehr",
-      "Upgrades sind teurer, Level 5 kostet mehr als das Doppelte bis zum 2,5-Fachen",
-      "Kurze Kämpfe wie Tagesaufgabe, Feldzug und Wochen-Boss starten dafür mit etwas mehr Geld"
+      "Jedes Level-5-Upgrade gibt es pro Kampf nur noch einmal: Hat ein Schütze Pfad 3 auf Level 5, kann kein zweiter Schütze das auch",
+      "Verkaufst du die Truppe, wird der Platz wieder frei. Im Sandkasten gilt die Regel nicht"
     ]
   }
 }
