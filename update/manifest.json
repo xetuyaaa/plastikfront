@@ -1,15 +1,15 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neue Kisten-Animation: Kiste aufschlagen, Lichtfarbe steigert sich bis zur Seltenheit, große Enthüllung",
-      "5er-Pack mit 10 % Rabatt und Karten zum Umdrehen",
-      "Neue Truppe Murmelwerfer (Selten): Murmeln rollen den Gegnern entgegen",
-      "Neue Truppe Drohnenpilot (Episch): Drohnen fliegen selbst zu den Gegnern",
-      "Truppen als Sammelkarten, neue Feldzug-Startseite, Helden-Auswahl mit Bildern",
-      "Sechs zu schwache Upgrade-Pfade verstärkt"
+      "Alle 11 Karten neu ausgestaltet: Spielteppich-Stadt, Blumenwiese, Schlachtplan auf dem Papier, Garagenmarkierungen und mehr",
+      "Schmetterlinge, Krabben, Wolkenschatten, blinkende Baumlichter und flackernde Lampe",
+      "Besiegte Gegner fliegen als Plastikfiguren durch die Luft",
+      "Neue Explosionen, Mündungsfeuer, Plastiksplitter und Leuchtspuren",
+      "Truppen fallen beim Platzieren aufs Feld und federn nach",
+      "Neue Lebensbalken und Münzanzeige, schnellerer Spielstart"
     ]
   }
 }
