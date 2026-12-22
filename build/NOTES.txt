@@ -1,2 +1,5 @@
-Jedes Level-5-Upgrade gibt es pro Kampf nur noch einmal: Hat ein Schütze Pfad 3 auf Level 5, kann kein zweiter Schütze das auch
-Verkaufst du die Truppe, wird der Platz wieder frei. Im Sandkasten gilt die Regel nicht
+Alle 24 Karten wurden in allen 12 Modi durchgespielt und so angepasst, dass jede Kombination zu schaffen ist
+Karten mit kurzen oder mehreren Wegen haben auf Dauer etwas schwächere Gegner
+EISERN hat jetzt 80 statt 100 Wellen und schwächere Gegner, „Dicke Panzer“, „Halbes Geld“ und „Unmöglich“ sind etwas leichter
+Dauer-Rückstoß behoben: Gegner lassen sich nicht mehr endlos am Start festhalten
+Tagesaufgabe: Es sind immer bezahlbare Truppen dabei, dazu mehr Startgeld

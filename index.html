@@ -1590,7 +1590,7 @@ function shAdd(k,n){if(!(starOf(k)>0)||n<=0)return;let left=0;for(let i=starOf(k
 function starPay(win){const b=B,done=win?b.maxW:b.wave-(b.waveOn?1:0),mw=b.maxW>20?3:1,ks=[...new Set(b.towers.filter(t=>!t.hero&&t.tmp==null&&t.k!=='sentry'&&S.owned[t.k]&&done-(t.bw|0)>=mw).map(t=>t.k))];let n=0,su=0;
   if(b.daily){if(!b.daily.custom){const dw=dState(b.daily.d).won;n=win?dw?2:6:0;if(win&&!dw)su=10}}else if(b.ev){const ew=eState(b.ev.w).tiers.includes(28000);n=win?ew?4:10:done>=3?2:0;if(win&&!ew)su=20}else if(b.endless){n=Math.floor(done/6);su=Math.floor(done/20)}
   else if(b.story){const t=b.node&&b.node.type;n=win?(t==='boss'?6:t==='elite'?4:2):0;if(win&&S.run.step>=STEPS-1)su=25}
-  else if(b.gm){const full=b.maxW>=100?22:b.diff==='hard'?14:b.diff==='easy'?4:8;n=win?full:Math.floor(full*.5*done/b.maxW);if(win&&!gmWon(MAPS.indexOf(b.map),b.diff,b.gm))su=b.maxW>=100?20:b.diff==='hard'?8:b.diff==='easy'?2:4}
+  else if(b.gm){const full=b.maxW>=100||b.gm==='eis'?22:b.diff==='hard'?14:b.diff==='easy'?4:8;n=win?full:Math.floor(full*.5*done/b.maxW);if(win&&!gmWon(MAPS.indexOf(b.map),b.diff,b.gm))su=b.maxW>=100||b.gm==='eis'?20:b.diff==='hard'?8:b.diff==='easy'?2:4}
   if(n>0)for(const k of ks)shAdd(k,n);S.su+=su;b.shTxt=(n>0&&ks.length)||su?`<div class="shw">${n>0&&ks.length?`<span><b>+${n}</b>${shI}</span>${ks.slice(0,10).map(k=>`<canvas data-p="${k}" width="80" height="80" title="${U[k].n}"></canvas>`).join('')}<small>Sternsplitter für jede Truppe, die ${mw>1?mw+' Wellen lang':'eine Welle lang'} im Einsatz war</small>`:''}${su?`<span class="shu"><b>+${su}</b>${suI} Allzweck-Splitter</span>`:''}</div>`:''}
 
 const DIFF={easy:{n:'Leicht',d:'Gegner schwächer, mehr Startgeld und 30 Leben · keine Medaillen',hp:.75,sp:.95,cash:1.2,lives:30,rw:1.2},normal:{n:'Mittel',d:'Das klassische Spiel mit 20 Leben',hp:1,sp:1,cash:1,lives:20,rw:2},hard:{n:'Schwer',d:'Gegner 30 % zäher und etwas schneller, 10 % weniger Startgeld, nur 15 Leben',hp:1.3,sp:1.08,cash:.9,lives:15,rw:3.2}};
@@ -2731,7 +2731,8 @@ function hitFx(e,s){
   if(s.bn){e.bsrc=s.src;e.burn=2;e.bdps=Math.max(e.bdps||0,s.dmg*s.bn)}
   if(s.st&&!(e.stImm>0)){e.stunT=Math.max(e.stunT||0,e.boss?s.st*.3:s.st);e.stImm=e.stunT+1.6}
   if(s.mk){e.mk=Math.max(e.mkT>0?e.mk:0,s.mk);e.mkT=3}
-  if(s.kb&&!e.air&&!e.drop){e.d=Math.max(0,e.d-s.kb*(e.boss?.15:e.veh?.5:1))}
+  /* a pushed enemy stands firm for a moment, otherwise fast hits would hold it in place for good */
+  if(s.kb&&!e.air&&!e.drop&&!(e.kbT>B.time)){e.kbT=B.time+(e.boss?2.5:e.veh?1.8:1.2);e.d=Math.max(0,e.d-s.kb*(e.boss?.15:e.veh?.5:1))}
 }
 function noAbMsg(){if(performance.now()-(B.noabT||0)>3000){B.noabT=performance.now();toast('Funkstille: Heute gibt es keine Fähigkeiten')}}
 function useAbility(t){if(!B||!t||B.over)return;if(B.dm&&B.dm.noab){noAbMsg();return}const id=abOf(t);if(!id||t.ab>0)return;undoOff(t);const s=stat(t),f=t.fx||NOFX;t.ab=abCd(t);t.pop=.5;
@@ -2772,7 +2773,7 @@ function startBattle(lv,em,stg,sb,dl,ev){if(ev)dl=null;
   const story=stg!=null,endless=!story&&em!=null,m=ev?MAPS[ev.map]:dl?MAPS[dl.map]:story?MAPS[stg.map]:endless?MAPS[em]:mapOf(lv);if(dl)lv=3;if(ev)lv=4;if(endless)lv=1;const rl=lv;if(!dl&&!ev&&!endless&&!story&&!sb)lv=slvOf(lv);if(story)lv=1+S.run.step*.56+(stg.type==='elite'?.7:0);
   B={lv,rl,endless,story,node:stg,mods:story?(stg.mods||[]):[],maxW:ev?6:dl?(dl.waves||DMAXW):endless?Infinity:story?(stg.boss||stg.type==='elite'?6:5):MAXW,emap:em,best:endless?(S.best[em]||0):0,rec:false,map:m,lives:story?S.run.lives:20,cash:story?Math.max(200,580+50*S.run.step+(S.run.perks.includes('cash')?150:0)+(S.run.bonus||0)-(S.run.curse||0)):endless?580:Math.min(1350,450+90*(lv-1)),wave:0,waveOn:false,towers:[],enemies:[],proj:[],fx:[],queue:[],spawnT:0,time:0,speed:1,auto:false,autoT:0,
      place:null,sel:null,over:false,pending:[],mines:[],planes:[],decals:[],banner:null,red:0,hurt:false,earned:0,kills:0,shake:0,hx:-99,hy:-99,quitArm:0,later:[],rally:0,gb:0,dmgK:{},killK:{}};
-  if(dl){B.daily=dl;B.dm={};for(const x of dl.rules)Object.assign(B.dm,DRULES[x]);B.cash=Math.round((dl.cash||(dl.custom?650:1400))*(B.dm.cash||1)/10)*10;if(dl.lives)B.lives=dl.lives}
+  if(dl){B.daily=dl;B.dm={};for(const x of dl.rules)Object.assign(B.dm,DRULES[x]);B.cash=Math.round((dl.cash||(dl.custom?650:2000))*(B.dm.cash||1)/10)*10;if(dl.lives)B.lives=dl.lives}
   if(ev){B.ev=ev;B.cash=1450;B.gdmg=0}
   B.diff=!story&&!endless&&!sb&&!dl&&!ev?(S.diff||'normal'):'normal';if(B.diff!=='normal'){B.cash=Math.round(B.cash*DFo().cash/10)*10;B.lives=DFo().lives}
   {const g=NEXTGM;NEXTGM=null;B.gm=!story&&!endless&&!sb&&!dl&&!ev?(g||'std'):null;if(B.gm){B.maxW=wavesOf(B.diff,B.gm);B.auto=!!S.autow;gmApply()}}
@@ -2793,7 +2794,9 @@ const LTH=[null,['grunt','heavy'],['runner','mouse'],['heli','cheli','para'],nul
 let LQ=16,LE=1.038,LF=1.018;const LHP=w=>(90+62*w+LQ*w*w)*Math.min(1,.7+.04*w)*Math.pow(LE,Math.max(0,Math.min(40,w-20)))*Math.pow(LF,Math.max(0,w-60)),LCASH=w=>120+12*w;
 const LBOSS=w=>w===100?['general','boss','frost']:w%50===0?['colonel','boss']:w%30===0?['frost',...(w>30?['boss']:[])]:Array(1+Math.floor(w/40)).fill('boss');
 /* map level and difficulty only count fully from wave 25 on, so that the start stays playable */
-const longMul=w=>{const f=(1+.055*(B.lv-1))*DFo().hp;return f<=1?f:1+(f-1)*Math.min(1,.2+w/31)};
+/* short roads or roads from many sides leave the troops less time: the enemies there are a little weaker (map number: factor) */
+const MAPEZ={5:.8,7:.7,10:.6,11:.94,12:.9,14:.92,17:.8,18:.7,20:.82,21:.85,22:.82,23:.55};
+const longMul=w=>{const f=(1+.055*(B.lv-1))*DFo().hp*Math.pow(MAPEZ[MAPS.indexOf(B.map)]||1,B.diff==='hard'&&B.gm!=='std'?2:1);return f<=1?f:1+(f-1)*Math.min(1,.2+w/31)};
 function longWave(w){const R=rng(w*7919+B.map.seed%97),un=LWU.filter(x=>w>=x[1]),th=w>=6&&w%10?LTH[w%10]:null,n=Math.min(56,Math.round(6+w*1.15)),q=[],fresh=LWU.find(x=>x[1]===w);
   const pool=un.map(([k,,c])=>[k,c*(th?th.includes(k)?5:.25:1)*(k==='grunt'?Math.max(.2,1-w/50):1)]),sum=pool.reduce((a,x)=>a+x[1],0);
   for(let i=0;i<n;i++){let z=R()*sum,k='grunt';for(const x of pool){z-=x[1];if(z<=0){k=x[0];break}}q.push({type:k})}
@@ -2832,7 +2835,7 @@ function makeWave(w,lv){if(B.gm){const q=longWave(w);
 }
 const spawnLead=pi=>{const s=(B.map.R[pi||0]||B.map.R[0]).segs[0];return Math.abs(Math.cos(s.ang))>.5?VX:VY};
 function spawn(type,d,pi){if(pi==null)pi=wayNo(B.map,B.map.sw?B.wave:B.sn=(B.sn||0)+1);
-  const b=E[type],w=B.wave,LM=B.gm?B.wm||{hm:1,hb:1,cm:1,cb:1}:null,hm=LM?(b.boss?LM.hb:LM.hm)*longMul(w):B.endless?(1+.15*(w-1))*Math.pow(1.045,Math.max(0,w-10))*Math.pow(1.035,Math.max(0,w-18)):(1+Math.min(.16,.125+.006*(B.lv-1))*(w-1))*(1+.13*(B.lv-1))*(b.boss?Math.min(1,.8+.1*(B.lv-1)):1),hp=b.hp*hm*(LM?1:DFo().hp)*(B.dm&&B.dm.hp||1)*(B.dm&&B.dm.veh2&&(b.veh||b.boss)?2:1)*(B.sandbox?B.sb.hp:1)*(B.story?rankMul(S.run.rank)*(hasP('spion')?.92:1):1),p=posAt(B.map,d||0,pi);
+  const b=E[type],w=B.wave,LM=B.gm?B.wm||{hm:1,hb:1,cm:1,cb:1}:null,hm=LM?(b.boss?LM.hb:LM.hm)*longMul(w):B.endless?(1+.15*(w-1))*Math.pow(1.045,Math.max(0,w-10))*Math.pow(1.035,Math.max(0,w-18)):(1+Math.min(.16,.125+.006*(B.lv-1))*(w-1))*(1+.13*(B.lv-1))*(b.boss?Math.min(1,.8+.1*(B.lv-1)):1),hp=b.hp*hm*(LM?1:DFo().hp)*(B.dm&&B.dm.hp||1)*(B.dm&&B.dm.veh2&&(b.veh||b.boss)?1.6:1)*(B.sandbox?B.sb.hp:1)*(B.story?rankMul(S.run.rank)*(hasP('spion')?.92:1):1),p=posAt(B.map,d||0,pi);
   if(!S.seen[type]){S.seen[type]=1;if(type!=='grunt'&&type!=='boss')foeIntro(type)}
   const pd=b.para?ptot(B.map,pi)*(.25+Math.random()*.35):0;if(b.para){d=pd;const pp2=posAt(B.map,d,pi);p.x=pp2.x;p.y=pp2.y;p.a=pp2.a}
   if(type==='goliath'){B.red=.6;B.shake=.5;sfx('boss');B.banner={s:'Goliath!',sub:'Der Wochen-Boss rollt an',life:2.6,max:2.6,boss:1,fig:'goliath'}}
@@ -3737,6 +3740,9 @@ const dkey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth(
 function genDaily(key){const R=rng(+key.replace(/-/g,'')*31+7),pick=a=>a[R()*a.length|0];R();R();R();
   const map=R()*MAPS.length|0,neg=Object.keys(DRULES).filter(k=>DRULES[k].neg),pos=Object.keys(DRULES).filter(k=>!DRULES[k].neg),rules=[];while(rules.length<2){const x=pick(neg);if(!rules.includes(x))rules.push(x)}rules.push(pick(pos));
   const pool=ORDER.slice(),units=[];while(units.length<5)units.push(pool.splice(R()*pool.length|0,1)[0]);if(!units.some(k=>U[k].air&&!U[k].airOnly)){units[4]='rifle'}if(!units.some(k=>U[k].air))units[3]='flak';
+  /* there must always be two fighters that can be paid at the start, one of them against flyers */
+  {const Q=rng(+key.replace(/-/g,'')*13+5),A=['rifle','mg','sniper'],F=['rifle','mg','sniper','gren','marble'],out=()=>{for(const k of['cmdr','radio','marsch','bomber','tank','tesla','flak','mortar'])if(units.includes(k)){units.splice(units.indexOf(k),1);return}units.splice(units.findIndex(k=>!F.includes(k)),1)};
+    if(!units.some(k=>A.includes(k))){out();units.push(A[Q()*3|0])}if(units.filter(k=>F.includes(k)).length<2){out();const L=F.filter(k=>!units.includes(k));units.push(L[Q()*L.length|0])}}
   units.sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));return{d:key,map,rules,units:[...new Set(units)],hero:pick(HKEYS)}}
 /* rewards need a calendar that only moves forward. After the date was set back they pause until it has caught up, or until three later days in a row were seen (then the earlier date was the wrong one) */
 function clkOk(){const k=dkey();if(!S.dmax||k>=S.dmax){if(k!==S.dmax){S.dmax=k;S.dbk=null}return true}const b=S.dbk||(S.dbk=[]);if(!b.length||k>b[b.length-1])b.push(k);if(b.length>=3){S.dmax=k;S.dbk=null;return true}return false}
@@ -3798,7 +3804,7 @@ function recordBattle(b){if(!b||b.recd||b.realStats)return;b.recd=1;const st=S.s
 function end(win,quit){
   if(B.over)return;if(!B.sandbox){recordBattle(B);starPay(win)}if(B.daily)return endDaily(win,quit);if(B.ev)return endEvent(win,quit);if(B.endless)return endEndless(quit);if(B.story)return endStory(win,quit);B.over=true;if(B.gm)cpDrop(mapJ());let coins;
   let mtxt='';if(win&&B.gm)B.rk0=msRank(MAPS.indexOf(B.map));if(win&&B.diff!=='easy'){const j=MAPS.indexOf(B.map),old=mdOf(j);let nw=old|1;if(B.diff==='hard')nw|=2;if(!B.hurt)nw|=4;const gained=[0,1,2].filter(i=>(nw>>i&1)&&!(old>>i&1));if(gained.length){S.medals[j]=nw;B.earned+=gained.reduce((a,i)=>a+MEDAL[i][3],0);mtxt=`<div class="mdwin">${gained.map(i=>`<span style="--mc:${MEDAL[i][2]}"><i></i>${MEDAL[i][0]}-Medaille · ${B.map.n} · +${MEDAL[i][3]}</span>`).join('')}</div>`;setTimeout(()=>sfx('reveal','legend'),1700)}}
-  let bdg=0;if(win){bdg=B.maxW>=100?5:B.diff==='hard'?3:B.diff==='easy'?1:2;if(B.diff==='hard')S.stats.hardw++;if(!B.ups)S.stats.noupw++;if(B.towers.length&&B.towers.every(t=>t.k==='rifle'))S.stats.rifleonly++;S.badges+=bdg}
+  let bdg=0;if(win){bdg=B.maxW>=100||B.gm==='eis'?5:B.diff==='hard'?3:B.diff==='easy'?1:2;if(B.diff==='hard')S.stats.hardw++;if(!B.ups)S.stats.noupw++;if(B.towers.length&&B.towers.every(t=>t.k==='rifle'))S.stats.rifleonly++;S.badges+=bdg}
   if(win&&B.gm)mtxt+=gmWin();
   if(win){coins=Math.round((reward(B.rl)*DFo().rw)*(kn('b13')?1.1:1))+B.earned;S.stats.wins++;if(!B.hurt)S.stats.flawless++;if(B.rl===S.maxLv)S.maxLv++}
   else coins=B.earned+Math.floor(B.kills/(B.gm?12:4));
@@ -4230,10 +4236,10 @@ const GMODES={easy:[
   {id:'cheapfoe',n:'Eilmarsch',ic:'zap',pos:[3,2],pre:['rush','air'],d:'Alle Gegner laufen 30 % schneller.',b:120,dm:{sp:1.3}}],
  hard:[
   {id:'std',n:'Standard',ic:'flag',pos:[1,2],d:'Das normale Spiel ohne Sonderregeln.',b:0},
-  {id:'arm',n:'Doppelte Panzer',ic:'shieldc',pos:[2,1],pre:'std',d:'Fahrzeuge und Bosse haben doppelt so viel Leben.',b:140,dm:{veh2:1}},
-  {id:'half',n:'Halbes Geld',ic:'gift',pos:[2,3],pre:'std',d:'Startgeld und alle Einnahmen sind halbiert.',b:140,dm:{half:1}},
-  {id:'imp',n:'Unmöglich',ic:'skull',pos:[3,1],pre:'arm',w:100,d:'100 Wellen. Du hast nur 1 Leben und alle Truppen kosten 20 % mehr.',b:220,dm:{life:1,cheap:1.2}},
-  {id:'eis',n:'EISERN',ic:'crown',pos:[3,3],pre:'half',w:100,d:'Die härteste Prüfung: 100 Wellen, 1 Leben, kein Held, keine Fähigkeiten, kein Verkaufen, kein Funker-Geld, kein Truppen-Wissen.',b:300,dm:{life:1,nohero:1,noab:1,nosell:1,noradio:1}}]};
+  {id:'arm',n:'Dicke Panzer',ic:'shieldc',pos:[2,1],pre:'std',d:'Fahrzeuge und Bosse haben 60 % mehr Leben.',b:140,dm:{veh2:1}},
+  {id:'half',n:'Halbes Geld',ic:'gift',pos:[2,3],pre:'std',d:'Startgeld und alle Einnahmen sind halbiert.',b:140,dm:{half:1,hp:.62}},
+  {id:'imp',n:'Unmöglich',ic:'skull',pos:[3,1],pre:'arm',w:100,d:'100 Wellen. Du hast nur 1 Leben und alle Truppen kosten 20 % mehr.',b:220,dm:{life:1,cheap:1.2,hp:.85}},
+  {id:'eis',n:'EISERN',ic:'crown',pos:[3,3],pre:'half',w:80,d:'Die härteste Prüfung: 80 Wellen, 1 Leben, kein Held, keine Fähigkeiten, kein Verkaufen, kein Funker-Geld, kein Truppen-Wissen.',b:300,dm:{life:1,nohero:1,noab:1,nosell:1,noradio:1,hp:.5}}]};
 const DMSET=new Set(['rifle','gren','mg','sniper','glue','marble','flame']);
 const gmOf=(df,id)=>GMODES[df].find(m=>m.id===id)||GMODES[df][0];
 const gmWon=(j,df,id)=>!!((S.mm[j]||{})[df+'_'+id]||(id==='std'&&(df==='normal'&&mdOf(j)&1||df==='hard'&&mdOf(j)&2)));
@@ -4328,7 +4334,7 @@ $('ms').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b
 function msInfo(x,lk){const pre=[].concat(x.pre||[]).map(q=>`„${gmOf(MS.df,q).n}“`).join(' oder ');modal(`<div class="msinf" style="--dc:${DCOL[MS.df]}"><span class="msck">${ic(lk?'lock':x.ic)}</span><h2>${x.n}</h2><p>${x.d}</p><p><b>${wavesOf(MS.df,x.id)} Wellen</b></p>${lk?`<p class="mut">Gewinne zuerst ${pre} auf dieser Karte.</p>`:gmWon(MS.j,MS.df,x.id)?'<p class="mut">Schon gewonnen.</p>':`<p><span class="dia"></span> <b>+${x.b}</b> beim ersten Sieg</p>`}</div><div class="row"><button data-act="close">${lk?'Alles klar':'Zurück'}</button>${lk?'':'<button class="primary big" id="msgo">Los!</button>'}</div>`);const g=$('msgo');if(g)g.onclick=()=>{closeModal();gmStart(MS.j,MS.df,x.id)}}
 addEventListener('keydown',e=>{if(view!=='play'||B||!$('modal').hidden||!$('title').hidden||['daily','custom'].includes(S.pmode))return;if(e.key==='Escape'){e.stopImmediatePropagation();msBack()}else if(MS.st==='maps'&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))msPage(e.key==='ArrowRight'?1:-1)},true);
 {let x0=null,y0=0;$('ms').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});$('ms').addEventListener('touchend',e=>{if(x0==null||MS.st!=='maps')return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)msPage(dx<0?1:-1)},{passive:true})}
-function gmApply(){const x=gmOf(B.diff,B.gm);if(!x.dm)return;B.dm=Object.assign({},x.dm);const D=B.dm;if(D.half)B.cash=Math.round(B.cash*.5/10)*10;if(D.noinc)B.cash=Math.round((GMFIX(B.lv))/50)*50;if(D.life)B.lives=1;if(D.rush)B.auto=true}
+function gmApply(){const x=gmOf(B.diff,B.gm);if(!x.dm)return;B.dm=Object.assign({},x.dm);const D=B.dm;if(D.half)B.cash=Math.round(B.cash*.5/10)*10;if(D.noinc)B.cash=Math.round((GMFIX(B.lv))/50)*50;if(D.life)B.lives=1;if(D.nohero)B.cash+=500;if(D.rush)B.auto=true}
 const GMFIX=lv=>20000+800*(lv-1);
 function gmWin(){const j=MAPS.indexOf(B.map),x=gmOf(B.diff,B.gm),first=!gmWon(j,B.diff,x.id),r0=B.rk0==null?msRank(j):B.rk0;(S.mm[j]||(S.mm[j]={}))[B.diff+'_'+x.id]=1;if(first)B.earned+=x.b;const r1=msRank(j),rt=r1>r0?`<div class="rkwin rk${r1}"><canvas data-mw="${j}" width="320" height="200"></canvas><span><small>Neuer Kartenrand</small><b>${RKN[r1]}</b></span></div>`:'';if(rt)setTimeout(()=>{sfx('reveal','legend');document.querySelectorAll('canvas[data-mw]').forEach(c=>c.getContext('2d').drawImage(MAPS[j].th,0,0,320,200))},1800);return rt+(first&&x.b?`<div class="mdwin"><span style="--mc:${GCOL[B.diff]}"><i></i>${x.n} geschafft · +${x.b}</span></div>`:'')}
 function renderPlay(){if(!['level','daily','custom','endless','sandbox'].includes(S.pmode))S.pmode='level';const pm=S.pmode,ms=pm!=='daily'&&pm!=='custom';
