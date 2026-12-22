@@ -1,5 +1,6 @@
-Alle 24 Karten wurden in allen 12 Modi durchgespielt und so angepasst, dass jede Kombination zu schaffen ist
-Karten mit kurzen oder mehreren Wegen haben auf Dauer etwas schwächere Gegner
-EISERN hat jetzt 80 statt 100 Wellen und schwächere Gegner, „Dicke Panzer“, „Halbes Geld“ und „Unmöglich“ sind etwas leichter
-Dauer-Rückstoß behoben: Gegner lassen sich nicht mehr endlos am Start festhalten
-Tagesaufgabe: Es sind immer bezahlbare Truppen dabei, dazu mehr Startgeld
+Neuer Neustart-Knopf oben im Kampf: zweimal drücken und die Karte beginnt von vorn
+Sterne verbessern jetzt das, wofür jede Truppe gemacht ist: Der Funker bringt mehr Geld, der Kleber bremst stärker, der Kommandant macht andere schneller
+Jede Truppe hat eine eigene Regenbogen-Kraft bei 14 Sternen
+Beim Platzieren verdeckt kein Infofenster mehr die Karte
+Benachrichtigungen öffnen sich klein oben rechts
+Vier neue Lieder, alle sechs laufen in zufälliger Reihenfolge
