@@ -1,4 +1,4 @@
-Neuer Knopf „Alle Upgrades ansehen“ bei jeder Truppe im Kampf, auch schon vor dem Aufstellen
-Die Vorschau zeigt, was gekauft, möglich oder gesperrt ist, und du kannst direkt dort kaufen
-Die Seitenleiste passt jetzt immer ganz auf den Bildschirm
-Fehler behoben: „Alle Truppen ausbauen“ im Sandkasten stürzt mit Helden und Geschütztürmen nicht mehr ab
+Neue exotische Einheit: Der Feldmarschall ruft Truppen aus der Basis, die den Weg rückwärts laufen
+Drei Pfade: Infanterie, Panzer und Jeeps mit MG, dazu zwei neue Fähigkeiten
+Kartenränder wie in BTD6: Bronze, Silber, Gold und Schwarz, wenn du alle Modi gewinnst
+Neuer Erfolg „Zu Befehl“ und das Wissen „Doppelt exotisch“ gilt für beide exotischen Einheiten
