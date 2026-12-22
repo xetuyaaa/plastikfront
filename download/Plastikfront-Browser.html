@@ -1088,6 +1088,7 @@ body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body
 .stft{position:absolute;left:0;right:0;top:68%;display:grid;justify-items:center;gap:5px;text-align:center;color:#fff;padding:0 16px}.stft>*{animation:stin .5s cubic-bezier(.2,1.5,.4,1) both}.stft>:nth-child(2){animation-delay:.12s}.stft>:nth-child(3){animation-delay:.24s}.stft>:nth-child(4){animation-delay:.36s}.stft>:nth-child(5){animation-delay:.48s}@keyframes stin{from{opacity:0;transform:translateY(26px) scale(.7)}}
 .stft h2{margin:0;font-family:'Black Ops One',Impact,sans-serif;font-weight:400;font-size:clamp(30px,6.4vh,58px);line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.6))}.stft .ylt{color:#ffd24a}.stft .rdt{color:#ff4a3a}.stfn{font-size:18px}.stfs{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;padding:5px 18px;border-radius:999px;background:rgba(255,255,255,.1)}.stfs s{text-decoration:none;opacity:.65}.stfs i{font-style:normal;color:#ffd24a}.stfs b{color:#7dff7a;font-size:25px}.stft p{margin:0;font-weight:700}.stfb{display:flex;gap:10px;margin-top:4px}
 .ub .upc{font:inherit;color:inherit;margin:0}
+#quitb:not([hidden]){display:inline-flex;align-items:center;gap:7px;width:auto;padding:0 13px;font-weight:800;font-size:14px}
 </style>
 </head>
 <body>
@@ -1110,7 +1111,7 @@ body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body
     <button id="setbtn" class="ibtn" aria-label="Einstellungen" title="Einstellungen"><svg class="i " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button id="themebtn" class="ibtn" aria-label="Dunkles Design" title="Hell / Dunkel"></button>
     <button id="bell" class="ibtn" aria-label="Benachrichtigungen" title="Benachrichtigungen"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span id="bellc" hidden></span></button>
-    <button id="mute" class="ibtn" aria-label="Ton aus" title="Ton an/aus"></button><button id="quitb" class="ibtn" aria-label="Spiel beenden" title="Spiel beenden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button id="mute" class="ibtn" aria-label="Ton aus" title="Ton an/aus"></button><button id="quitb" class="ibtn" aria-label="Spiel beenden" title="Spiel beenden" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/></svg><span>Beenden</span></button>
   </div>
 </div></header>
 <canvas id="msbg" aria-hidden="true"></canvas><div id="crx" hidden></div><div id="achs"></div><div id="npanel" hidden></div><div id="etip" hidden></div><div id="tutr" hidden></div><div id="tutb" hidden></div><div id="title" hidden><div class="tbg"><canvas id="tsc" aria-hidden="true"></canvas><div class="trays"></div><div class="tfl" id="tfl"></div></div>
@@ -2664,7 +2665,7 @@ function toggleVF(){S.vf=!wantFS();save();winFS(S.vf||document.body.classList.co
 /* browsers only allow fullscreen after the first click or key */
 {const ev=['click','keydown'],go=e=>{if(e.type==='keydown'&&['Escape','F11','Tab','Shift','Control','Alt','Meta'].includes(e.key))return;ev.forEach(n=>document.removeEventListener(n,go,true));if(!window.Neutralino&&wantFS())winFS(true)};ev.forEach(n=>document.addEventListener(n,go,true))}
 addEventListener('keydown',e=>{if(e.key==='F11'){e.preventDefault();if(e.repeat)return;if(!window.Neutralino&&wantFS()&&!document.fullscreenElement){winFS(true);return}toggleVF();if($('mbox').querySelector('[data-set=vf]')&&!$('modal').hidden)settingsMenu()}});
-function quitAsk(){modal('<h2>Spiel beenden?</h2><p class="mut">Dein Fortschritt ist gespeichert.'+(B&&!B.over?' Der laufende Kampf geht verloren.':'')+'</p><div class="row"><button data-act="close">Weiterspielen</button><button class="primary" id="quitgo">Beenden</button></div>');$('quitgo').onclick=()=>{save();setTimeout(()=>Neutralino.app.exit(),150)}}
+function quitAsk(){modal('<h2>Spiel beenden?</h2><p class="mut">Dein Fortschritt ist gespeichert.'+(B&&!B.over&&!B.sandbox?B.gm?' Den laufenden Kampf kannst du ab der letzten geschafften Welle fortsetzen.':' Der laufende Kampf geht verloren.':'')+'</p><div class="row"><button data-act="close">Weiterspielen</button><button class="primary" id="quitgo">Beenden</button></div>');$('quitgo').onclick=()=>{save();setTimeout(()=>Neutralino.app.exit(),150)}}
 function setFS(on,quiet){const was=document.body.classList.contains('fs');document.body.classList.toggle('fs',on);$('b-fs').innerHTML=ic(on?'shrink':'expand')+`<span>${on?'Normale Karte':'Große Karte'}</span>`;
   if(!quiet){S.fs=on;save()}
   if(!wantFS())winFS(on);
@@ -4017,7 +4018,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.11.1',UPDATE_URL='';
+const APPVER='3.11.2',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -4141,7 +4142,7 @@ function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
   requestAnimationFrame(frame)}
 
 /* ---------- lobby screens ---------- */
-function show(v){view=v;if(v!=='play')document.body.classList.remove('onms');{const cr=$('crumb'),CT={play:'Spielen',prep:'Einsatz vorbereiten',story:'Feldzug',crates:'Kisten',army:'Armee',quests:'Quests & Erfolge',lb:'Bestenliste',know:'Truppen-Wissen',stats:'Statistik'};cr.hidden=v==='hub'||v==='battle';$('crumbt').textContent=CT[v]||''}$('npanel').hidden=true;for(const s of['hub','play','battle','prep','story','crates','army','quests','lb','know','stats'])$('v-'+s).hidden=s!==v;document.body.classList.toggle('onhub',v==='hub');
+function show(v){view=v;$('quitb').hidden=!window.Neutralino||v!=='hub';if(v!=='play')document.body.classList.remove('onms');{const cr=$('crumb'),CT={play:'Spielen',prep:'Einsatz vorbereiten',story:'Feldzug',crates:'Kisten',army:'Armee',quests:'Quests & Erfolge',lb:'Bestenliste',know:'Truppen-Wissen',stats:'Statistik'};cr.hidden=v==='hub'||v==='battle';$('crumbt').textContent=CT[v]||''}$('npanel').hidden=true;for(const s of['hub','play','battle','prep','story','crates','army','quests','lb','know','stats'])$('v-'+s).hidden=s!==v;document.body.classList.toggle('onhub',v==='hub');
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='prep'?'play':v)));movePill();
   const sec=$('v-'+v);sec.classList.remove('anim');void sec.offsetWidth;sec.classList.add('anim');clearTimeout(sec._t);sec._t=setTimeout(()=>sec.classList.remove('anim'),2200);
   if(v==='hub')renderHub();if(v==='play')renderPlay();if(v==='crates')renderCrates();if(v==='army')renderArmy();if(v==='quests')renderQuests();if(v==='story')renderStory();if(v==='prep')renderPrep();if(v==='lb')renderLB();if(v==='know'){renderKnow(1);knFit()}if(v==='stats')renderStats();decoHead(v);refreshNotif();scrollTo(0,0)}
@@ -4897,7 +4898,7 @@ function start(d){
   applyTheme();applyUI();applyPerf();applyCB();applySide();refreshTop();muteIcon();show('hub');requestAnimationFrame(frame);buildFx();showTitle();
   if(!window.Neutralino)initLB();
   if(window.Neutralino){let had=false;try{had=!!localStorage.getItem(KEY)}catch(e){}
-    $('quitb').hidden=false;$('quitb').onclick=()=>{sfx('click');quitAsk()};
+    $('quitb').hidden=view!=='hub';$('quitb').onclick=()=>{sfx('click');quitAsk()};
     try{Neutralino.init();winFS(wantFS());Neutralino.events.on('windowClose',()=>Neutralino.app.exit());setTimeout(()=>checkUpdate(false),1800);
       if(!had)Neutralino.storage.getData('save').then(t=>{const o=JSON.parse(t);if(o&&o.owned){S=load({S:o});save();refreshTop();muteIcon();show('hub');winFS(wantFS())}}).catch(()=>{})}catch(e){}}
 }

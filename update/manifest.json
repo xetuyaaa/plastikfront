@@ -1,11 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.11.1",
+  "version": "3.11.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Fehler behoben: Nach dem Gratis-Schützen zeigt der Knopf wieder den richtigen Preis statt dauerhaft 0",
-      "Der kostenlose Schütze ist jetzt deutlich mit „Gratis“ beschriftet"
+      "Das verwirrende X oben rechts ist weg",
+      "Auf der Startseite gibt es stattdessen einen beschrifteten Knopf „Beenden“, in den Menüs und im Kampf ist er ausgeblendet"
     ]
   }
 }
