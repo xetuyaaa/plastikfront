@@ -1096,6 +1096,9 @@ body.fs #sel .selst{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}body
 #backhub svg,.mst .msr svg{animation:bkn 1.9s ease-in-out infinite}@keyframes bkn{0%,60%,100%{transform:none}75%{transform:translateX(-5px)}88%{transform:translateX(1px)}}
 @media(max-width:760px){.mst{grid-template-columns:52px 1fr 52px}.mst .msr{width:48px;height:48px;padding:0;border-radius:15px}.mst .msr span{display:none}#backhub{min-height:40px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){#backhub svg,.mst .msr svg{animation:none}}
+.hodds{display:flex;gap:6px;justify-content:center;margin:0 0 12px}.hodds span{flex:1;padding:6px 4px;border-radius:10px;background:rgba(127,127,127,.14);font-size:13px;font-weight:700;text-align:center;border:1.5px solid transparent}.hodds b{display:block;font-size:17px}.hodds .o2{border-color:#9b4fd1}.hodds .o3{border-color:#f2b632}
+.hmul{color:#ffd75a;font-size:44px!important;text-shadow:0 3px 0 #6b4200,0 0 26px rgba(255,200,60,.6)}
+.hodds{align-self:stretch;width:100%}.hodds span{white-space:nowrap;min-width:0}
 </style>
 </head>
 <body>
@@ -4025,7 +4028,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.11.3',UPDATE_URL='';
+const APPVER='3.12.0',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -4527,13 +4530,13 @@ function pzPath(g,x,y,e){const S=PZS,T=PZT*.9;g.beginPath();g.moveTo(x,y);
 function pzPiece(k,i){const c=document.createElement('canvas');c.width=c.height=PZS+2*PZT;const g=c.getContext('2d'),r=i/PZC|0,col=i%PZC,e=pzE(i);
   g.save();pzPath(g,PZT,PZT,e);g.clip();g.drawImage(heroArt(k),-col*PZS+PZT,-r*PZS+PZT);g.restore();
   pzPath(g,PZT,PZT,e);g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(255,255,255,.5)';g.stroke();g.lineWidth=2.4;g.strokeStyle='rgba(0,0,0,.5)';g.stroke();return c}
-function pzBoard(el,k,mask,fresh){el.innerHTML='';el.style.setProperty('--hc',HERO[k].col);const bg=document.createElement('canvas');bg.width=800;bg.height=400;bg.className='pzbg';const g=bg.getContext('2d');
+function pzBoard(el,k,mask,fresh){const fr=fresh==null?[]:[].concat(fresh);el.innerHTML='';el.style.setProperty('--hc',HERO[k].col);const bg=document.createElement('canvas');bg.width=800;bg.height=400;bg.className='pzbg';const g=bg.getContext('2d');
   g.fillStyle='#15180e';g.fillRect(0,0,800,400);g.globalAlpha=.16;g.filter='grayscale(1)';g.drawImage(heroArt(k),0,0);g.filter='none';g.globalAlpha=1;
   g.setLineDash([14,10]);g.lineWidth=3;g.strokeStyle='rgba(255,255,255,.3)';for(let i=0;i<8;i++){pzPath(g,(i%PZC)*PZS,(i/PZC|0)*PZS,pzE(i));g.stroke()}el.appendChild(bg);
-  for(let i=0;i<8;i++)if(mask>>i&1){const p=pzPiece(k,i),r=i/PZC|0,c=i%PZC;p.className='pzp'+(i===fresh?' fresh':'');p.style.left=(c*PZS-PZT)/8+'%';p.style.top=(r*PZS-PZT)/4+'%';el.appendChild(p)}
+  for(let i=0;i<8;i++)if(mask>>i&1){const p=pzPiece(k,i),r=i/PZC|0,c=i%PZC;const fj=fr.indexOf(i);p.className='pzp'+(fj>=0?' fresh':'');if(fj>0)p.style.animationDelay=fj*.42+'s';p.dataset.i=i;p.style.left=(c*PZS-PZT)/8+'%';p.style.top=(r*PZS-PZT)/4+'%';el.appendChild(p)}
   el.classList.toggle('done',mask===255&&fresh==null)}
 function renderHCrate(){const el=$('hcrate');if(!el)return;const all=HKEYS.every(hOwned);
-  el.innerHTML=`<div class="hcl"><div class="cbox">${crateSVG('hero')}</div><h2>Heldenkiste</h2><p class="mut">Enthält einen Heldensplitter. Aus 8 Splittern setzt sich ein Held zusammen – doppelte Splitter gibt es nicht.</p><button class="primary" data-hc ${S.coins<HCRATE||all?'disabled':''}>${all?'Alle Helden gesammelt':`<span class="dia"></span> ${HCRATE} · Öffnen`}</button></div>
+  el.innerHTML=`<div class="hcl"><div class="cbox">${crateSVG('hero')}</div><h2>Heldenkiste</h2><p class="mut">Enthält 1 bis 3 Heldensplitter. Aus 8 Splittern setzt sich ein Held zusammen – doppelte Splitter gibt es nicht.</p><div class="hodds">${HODD.map((c,i)=>`<span class="o${i+1}"><b>${i+1}×</b>${c} %</span>`).join('')}</div><button class="primary" data-hc ${S.coins<HCRATE||all?'disabled':''}>${all?'Alle Helden gesammelt':`<span class="dia"></span> ${HCRATE} · Öffnen`}</button></div>
    <div class="hpz">${HKEYS.map(k=>`<div class="hpzc${hOwned(k)?' own':''}" style="--hc:${HERO[k].col}"><div class="pzb" data-pz="${k}"></div><div class="hpzt"><b>${U[k].n}</b><span>${hOwned(k)?'Freigeschaltet':hCnt(k)+' / 8'}</span></div></div>`).join('')}</div>`;
   el.querySelectorAll('[data-pz]').forEach(b=>pzBoard(b,b.dataset.pz,S.hs[b.dataset.pz]||0))}
 $('hcrate').addEventListener('click',e=>{if(e.target.closest('[data-hc]'))openHeroCrate()});
@@ -4549,19 +4552,29 @@ function loginCheck(){const L=S.login,k=dkey();if(L.last===k||!$('modal').hidden
       S.coins+=500;toast('Alle Helden komplett: 500 Diamanten statt Splitter')}else S.coins+=v;
     save();refreshTop();bump();const b=document.querySelector('.lday.now');if(b){b.classList.add('claimed');const q=document.createElement('div');q.className='pts';b.appendChild(q);burst(q,24,['#f2b632','#5ff0ff','#ffffff'],90)}sfx('reveal','epic');
     $('lclaim').disabled=true;$('lclaim').textContent='Abgeholt!';setTimeout(()=>{closeModal();if(view==='hub')renderHub()},1100)}}
-function openHeroCrate(){const miss=[];for(const k of HKEYS)for(let i=0;i<8;i++)if(!(((S.hs[k]||0)>>i)&1))miss.push([k,i]);if(!miss.length||S.coins<HCRATE)return;
-  S.coins-=HCRATE;S.stats.crates++;const[k,i]=miss[Math.random()*miss.length|0];S.hs[k]=(S.hs[k]||0)|(1<<i);const done=S.hs[k]===255;if(done&&!(S.hero&&hOwned(S.hero)))S.hero=k;save();refreshTop();renderCrates();
-  const col=HERO[k].col;crateShow({crate:'hero',tier:3,cols:['#c9ced4','#bb8ae6',col,'#f2b632','#f2b632'],col,pcols:[col,'#ffd75a','#ffffff'],fig:pzPiece(k,i),html:'',after:()=>{setTimeout(()=>{if(CRX){CRX.end();heroShard(k,i,done)}},RM||S.perf?60:950)}})}
-function heroShard(k,i,done){const n=hCnt(k),more=S.coins>=HCRATE&&HKEYS.some(x=>!hOwned(x));
-  modal(`<div class="hshard" style="--hc:${HERO[k].col}"><span class="chip" style="--rc:#f2b632">Heldensplitter</span><h2>${U[k].n}</h2><div class="pzb big" id="pzbig"></div><p id="pztxt">${done?'Alle 8 Splitter gefunden!':`${n} von 8 Splittern`}</p><div class="pzbar"><i style="width:${n/8*100}%"></i></div></div>
-   <div class="row"><button data-act="close">Super</button>${more?`<button class="primary" data-act="hagain">Noch eine · ${HCRATE}</button>`:''}</div>`);
-  const el=$('pzbig');pzBoard(el,k,S.hs[k],i);const p=el.querySelector('.fresh'),r=i/PZC|0,c=i%PZC;
-  if(p){p.style.setProperty('--fx',((50-(c*PZS+PZS/2)/8)/35*100).toFixed(1)+'%');p.style.setProperty('--fy',((50-(r*PZS+PZS/2)/4)/70*100-40).toFixed(1)+'%')}
-  setTimeout(()=>{if(!$('pzbig'))return;sfx('snap');const q=document.createElement('div');q.className='pts';q.style.left=(c*PZS+PZS/2)/8+'%';q.style.top=(r*PZS+PZS/2)/4+'%';el.appendChild(q);burst(q,18,[HERO[k].col,'#ffd75a','#ffffff'],80)},RM?0:780);
-  if(done)setTimeout(()=>{if(!$('pzbig'))return;el.classList.add('done');sfx('reveal','legend');const q=document.createElement('div');q.className='pts';el.appendChild(q);burst(q,50,FWC,220);setTimeout(()=>{if($('pzbig'))heroUnlocked(k)},1500)},RM?100:1200)}
+const HODD=[55,30,15];let HRQ=[];
+function hRoll(){let x=Math.random()*100;for(let i=0;i<3;i++)if((x-=HODD[i])<0)return i+1;return 1}
+/* gives n shards: the first one is random, the others go to the same hero first, then to the next one */
+function hGive(n){const out=[];while(n>0){const miss=[];for(const k of HKEYS)for(let i=0;i<8;i++)if(!(((S.hs[k]||0)>>i)&1))miss.push([k,i]);if(!miss.length)break;
+  const k=miss[Math.random()*miss.length|0][0],own=miss.filter(m=>m[0]===k).map(m=>m[1]),l=[];while(n>0&&own.length){l.push(own.splice(Math.random()*own.length|0,1)[0]);n--}
+  for(const i of l)S.hs[k]=(S.hs[k]||0)|(1<<i);const done=S.hs[k]===255;if(done&&!(S.hero&&hOwned(S.hero)))S.hero=k;out.push([k,l,done])}return out}
+function hFan(gr){const L=gr.flatMap(([k,l])=>l.map(i=>[k,i])),n=L.length;if(n<2)return pzPiece(...L[0]);const z=PZS+2*PZT,c=document.createElement('canvas');c.width=c.height=z*1.5;const g=c.getContext('2d');
+  L.forEach(([k,i],j)=>{const o=j-(n-1)/2;g.save();g.translate(z*.75+o*z*.36,z*.75+Math.abs(o)*z*.1);g.rotate(o*.24);g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=14;g.drawImage(pzPiece(k,i),-z/2,-z/2);g.restore()});return c}
+function openHeroCrate(){if(HKEYS.every(hOwned)||S.coins<HCRATE)return;
+  S.coins-=HCRATE;S.stats.crates++;const gr=hGive(hRoll()),k=gr[0][0],n=gr.reduce((a,x)=>a+x[1].length,0);save();refreshTop();renderCrates();
+  const col=HERO[k].col;crateShow({crate:'hero',tier:3,cols:['#c9ced4','#bb8ae6',col,'#f2b632','#f2b632'],col,pcols:[col,'#ffd75a','#ffffff'],fig:hFan(gr),html:n>1?`<h2 class="hmul">${n}× Splitter!</h2>`:'',after:()=>{setTimeout(()=>{if(CRX){CRX.end();HRQ=gr.slice(1);heroShard(...gr[0])}},(RM||S.perf?60:950)+(n>1?650:0))}})}
+const hNext=()=>{const g=HRQ.shift();if(g)heroShard(...g)};
+function heroShard(k,is,done){is=[].concat(is);const n=hCnt(k),m=is.length,wait=RM?0:(m-1)*420,more=!HRQ.length&&S.coins>=HCRATE&&HKEYS.some(x=>!hOwned(x));
+  modal(`<div class="hshard" style="--hc:${HERO[k].col}"><span class="chip" style="--rc:#f2b632">${m>1?`${m} Heldensplitter auf einmal!`:'Heldensplitter'}</span><h2>${U[k].n}</h2><div class="pzb big" id="pzbig"></div><p id="pztxt">${done?'Alle 8 Splitter gefunden!':`${n} von 8 Splittern`}</p><div class="pzbar"><i style="width:${n/8*100}%"></i></div></div>
+   <div class="row">${HRQ.length?`<button class="primary" data-act="hnext">Weiterer Splitter</button>`:`<button data-act="close">Super</button>${more?`<button class="primary" data-act="hagain">Noch eine · ${HCRATE}</button>`:''}`}</div>`);
+  const el=$('pzbig');pzBoard(el,k,S.hs[k],is);
+  is.forEach((i,j)=>{const p=el.querySelector(`.pzp[data-i="${i}"]`),r=i/PZC|0,c=i%PZC;
+    if(p){p.style.setProperty('--fx',((50-(c*PZS+PZS/2)/8)/35*100).toFixed(1)+'%');p.style.setProperty('--fy',((50-(r*PZS+PZS/2)/4)/70*100-40).toFixed(1)+'%')}
+    setTimeout(()=>{if($('pzbig')!==el)return;sfx('snap');const q=document.createElement('div');q.className='pts';q.style.left=(c*PZS+PZS/2)/8+'%';q.style.top=(r*PZS+PZS/2)/4+'%';el.appendChild(q);burst(q,18,[HERO[k].col,'#ffd75a','#ffffff'],80)},RM?0:780+j*420)});
+  if(done)setTimeout(()=>{if($('pzbig')!==el)return;el.classList.add('done');sfx('reveal','legend');const q=document.createElement('div');q.className='pts';el.appendChild(q);burst(q,50,FWC,220);setTimeout(()=>{if($('pzbig')===el&&!$('modal').hidden)heroUnlocked(k)},1500)},(RM?100:1200)+wait)}
 function heroUnlocked(k){const H=HERO[k];
   modal(`<div class="rv" data-r="legend" style="--rc:${H.col}"><div class="rvst">${Array.from({length:8},(_,j)=>`<i style="left:${8+((j*37)%84)}%;top:${6+((j*53)%80)}%;animation-delay:${(j*.27).toFixed(2)}s;--c:${FWC[j%FWC.length]}"></i>`).join('')}</div><canvas data-p="${k}" data-lv="1" width="240" height="240"></canvas><div><span class="chip" style="--rc:#f2b632">Neuer Held</span></div><h2 style="margin-top:8px">${U[k].n}</h2><p><b>${H.t}</b></p><p class="mut" style="font-size:14px">${U[k].desc}</p></div>
-   <div class="row"><button data-act="close">Super</button><button data-act="hlvl" data-k="${k}">Level & Fähigkeiten</button>${S.hero===k?'':`<button class="primary" data-act="hpick" data-k="${k}">Als Held wählen</button>`}</div>`);portraits($('mbox'))}
+   <div class="row">${HRQ.length?'<button class="gold" data-act="hnext">Weiterer Splitter</button>':'<button data-act="close">Super</button>'}<button data-act="hlvl" data-k="${k}">Level & Fähigkeiten</button>${S.hero===k?'':`<button class="primary" data-act="hpick" data-k="${k}">Als Held wählen</button>`}</div>`);portraits($('mbox'))}
 function renderHeroes(){const el=$('heroes');if(!el)return;
   el.innerHTML=`<div class="lh"><h3 style="margin:0">Helden</h3><span class="mut" style="font-size:14px">Ein Held pro Kampf. Er sammelt nach jeder Welle Erfahrung, steigt bis Level 20 auf und schaltet zwei Fähigkeiten frei. Splitter gibt es in der Heldenkiste.</span></div>
    <div class="hgrid">${HKEYS.map(k=>{const own=hOwned(k),on=own&&S.hero===k,H=HERO[k],u=U[k];return`<div class="hcard${own?'':' lock'}${on?' on':''}" style="--hc:${H.col}">${own?`<canvas data-p="${k}" data-lv="${on?14:1}" width="150" height="150"></canvas>`:`<div class="pzb" data-pz="${k}"></div>`}
@@ -4722,7 +4735,7 @@ function notifItems(){const o=[],k=dkey();if(S.login&&S.login.last!==k)o.push(['
   const qr=QUESTS.filter(q=>{const i=qinfo(q);return i.prog>=i.need}).length;if(qr)o.push(['quests',`${qr} Quest${qr>1?'s':''} fertig`,'Diamanten abholen','#9b4fd1']);
   {const q=ORDER.filter(shReady);if(q.length)o.push(['army','Stern bereit',q.length>1?`${q.length} Truppen kannst du aufwerten`:`${U[q[0]].n} kannst du aufwerten`,'#f2b632'])}
   if(knAny())o.push(['know','Wissen lernbar',`Du hast ${S.badges} ${S.badges===1?'Wissenspunkt':'Wissenspunkte'}`,'#f2b632']);
-  if(HKEYS.some(x=>!hOwned(x))&&S.coins>=HCRATE)o.push(['crates','Heldenkiste bezahlbar',`${HCRATE} Diamanten für einen Heldensplitter`,'#9b4fd1']);else if(S.coins>=CRATES[0].cost)o.push(['crates','Kiste bezahlbar','Neue Soldaten oder Sternsplitter','#2f7fd6']);
+  if(HKEYS.some(x=>!hOwned(x))&&S.coins>=HCRATE)o.push(['crates','Heldenkiste bezahlbar',`${HCRATE} Diamanten für 1 bis 3 Heldensplitter`,'#9b4fd1']);else if(S.coins>=CRATES[0].cost)o.push(['crates','Kiste bezahlbar','Neue Soldaten oder Sternsplitter','#2f7fd6']);
   if(!dState().won)o.push(['daily','Tagesaufgabe offen','+150 Diamanten beim ersten Sieg heute','#5fae3a']);
   if(eState().tiers.length<EVT.length)o.push(['event','Wochen-Boss wartet',`${EVT.length-eState().tiers.length} Belohnungen diese Woche offen`,'#d6402c']);
   if(S.run)o.push(['story','Feldzug läuft',`Etappe ${Math.min(S.run.step+1,STEPS)} von ${STEPS}`,'#d6402c']);return o}
@@ -4794,7 +4807,7 @@ function closeModal(){const m=$('modal');document.body.classList.remove('modal-o
 $('modal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(!a)return;
   if(a==='close'){closeModal();return}
   if(a==='again'){openCrate(+b.dataset.c);return}
-  if(a==='hagain'){openHeroCrate();return}
+  if(a==='hagain'){openHeroCrate();return}if(a==='hnext'){hNext();return}
   if(a==='hlvl'){heroInfo(b.dataset.k);return}
   if(a==='hpick'){S.hero=b.dataset.k;save();closeModal();if(view==='army')renderArmy();toast(`${U[S.hero].n} ist jetzt dein Held`);return}
   closeModal();

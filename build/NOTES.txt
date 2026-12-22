@@ -1,2 +1,3 @@
-Der Zurück-Knopf ist jetzt groß, goldgelb und mit „Zurück“ beschriftet
-In der Kartenauswahl sieht er genauso aus wie in den anderen Menüs
+Heldenkisten enthalten jetzt 1 bis 3 Splitter: 55 % für einen, 30 % für zwei, 15 % für drei
+Mehrere Splitter gehen zuerst an denselben Helden, so wird er schneller fertig
+Die Chancen stehen direkt bei der Heldenkiste
