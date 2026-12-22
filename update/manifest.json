@@ -1,14 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neues Sterne-System mit Sternsplittern: bis zu 14 Sterne pro Truppe",
-      "Sterne 1 bis 7 sind gelb, ab dem 8. werden sie rot, bei 14 leuchten alle in Regenbogenfarben",
-      "Regenbogen-Kraft bei 14 Sternen: 15 % schneller, 10 % mehr Reichweite, 10 % günstiger und ein Leuchten im Kampf",
-      "Sternsplitter gibt es für eingesetzte Truppen im Kampf und für doppelte Truppen aus Kisten",
-      "Seltene Allzweck-Splitter passen für jede Truppe, deine bisherigen Sterne bleiben erhalten"
+      "Neue Vollbild-Animation beim Aufwerten: Splitter sammeln sich, ein Stern entsteht und schlägt in seinen Platz ein",
+      "Eigene Szenen für den ersten roten Stern und für Regenbogen mit sieben kreisenden Sternen",
+      "Kein Hänger mehr beim Antippen einer Karte in der Kartenauswahl",
+      "Vorschaubilder der Karten entstehen achtmal schneller"
     ]
   }
 }
