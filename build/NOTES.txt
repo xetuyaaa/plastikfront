@@ -1,4 +1,2 @@
-Jeeps, Transporter, Störsender und Schildwagen haben Scheinwerfer, Tarnflecken, Kanister, Antennen und Auspuffwolken
-Hubschrauber tragen Raketen und Blinklicht
-Planeten und Mond neu gezeichnet
-Seit 3.7.0 neu: Gesichter und Plastikglanz für alle Figuren, eigene Farben und Bewegung auf den Karten, neue Gegenstände und Explosionen
+Fehler behoben: Nach dem Gratis-Schützen zeigt der Knopf wieder den richtigen Preis statt dauerhaft 0
+Der kostenlose Schütze ist jetzt deutlich mit „Gratis“ beschriftet
