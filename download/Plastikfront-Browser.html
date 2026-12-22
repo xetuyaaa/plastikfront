@@ -1253,36 +1253,36 @@ const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" ${FILL.includes(n)?'
 const W=960,H=600,MAXW=8,KEY='plastikfront-v1';
 const RAR={common:{n:'Gewöhnlich',c:'#7d848e'},rare:{n:'Selten',c:'#2f7fd6'},epic:{n:'Episch',c:'#9b4fd1'},legend:{n:'Legendär',c:'#e8930c'},exotic:{n:'Exotisch',c:'#0fb8cc'}};
 const U={
-  rifle:{n:'Schütze',r:'common',cost:100,range:125,rate:1.1,dmg:7,air:1,desc:'Zuverlässiger Allrounder mit Gewehr.'},
-  gren:{n:'Grenadier',r:'common',cost:160,range:115,rate:0.9,dmg:11,splash:38,desc:'Wirft Handgranaten auf Gruppen. Trifft keine Flieger.'},
-  mg:{n:'MG-Schütze',r:'common',cost:240,range:120,rate:7,dmg:2.8,air:1,desc:'Dauerfeuer gegen ganze Gruppen.'},
-  sniper:{n:'Scharfschütze',r:'rare',cost:320,range:260,rate:.45,dmg:25,pierce:1,air:1,desc:'Riesige Reichweite, ignoriert Panzerung.'},
-  mortar:{n:'Mörser',r:'rare',cost:380,range:230,rate:0.4,dmg:34,splash:60,desc:'Granaten mit Flächenschaden.'},
-  radio:{n:'Funker',r:'rare',cost:250,range:0,rate:0,dmg:0,inc:[0,80,140,220,320],desc:'Greift nicht an, bringt aber nach jeder Welle extra Geld.'},
-  glue:{n:'Kleber-Schütze',r:'rare',cost:200,range:120,rate:1.5,dmg:3,slow:.4,desc:'Verklebt eine kleine Gruppe und macht sie 40 % langsamer (Bosse 20 %).'},
-  marble:{n:'Murmelwerfer',r:'rare',cost:340,range:135,rate:.5,dmg:17,desc:'Schickt Glasmurmeln den Gegnern entgegen. Jede rollt die Straße entlang und trifft bis zu 6 Gegner. Trifft keine Flieger.'},
-  flame:{n:'Flammenwerfer',r:'epic',cost:420,range:105,rate:12,dmg:2.1,burn:10,pierce:1,desc:'Setzt Gegner in Brand.'},
-  bazooka:{n:'Bazooka',r:'epic',cost:480,range:165,rate:.55,dmg:28,splash:25,veh:2,air:1,desc:'Doppelter Schaden gegen Fahrzeuge, trifft auch Flieger.'},
-  flak:{n:'Flak-Schütze',r:'epic',cost:320,range:210,rate:3,dmg:15,air:1,airOnly:1,splash:35,desc:'Holt Hubschrauber vom Himmel. Trifft nur Flieger.'},
-  mines:{n:'Pionier',r:'epic',cost:450,range:110,rate:.45,dmg:60,splash:40,veh:1.5,desc:'Legt Minen auf die Straße, die unter Gegnern explodieren.'},
-  drone:{n:'Drohnenpilot',r:'epic',cost:460,range:195,rate:2.8,dmg:11,air:1,desc:'Steuert eine Spielzeugdrohne, die selbst zu den Gegnern fliegt und sie verfolgt.'},
-  cmdr:{n:'Kommandant',r:'legend',cost:350,range:150,rate:0,dmg:0,desc:'Soldaten in der Nähe feuern 35 % schneller, mit Upgrades bis 65 %.'},
-  tank:{n:'Spielzeugpanzer',r:'legend',cost:900,range:200,rate:0.75,dmg:150,splash:50,veh:1.5,desc:'Schweres Geschütz mit großem Radius.'},
-  bomber:{n:'Bomberpilot',r:'legend',cost:1200,range:280,rate:0.22,dmg:130,splash:48,desc:'Fordert alle paar Sekunden einen Bombenteppich an.'},
-  tesla:{n:'Blitz-Titan',r:'exotic',cost:1400,range:160,rate:.85,dmg:46,chain:5,air:1,pierce:1,desc:'Aufzieh-Roboter mit Tesla-Kanone: Kettenblitze springen auf bis zu 5 Gegner. Fähigkeit „Überladung“ (Taste Q): Stampfer, der alle Gegner in der Nähe lähmt.'},
-  marsch:{n:'Feldmarschall',r:'exotic',cost:1300,range:0,rate:.4,dmg:10,air:1,desc:'Schießt nicht selbst, sondern ruft bis zu 3 Soldaten aus deiner Basis. Fällt einer, kommt der nächste. Sie laufen den Gegnern auf der Straße entgegen, schießen und stellen sich ihnen in den Weg. Später kommen auch Panzer oder Jeeps mit MG.'}
+  rifle:{n:'Schütze',r:'common',cost:130,range:125,rate:1.1,dmg:7,air:1,desc:'Zuverlässiger Allrounder mit Gewehr.'},
+  gren:{n:'Grenadier',r:'common',cost:210,range:115,rate:0.9,dmg:11,splash:38,desc:'Wirft Handgranaten auf Gruppen. Trifft keine Flieger.'},
+  mg:{n:'MG-Schütze',r:'common',cost:320,range:120,rate:7,dmg:2.8,air:1,desc:'Dauerfeuer gegen ganze Gruppen.'},
+  sniper:{n:'Scharfschütze',r:'rare',cost:430,range:260,rate:.45,dmg:25,pierce:1,air:1,desc:'Riesige Reichweite, ignoriert Panzerung.'},
+  mortar:{n:'Mörser',r:'rare',cost:510,range:230,rate:0.4,dmg:34,splash:60,desc:'Granaten mit Flächenschaden.'},
+  radio:{n:'Funker',r:'rare',cost:340,range:0,rate:0,dmg:0,inc:[0,80,140,220,320],desc:'Greift nicht an, bringt aber nach jeder Welle extra Geld.'},
+  glue:{n:'Kleber-Schütze',r:'rare',cost:270,range:120,rate:1.5,dmg:3,slow:.4,desc:'Verklebt eine kleine Gruppe und macht sie 40 % langsamer (Bosse 20 %).'},
+  marble:{n:'Murmelwerfer',r:'rare',cost:460,range:135,rate:.5,dmg:17,desc:'Schickt Glasmurmeln den Gegnern entgegen. Jede rollt die Straße entlang und trifft bis zu 6 Gegner. Trifft keine Flieger.'},
+  flame:{n:'Flammenwerfer',r:'epic',cost:570,range:105,rate:12,dmg:2.1,burn:10,pierce:1,desc:'Setzt Gegner in Brand.'},
+  bazooka:{n:'Bazooka',r:'epic',cost:650,range:165,rate:.55,dmg:28,splash:25,veh:2,air:1,desc:'Doppelter Schaden gegen Fahrzeuge, trifft auch Flieger.'},
+  flak:{n:'Flak-Schütze',r:'epic',cost:430,range:210,rate:3,dmg:15,air:1,airOnly:1,splash:35,desc:'Holt Hubschrauber vom Himmel. Trifft nur Flieger.'},
+  mines:{n:'Pionier',r:'epic',cost:610,range:110,rate:.45,dmg:60,splash:40,veh:1.5,desc:'Legt Minen auf die Straße, die unter Gegnern explodieren.'},
+  drone:{n:'Drohnenpilot',r:'epic',cost:620,range:195,rate:2.8,dmg:11,air:1,desc:'Steuert eine Spielzeugdrohne, die selbst zu den Gegnern fliegt und sie verfolgt.'},
+  cmdr:{n:'Kommandant',r:'legend',cost:480,range:150,rate:0,dmg:0,desc:'Soldaten in der Nähe feuern 35 % schneller, mit Upgrades bis 65 %.'},
+  tank:{n:'Spielzeugpanzer',r:'legend',cost:1250,range:200,rate:0.75,dmg:150,splash:50,veh:1.5,desc:'Schweres Geschütz mit großem Radius.'},
+  bomber:{n:'Bomberpilot',r:'legend',cost:1650,range:280,rate:0.22,dmg:130,splash:48,desc:'Fordert alle paar Sekunden einen Bombenteppich an.'},
+  tesla:{n:'Blitz-Titan',r:'exotic',cost:1950,range:160,rate:.85,dmg:46,chain:5,air:1,pierce:1,desc:'Aufzieh-Roboter mit Tesla-Kanone: Kettenblitze springen auf bis zu 5 Gegner. Fähigkeit „Überladung“ (Taste Q): Stampfer, der alle Gegner in der Nähe lähmt.'},
+  marsch:{n:'Feldmarschall',r:'exotic',cost:1850,range:0,rate:.4,dmg:10,air:1,desc:'Schießt nicht selbst, sondern ruft bis zu 3 Soldaten aus deiner Basis. Fällt einer, kommt der nächste. Sie laufen den Gegnern auf der Straße entgegen, schießen und stellen sich ihnen in den Weg. Später kommen auch Panzer oder Jeeps mit MG.'}
 };
 const ORDER=Object.keys(U),LMAX=6;
 /* ---------- heroes ---------- */
 RAR.hero={n:'Held',c:'#f2b632'};
 const HKEYS=['h_stahl','h_zange','h_funkel','h_pflaster','h_kette','h_pfote'];
 Object.assign(U,{
-  h_stahl:{n:'Feldwebel Stahl',r:'hero',cost:520,range:155,rate:1.7,dmg:13,air:1,desc:'Erfahrener Schütze mit rotem Barett. Trifft präzise, landet kritische Treffer und spornt Truppen in seiner Nähe an.'},
-  h_zange:{n:'Ingenieurin Zange',r:'hero',cost:480,range:145,rate:3.4,dmg:9,air:1,desc:'Tüftlerin mit Nietpistole. Baut Geschütztürme, verdient Ersatzteil-Geld und verbessert Truppen in ihrer Nähe.'},
-  h_funkel:{n:'Feuerwerkerin Funkel',r:'hero',cost:620,range:165,rate:.75,dmg:14,splash:36,air:1,desc:'Schießt bunte Feuerwerksraketen mit Flächenschaden. Ihr großes Feuerwerk lähmt jeden Gegner auf der Karte.'},
-  h_kette:{n:'Hauptmann Kette',r:'hero',cost:650,range:160,rate:.6,dmg:30,splash:32,veh:1.5,desc:'Der einzige bewegliche Held: Mit seinem Spielzeugpanzer fährt er dorthin, wo du ihn brauchst (Taste M). Schwere Granaten mit Flächenschaden.'},
-  h_pfote:{n:'Hundeführerin Pfote',r:'hero',cost:540,range:150,rate:1.3,dmg:10,air:1,desc:'Kommt nie allein: Ihr Spielzeughund Bello rennt selbst zu den Gegnern und beißt zu. Später wird daraus ein ganzes Rudel.'},
-  h_pflaster:{n:'Sanitäterin Pflaster',r:'hero',cost:500,range:145,rate:1.7,dmg:11,slow:.25,air:1,desc:'Feldärztin mit Betäubungspfeilen: Ihre Treffer verlangsamen Gegner. Sie gibt der Basis Leben zurück und macht Truppen schneller.'},
+  h_stahl:{n:'Feldwebel Stahl',r:'hero',cost:680,range:155,rate:1.7,dmg:13,air:1,desc:'Erfahrener Schütze mit rotem Barett. Trifft präzise, landet kritische Treffer und spornt Truppen in seiner Nähe an.'},
+  h_zange:{n:'Ingenieurin Zange',r:'hero',cost:630,range:145,rate:3.4,dmg:9,air:1,desc:'Tüftlerin mit Nietpistole. Baut Geschütztürme, verdient Ersatzteil-Geld und verbessert Truppen in ihrer Nähe.'},
+  h_funkel:{n:'Feuerwerkerin Funkel',r:'hero',cost:800,range:165,rate:.75,dmg:14,splash:36,air:1,desc:'Schießt bunte Feuerwerksraketen mit Flächenschaden. Ihr großes Feuerwerk lähmt jeden Gegner auf der Karte.'},
+  h_kette:{n:'Hauptmann Kette',r:'hero',cost:850,range:160,rate:.6,dmg:30,splash:32,veh:1.5,desc:'Der einzige bewegliche Held: Mit seinem Spielzeugpanzer fährt er dorthin, wo du ihn brauchst (Taste M). Schwere Granaten mit Flächenschaden.'},
+  h_pfote:{n:'Hundeführerin Pfote',r:'hero',cost:700,range:150,rate:1.3,dmg:10,air:1,desc:'Kommt nie allein: Ihr Spielzeughund Bello rennt selbst zu den Gegnern und beißt zu. Später wird daraus ein ganzes Rudel.'},
+  h_pflaster:{n:'Sanitäterin Pflaster',r:'hero',cost:650,range:145,rate:1.7,dmg:11,slow:.25,air:1,desc:'Feldärztin mit Betäubungspfeilen: Ihre Treffer verlangsamen Gegner. Sie gibt der Basis Leben zurück und macht Truppen schneller.'},
   sentry:{n:'Geschützturm',r:'hero',cost:0,range:145,rate:4.5,dmg:5,air:1,desc:''}});
 const HERO={
  h_stahl:{t:'Präzision · Anführer',col:'#3f78c4',pal:'blue',ab:[['burst','Sperrfeuer',40,'8 s lang feuert Stahl dreimal so schnell und durchschlägt Panzerung.'],['arty','Artillerieschlag',70,'Granaten schlagen bei den 6 stärksten Gegnern ein.']],L:[
@@ -2774,7 +2774,7 @@ function stat(t){const u=U[t.k],f=t.fx||NOFX,st=S.owned[t.k]||1,RB=st>=14&&!HERO
   return{dmg:bd*m,range:u.range*(t.wet?1.15:1)*(f.g||1)*(f.ag||1)*(t.rbuf||1)*(RB?1.1:1)*(hasP('range')?1.1:1)*(B&&B.story&&B.mods.includes('night')?.85:1),rate:br*(f.r||1)*(t.buff||1)*(t.burst>0?3:1)*(t.jam?(kn('b8')?.65:.5):1)*(RB?1.15:1)*(hasP('rate')?1.1:1)*(B&&B.rally>0?1.6:1),
     splash:(u.splash||0)*(f.s||1),veh:(u.veh||1)*(f.ve||1),pierce:u.pierce||f.p||t.burst>0,air:!!(u.air||f.a||t.aa||hasP('tracer')),slow:Math.max(u.slow||0,f.sl||0),slT:f.slT||1.6,chain:(u.chain||0)+(f.ch||0),burn:(u.burn||0)*m*(f.bm||1),
     bn:f.bn||0,st:Math.max(f.st||0,t.burst>0&&t.k==='h_kette'?.5:0),mk:f.mk||0,kb:f.kb||0,cl:f.cl||0,m:f.m||0,ln:f.ln||0,bo:f.bo||0,cr:f.cr,gd:f.gd||0,fw:32*(f.s||1),aura:1.35+(f.au||0)+(RB?.1:0),src:t}}
-const TC=[.35,.55,1.1,2.6,7],TA=[0,0,50,400,1800],NOFX={};
+const TC=[.4,.65,1.3,3.4,13],TA=[0,0,80,700,4300],NOFX={};
 const MULK=new Set(['ms','dsp','d','r','g','s','ve','bm','ag','acd','aR','aS','aD']),ADDK=new Set(['mp','mb','dsl','m','ch','cl','bo','inc','au','ad','mx','kb','ln','bn','gb','mgun','rgA','dA','slA']),MAXK=new Set(['sl','st','mk','ra','slT','gd']);
 const tierCost=(k,i)=>Math.round((U[k].cost*TC[i]+TA[i])*(hasP('upcheap')?.8:1)*(i<2?kn('t10')?.9:1:i<4?kn('t13')?.95:1:1)/5)*5;
 const upOf=t=>t.up||(t.up=[0,0,0]);
@@ -2831,10 +2831,10 @@ function buyUp(t,p){if(!B||!t||!canUp(t,p))return;const c=pCost(t,p);if(B.cash<c
 
 function startBattle(lv,em,stg,sb,dl,ev){if(ev)dl=null;
   const story=stg!=null,endless=!story&&em!=null,m=ev?MAPS[ev.map]:dl?MAPS[dl.map]:story?MAPS[stg.map]:endless?MAPS[em]:mapOf(lv);if(dl)lv=3;if(ev)lv=4;if(endless)lv=1;const rl=lv;if(!dl&&!ev&&!endless&&!story&&!sb)lv=slvOf(lv);if(story)lv=1+S.run.step*.56+(stg.type==='elite'?.7:0);
-  B={lv,rl,endless,story,node:stg,mods:story?(stg.mods||[]):[],maxW:ev?6:dl?(dl.waves||DMAXW):endless?Infinity:story?(stg.boss||stg.type==='elite'?6:5):MAXW,emap:em,best:endless?(S.best[em]||0):0,rec:false,map:m,lives:story?S.run.lives:20,cash:story?Math.max(200,450+40*S.run.step+(S.run.perks.includes('cash')?150:0)+(S.run.bonus||0)-(S.run.curse||0)):endless?450:Math.min(1350,450+90*(lv-1)),wave:0,waveOn:false,towers:[],enemies:[],proj:[],fx:[],queue:[],spawnT:0,time:0,speed:1,auto:false,autoT:0,
+  B={lv,rl,endless,story,node:stg,mods:story?(stg.mods||[]):[],maxW:ev?6:dl?(dl.waves||DMAXW):endless?Infinity:story?(stg.boss||stg.type==='elite'?6:5):MAXW,emap:em,best:endless?(S.best[em]||0):0,rec:false,map:m,lives:story?S.run.lives:20,cash:story?Math.max(200,580+50*S.run.step+(S.run.perks.includes('cash')?150:0)+(S.run.bonus||0)-(S.run.curse||0)):endless?580:Math.min(1350,450+90*(lv-1)),wave:0,waveOn:false,towers:[],enemies:[],proj:[],fx:[],queue:[],spawnT:0,time:0,speed:1,auto:false,autoT:0,
      place:null,sel:null,over:false,pending:[],mines:[],planes:[],decals:[],banner:null,red:0,hurt:false,earned:0,kills:0,shake:0,hx:-99,hy:-99,quitArm:0,later:[],rally:0,gb:0,dmgK:{},killK:{}};
-  if(dl){B.daily=dl;B.dm={};for(const x of dl.rules)Object.assign(B.dm,DRULES[x]);B.cash=Math.round((dl.cash||650)*(B.dm.cash||1)/10)*10;if(dl.lives)B.lives=dl.lives}
-  if(ev){B.ev=ev;B.cash=1100;B.gdmg=0}
+  if(dl){B.daily=dl;B.dm={};for(const x of dl.rules)Object.assign(B.dm,DRULES[x]);B.cash=Math.round((dl.cash||(dl.custom?650:1400))*(B.dm.cash||1)/10)*10;if(dl.lives)B.lives=dl.lives}
+  if(ev){B.ev=ev;B.cash=1450;B.gdmg=0}
   B.diff=!story&&!endless&&!sb&&!dl&&!ev?(S.diff||'normal'):'normal';if(B.diff!=='normal'){B.cash=Math.round(B.cash*DFo().cash/10)*10;B.lives=DFo().lives}
   {const g=NEXTGM;NEXTGM=null;B.gm=!story&&!endless&&!sb&&!dl&&!ev?(g||'std'):null;if(B.gm){B.maxW=wavesOf(B.diff,B.gm);B.auto=!!S.autow;gmApply()}}
   if(dl&&dl.custom){B.realStats=S.stats;S.stats=JSON.parse(JSON.stringify(S.stats))}
@@ -3831,7 +3831,7 @@ function endEvent(win,quit){recordBattle(B);B.over=true;const b=B,gl=b.enemies.f
     ${got.length?`<div class="mdwin">${got.map(n=>`<span style="--mc:#d6402c"><i></i>${n}</span>`).join('')}</div>`:''}
     <p style="font-size:24px;font-weight:800"><span class="dia"></span> +${coins} Diamanten${bd?` · ${bdgI} +${bd}`:''}</p>${dmgReport(b)}
     <div class="row"><button class="primary" data-act="event">Nochmal</button><button data-act="home">Zur Basis</button></div>`)},quit?300:1500)}
-const TUT=[['pick','.ub[data-k=rifle]','Willkommen, Kommandant! Wähle zuerst den <b>Schützen</b> aus. Er kostet 100 Geld.'],
+const TUT=[['pick','.ub[data-k=rifle]','Willkommen, Kommandant! Wähle zuerst den <b>Schützen</b> aus. Er kostet '+U.rifle.cost+' Geld.'],
  ['place','@spot','Tippe jetzt auf den <b>leuchtenden Kreis</b> neben der Straße. Dort hat dein Schütze die Gegner gut im Blick.'],
  ['wave','#b-wave','Gut gemacht! Starte die <b>erste Welle</b>. Du kannst auch die Leertaste drücken.'],
  ['done','@canvas','Deine Soldaten schießen von selbst. Für jeden besiegten Gegner bekommst du Geld. Warte, bis die Welle vorbei ist.'],
@@ -4133,7 +4133,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.14.4',UPDATE_URL='';
+const APPVER='3.15.0',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -4193,7 +4193,7 @@ function openPrep(ctx){PREP=ctx;show('prep')}
 function tagsOf(k){const u=U[k],t=[];if(k==='tesla')t.push('Kettenblitz','Fähigkeit');if(k==='marsch')t.push('Ruft Truppen');if(u.airOnly)t.push('nur Flieger');else if(u.air)t.push('Flieger');if(u.splash||k==='flame')t.push('Fläche');if(u.pierce)t.push('Durchschlag');if(u.slow)t.push('Bremst');if(k==='marble')t.push('Gruppen');if(k==='drone')t.push('Drohnen');if(k==='radio')t.push('Geld');if(k==='cmdr')t.push('Buff');if(u.veh)t.push('Fahrzeuge');return t}
 function renderPrep(){
   if(!PREP)return show('play');
-  const en=PREP.em!=null,m=en?MAPS[PREP.em]:mapOf(PREP.lv),pdf=DIFF[S.diff||'normal'],cash=en?450:Math.round(Math.min(1350,450+90*(slvOf(PREP.lv)-1))*pdf.cash/10)*10,L=S.load,mj=en?0:mapIx(PREP.lv);
+  const en=PREP.em!=null,m=en?MAPS[PREP.em]:mapOf(PREP.lv),pdf=DIFF[S.diff||'normal'],cash=en?580:Math.round(Math.min(1350,450+90*(slvOf(PREP.lv)-1))*pdf.cash/10)*10,L=S.load,mj=en?0:mapIx(PREP.lv);
   const has=f=>L.some(f),air=has(k=>U[k].air),spl=has(k=>U[k].splash||k==='flame'),prc=has(k=>U[k].pierce),now=has(k=>U[k].cost<=cash&&!['radio','cmdr'].includes(k));
   const chk=(ok,a,b)=>`<div class="chk${ok?'':' no'}"><span class="dot">${ok?'✓':'!'}</span>${ok?a:b}</div>`;
   const own=ORDER.filter(k=>S.owned[k]);
@@ -4389,7 +4389,7 @@ function msInfo(x,lk){const pre=[].concat(x.pre||[]).map(q=>`„${gmOf(MS.df,q).
 addEventListener('keydown',e=>{if(view!=='play'||B||!$('modal').hidden||!$('title').hidden||['daily','custom'].includes(S.pmode))return;if(e.key==='Escape'){e.stopImmediatePropagation();msBack()}else if(MS.st==='maps'&&(e.key==='ArrowRight'||e.key==='ArrowLeft'))msPage(e.key==='ArrowRight'?1:-1)},true);
 {let x0=null,y0=0;$('ms').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});$('ms').addEventListener('touchend',e=>{if(x0==null||MS.st!=='maps')return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)msPage(dx<0?1:-1)},{passive:true})}
 function gmApply(){const x=gmOf(B.diff,B.gm);if(!x.dm)return;B.dm=Object.assign({},x.dm);const D=B.dm;if(D.half)B.cash=Math.round(B.cash*.5/10)*10;if(D.noinc)B.cash=Math.round((GMFIX(B.lv))/50)*50;if(D.life)B.lives=1;if(D.rush)B.auto=true}
-const GMFIX=lv=>15000+600*(lv-1);
+const GMFIX=lv=>20000+800*(lv-1);
 function gmWin(){const j=MAPS.indexOf(B.map),x=gmOf(B.diff,B.gm),first=!gmWon(j,B.diff,x.id),r0=B.rk0==null?msRank(j):B.rk0;(S.mm[j]||(S.mm[j]={}))[B.diff+'_'+x.id]=1;if(first)B.earned+=x.b;const r1=msRank(j),rt=r1>r0?`<div class="rkwin rk${r1}"><canvas data-mw="${j}" width="320" height="200"></canvas><span><small>Neuer Kartenrand</small><b>${RKN[r1]}</b></span></div>`:'';if(rt)setTimeout(()=>{sfx('reveal','legend');document.querySelectorAll('canvas[data-mw]').forEach(c=>c.getContext('2d').drawImage(MAPS[j].th,0,0,320,200))},1800);return rt+(first&&x.b?`<div class="mdwin"><span style="--mc:${GCOL[B.diff]}"><i></i>${x.n} geschafft · +${x.b}</span></div>`:'')}
 function renderPlay(){if(!['level','daily','custom','endless','sandbox'].includes(S.pmode))S.pmode='level';const pm=S.pmode,ms=pm!=='daily'&&pm!=='custom';
   $('ms').hidden=!ms;$('daily').hidden=pm!=='daily';$('custom').hidden=pm!=='custom';$('howbox').hidden=ms;document.body.classList.toggle('onms',ms);if(ms){renderMS();msbgRun();return}

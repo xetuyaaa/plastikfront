@@ -1,11 +1,12 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.14.4",
+  "version": "3.15.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Feldmarschall: Er hat jetzt eine feste Höchstzahl an Einheiten, Nachschub kommt erst, wenn eine gefallen ist oder die Karte verlassen hat",
-      "Seine gerufenen Panzer haben weniger Schaden und Leben"
+      "Alle Truppen und Helden kosten im Kampf 30 bis 40 % mehr",
+      "Upgrades sind teurer, Level 5 kostet mehr als das Doppelte bis zum 2,5-Fachen",
+      "Kurze Kämpfe wie Tagesaufgabe, Feldzug und Wochen-Boss starten dafür mit etwas mehr Geld"
     ]
   }
 }
