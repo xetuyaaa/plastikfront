@@ -1,12 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Titelbildschirm als Schlachtfeld im Morgenrot, am Horizont marschiert die Sandarmee",
-      "Granaten, Mörsergeschosse, Bomben und Raketen mit eigenen Modellen und Rauchspuren",
-      "Leuchtspur für Panzergeschosse"
+      "Alle 12 Feldzug-Ereignisse haben eine eigene Illustration mit deiner Truppe im Bild",
+      "Nachschublager und Lazarett als eigene Szenen",
+      "Belohnungen als Sammelkarten, Orden mit eigenen Symbolen",
+      "Wegauswahl zeigt die Gegner auf der Karte"
     ]
   }
 }
