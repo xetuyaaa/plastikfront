@@ -1,12 +1,15 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "2.10.1",
+  "version": "3.0.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Einsatzseite öffnet sich viel schneller, Kartenbilder laden im Hintergrund",
-      "Kartenauswahl mit großen Bildkacheln",
-      "Quests mit eigenen Symbolen und Farben"
+      "Ganz neue Kartenauswahl: 6 Karten pro Seite, Pfeile und vier Schwierigkeits-Reiter",
+      "11 neue Karten, jetzt insgesamt 24",
+      "Danach wählst du Leicht, Mittel oder Schwer und einen Modus im Modus-Baum",
+      "9 neue Modi, darunter Festes Budget, Dauerangriff, Halbes Geld, Unmöglich und EISERN",
+      "Medaillen für jede Schwierigkeit direkt auf der Karte",
+      "Nach der Modus-Wahl geht es sofort in den Kampf, den Trupp änderst du auf derselben Seite"
     ]
   }
 }
