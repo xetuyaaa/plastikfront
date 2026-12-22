@@ -1,4 +1,3 @@
-Boss-Wellen beginnen mit einer großen Ansage samt Boss im Bild
-Boss-Lebensleiste oben im Kampf, mit Schild-Anzeige
-Ausgewählte Truppe steht in der Seitenleiste jetzt immer oben
-Wurmloch ist auch in den Kartenvorschauen zu sehen
+Tägliche Belohnung und Wochen-Boss mit eigener animierter Szene
+Jeder Wissenspunkt hat jetzt ein eigenes Symbol
+Spielstand-Fenster übersichtlicher, doppelte Einstellungen entfernt

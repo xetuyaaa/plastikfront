@@ -957,6 +957,9 @@ body.fs #toast{top:78px}
 #bossb{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;width:min(430px,62%);padding:6px 16px 6px 6px;border-radius:18px;color:#fff;background:linear-gradient(90deg,rgba(60,12,8,.94),rgba(20,10,8,.86));border:1.5px solid rgba(230,80,50,.65);box-shadow:0 8px 26px rgba(0,0,0,.45);pointer-events:none;animation:bbin .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes bbin{from{transform:translate(-50%,-120%)}}
 #bossb canvas{width:52px;height:52px;flex:none;border-radius:13px;background:radial-gradient(circle at 50% 40%,#e0603f,#4a130a)}#bossb>div{flex:1;min-width:0;display:grid;gap:2px}#bossb b{font-size:15px;line-height:1.1}#bossb small{font-size:11.5px;opacity:.85;line-height:1.1}.bbar{position:relative;height:13px;border-radius:7px;background:rgba(0,0,0,.55);overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16)}.bbar i{position:absolute;inset:2px;border-radius:5px;transform-origin:0 50%}#bossl{background:#fff}#bossf{background:linear-gradient(180deg,#ff8a5a,#d6301c)}#bossb.sh #bossf{background:linear-gradient(180deg,#bfefff,#3aa5d6)}.bbar u{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.5);left:25%}.bbar u:nth-of-type(2){left:50%}.bbar u:nth-of-type(3){left:75%}
 .stage.hasboss #toast{top:86px}body.fs #bossb{top:76px}body.fs .stage.hasboss #toast{top:152px}.stage.hasboss .foein{top:92px}body.fs .stage.hasboss .foein{top:152px}@media(max-width:600px){#bossb{width:74%;padding:4px 10px 4px 4px;gap:7px;top:6px}#bossb canvas{width:36px;height:36px}#bossb b{font-size:12.5px}#bossb small{display:none}.bbar{height:10px}}
+.sc-gol h2{color:#ff9a6a}.sc-gol{border-color:#d6402c}.lday{padding:12px 2px;min-width:0}.lday b{font-size:13px}.svgrid{grid-template-columns:1fr 1fr!important}.svgrid textarea{grid-column:1/-1}.svgrid .danger{grid-column:1/-1;background:transparent;color:#e8604a;border:1.5px solid rgba(214,64,44,.5);box-shadow:none}.svgrid [data-sv=upd]{grid-column:1/-1}@media(max-width:480px){.svgrid{grid-template-columns:1fr!important}}#mbox h2>.i{width:26px;height:26px;vertical-align:-4px}
+.kni{position:relative}.kni .i{width:24px;height:24px}.knlk{position:absolute;right:-7px;bottom:-7px;width:20px;height:20px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;color:var(--mut)}.knlk .i{width:11px!important;height:11px!important}
+.svgrid [data-sv=copy],.svgrid [data-sv=paste]{order:1}.svgrid textarea{order:2}.svgrid .danger,.svgrid [data-sv=upd]{order:3}.svgrid button,.svgrid .filebtn{font-size:14.5px}
 </style>
 </head>
 <body>
@@ -3070,6 +3073,7 @@ addEventListener('keydown',e=>{if(!B||B.over||view!=='battle')return;
 
 const INF=new Set(['rifle','mg','sniper','cmdr','gren']),HEAVY=new Set(['mortar','tank','bazooka','bomber']);
 const bdgI='<span class="bdg"></span>';
+const KNI={i1:'speed',i2:'target',i3:'zap',i4:'qmark',e1:'box',e2:'loop',e3:'trophy',e4:'gift',s1:'expand',s2:'shieldc',s3:'speed',s4:'clock',h1:'up',h2:'helmet',h3:'zap',h4:'crown'};
 const KNOW=[
  ['inf','Infanterie','#5fae3a',[['i1','Gutes Training','Schütze, MG- und Scharfschütze feuern 8 % schneller',1],['i2','Weitblick','Alle Truppen +5 % Reichweite',2],['i3','Scharfe Munition','Schütze, Grenadier, MG, Scharfschütze und Kommandant +10 % Schaden',3],['i4','Spähtrupps','Alle Truppen erkennen Tarnsoldaten aus größerer Nähe (90 statt 62)',3]]],
  ['eco','Wirtschaft','#f2b632',[['e1','Kriegskasse','+60 Startgeld in jedem Kampf',1],['e2','Funkverstärker','Funker bringen 10 % mehr Geld',2],['e3','Wellenbonus','+20 % Geld am Ende jeder Welle',2],['e4','Großeinkauf','Alle Truppen 5 % günstiger',3]]],
@@ -3103,7 +3107,7 @@ function renderStats(){const st=S.stats,hm=s=>{const h=Math.floor(s/3600),m=Math
    ${top.length?`<h2>Schaden nach Truppe</h2><div class="dmgr stdmg"><div class="dmgl">${top.slice(0,20).map(([k,v])=>`<div class="dmgi" style="--rc:${k==='sentry'?'#e07b26':HERO[k]?HERO[k].col:RAR[U[k].r].c}"><canvas data-p="${k}" ${HERO[k]?'data-lv="1"':''} width="64" height="64"></canvas><span class="dmgn"><b>${k==='sentry'?'Geschütztürme':U[k].n}</b><i><em style="width:${(v/mx*100).toFixed(1)}%"></em></i></span><span class="dmgv">${fmt(v)}<small>${Math.round(v/tot*100)} %</small></span></div>`).join('')}</div></div>`:'<p class="mut">Spiel ein paar Kämpfe, dann erscheinen hier deine Schadenswerte.</p>'}
    ${kts.length?`<h2>Besiegte Gegner</h2><div class="stk">${kts.map(([k,v])=>`<div><canvas data-e="${k}" width="96" height="96"></canvas><b>${fmt(v)}</b><small>${E[k].n}</small></div>`).join('')}</div>`:''}`;portraits($('stats'))}
 function renderKnow(){$('kbadges').innerHTML=`${bdgI}<b>${S.badges}</b> Abzeichen`;
-  $('know').innerHTML=KNOW.map(([id,n,col,nodes])=>`<div class="kbr" style="--kc:${col}"><h3>${n}</h3>${nodes.map((x,i)=>{const has=!!S.kn[x[0]],ok=knOk(x[0]),can=!has&&ok&&S.badges>=x[3];return`<button class="kn${has?' on':ok?'':' lk'}" data-kn="${x[0]}" ${has||!can?'disabled':''} style="--d:${(i*.06).toFixed(2)}s"><span class="kni">${has?ic('starp'):ok?i+1:ic('lock')}</span><span class="knt"><b>${x[1]}</b><small>${x[2]}</small></span><span class="knc">${has?'Gelernt':`${bdgI}${x[3]}`}</span></button>`}).join('<i class="kline"></i>')}</div>`).join('');
+  $('know').innerHTML=KNOW.map(([id,n,col,nodes])=>`<div class="kbr" style="--kc:${col}"><h3>${n}</h3>${nodes.map((x,i)=>{const has=!!S.kn[x[0]],ok=knOk(x[0]),can=!has&&ok&&S.badges>=x[3];return`<button class="kn${has?' on':ok?'':' lk'}" data-kn="${x[0]}" ${has||!can?'disabled':''} style="--d:${(i*.06).toFixed(2)}s"><span class="kni">${ic(KNI[x[0]]||'starp')}${has?'':ok?'':`<i class="knlk">${ic('lock')}</i>`}</span><span class="knt"><b>${x[1]}</b><small>${x[2]}</small></span><span class="knc">${has?'Gelernt':`${bdgI}${x[3]}`}</span></button>`}).join('<i class="kline"></i>')}</div>`).join('');
   const n=Object.keys(S.kn).length;$('kinfo').textContent=`${n} von ${KNOW.length*4} gelernt. Abzeichen gibt es für Siege (Schwer doppelt), alle 10 Endlos-Wellen, Tagesaufgaben, den Feldzug, den Wochen-Boss und Erfolge.`}
 $('know').addEventListener('click',e=>{const b=e.target.closest('[data-kn]');if(!b||b.disabled)return;const id=b.dataset.kn,x=KNOW.flatMap(k=>k[3]).find(n=>n[0]===id);if(!x||S.kn[id]||!knOk(id)||S.badges<x[3])return;S.badges-=x[3];S.kn[id]=1;save();sfx('upgrade');renderKnow();
   const nb=document.querySelector(`[data-kn="${id}"]`);if(nb){nb.classList.add('pop');const q=document.createElement('div');q.className='pts';nb.appendChild(q);burst(q,16,['#f2b632','#ffffff','#86b85a'],70)}});
@@ -3135,7 +3139,7 @@ const golHP=()=>28000,EVT=[[5000,'Angekratzt',100,0],[15000,'Schwer getroffen',2
 function genEvent(){const k=wkey(),R=rng(+k.replace(/-/g,'')*17+3);R();R();return{w:k,map:R()*MAPS.length|0}}
 const eState=()=>{const k=wkey();return S.ev&&S.ev.w===k?S.ev:{w:k,best:0,tiers:[],tries:0}};
 function eventInfo(){const ev=genEvent(),E2=eState(),m=MAPS[ev.map],L=S.load.filter(k=>S.owned[k]);
-  modal(`<div class="evinfo"><canvas data-e="goliath" width="300" height="200"></canvas><h2>Wochen-Boss: Goliath</h2><p class="mut">Karte diese Woche: <b>${m.n}</b>. Erst kommen 5 Wellen Begleitschutz, dann rollt Goliath mit ${fmt(golHP())} Lebenspunkten an. Jedes Viertel macht ihn wütender. Deine Punkte sind der Schaden, den du ihm zufügst.</p>
+  modal(`${sceneHead('gol','Wochen-Boss: Goliath')}<div class="evinfo"><p class="mut">Karte diese Woche: <b>${m.n}</b>. Erst kommen 5 Wellen Begleitschutz, dann rollt Goliath mit ${fmt(golHP())} Lebenspunkten an. Jedes Viertel macht ihn wütender. Deine Punkte sind der Schaden, den du ihm zufügst.</p>
    <div class="evt">${EVT.map(([v,n,d,bd])=>`<div class="${E2.tiers.includes(v)?'on':''}"><b>${n}</b><small>${fmt(v)} Schaden</small><em><span class="dia" style="width:12px;height:12px"></span>${d}${bd?` ${bdgI}${bd}`:''}</em></div>`).join('')}</div>
    <p class="mut" style="font-size:13px">Jede Belohnung gibt es einmal pro Woche. Bester Wert diese Woche: <b>${fmt(E2.best)}</b>. Du kämpfst mit deinem Trupp (${L.length} Soldaten)${S.hero&&hOwned(S.hero)?' und deinem Helden':''}.</p></div>
    <div class="row"><button data-act="close">Später</button><button class="primary" id="evgo" ${L.length?'':'disabled'}>Angriff!</button></div>`);
@@ -3449,7 +3453,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='2.9.0',UPDATE_URL='';
+const APPVER='2.9.1',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
@@ -3462,7 +3466,7 @@ async function checkUpdate(manual){if(!canUpdate())return;
 async function installUpdate(){modal('<h2>Update wird installiert …</h2><p class="mut">Einen Moment, das Spiel startet gleich neu.</p>');
   try{save();await Neutralino.updater.install();await Neutralino.app.restartProcess()}catch(e){modal('<h2>Update fehlgeschlagen</h2><p class="mut">Bitte versuch es später noch einmal oder lade die neue Version als ZIP.</p><div class="row"><button data-act="close">OK</button></div>')}}
 function saveMenu(msg){
-  modal(`<h2>Spielstand</h2><p class="mut">Dein Fortschritt wird automatisch gespeichert. Hier kannst du ihn sichern, auf ein anderes Gerät mitnehmen oder einen Spielstand laden.</p>
+  modal(`<h2>${ic('save')} Spielstand</h2><p class="mut">Dein Fortschritt wird automatisch gespeichert. Hier kannst du ihn sichern, auf ein anderes Gerät mitnehmen oder einen Spielstand laden.</p>
   ${msg?`<p style="font-weight:800">${msg}</p>`:''}
   <div class="svgrid">
     ${canFile()?'<button class="primary" data-sv="file">Als Datei speichern</button>':''}
@@ -3470,9 +3474,7 @@ function saveMenu(msg){
     <button data-sv="copy">Spielstand-Code kopieren</button>
     <textarea id="svcode" placeholder="Hier einen Spielstand-Code einfügen" aria-label="Spielstand-Code"></textarea>
     <button data-sv="paste">Code laden</button>
-    <button data-sv="perf">Leistungsmodus: ${S.perf?'an':'aus'}</button>
-    <button data-sv="ui">UI-Größe: ${(UIS.find(x=>x[0]===(S.uis||1))||UIS[1])[1]}</button>
-    <button data-sv="reset">Alles zurücksetzen</button>
+    <button data-sv="reset" class="danger">Alles zurücksetzen</button>
     ${canUpdate()?`<button data-sv="upd">Nach Updates suchen (Version ${window.NL_APPVERSION||APPVER})</button>`:''}
   </div><div class="row"><button data-act="close">Schließen</button></div>`);
   $('svfile').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(importSave)};
@@ -3804,7 +3806,7 @@ $('hcrate').addEventListener('click',e=>{if(e.target.closest('[data-hc]'))openHe
 const LREW=[50,75,100,150,200,300,'shard'];
 function ykey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function loginCheck(){const L=S.login,k=dkey();if(L.last===k||!$('modal').hidden)return;const streak=L.last===ykey()?L.streak+1:1,day=(streak-1)%7;
-  modal(`<div class="login"><h2>Tägliche Belohnung</h2><p class="mut">${streak>1?`${streak} Tage in Folge – weiter so!`:'Schau jeden Tag vorbei: Die Belohnung wird größer, am 7. Tag gibt es einen Heldensplitter.'}</p>
+  modal(`${sceneHead('login','Tägliche Belohnung')}<div class="login"><p class="mut">${streak>1?`${streak} Tage in Folge – weiter so!`:'Schau jeden Tag vorbei: Die Belohnung wird größer, am 7. Tag gibt es einen Heldensplitter.'}</p>
    <div class="ldays">${LREW.map((v,i)=>`<div class="lday${i<day?' got':i===day?' now':''}" style="--d:${(i*.06).toFixed(2)}s"><small>Tag ${i+1}</small><span class="lic">${v==='shard'?ic('starp'):'<span class="dia"></span>'}</span><b>${v==='shard'?'Splitter':v}</b>${i<day?`<i class="lchk">${ic('starp')}</i>`:''}</div>`).join('')}</div></div>
    <div class="row"><button class="gold big" id="lclaim">Abholen</button></div>`);
   $('lclaim').onclick=()=>{L.last=k;L.streak=streak;L.best=Math.max(L.best|0,streak);const v=LREW[day];
@@ -4043,7 +4045,15 @@ function resStage(c){const win=c.dataset.res==='1',g=c.getContext('2d'),w=c.widt
       [['grunt',.12,3],['heavy',.24,3.1],['medic',.77,3],['grunt',.89,3]].forEach(([k,f,s],i)=>drawUnit(g,k,w*f,h-34,f<.5?0:Math.PI,'e',t,s,Math.abs(Math.sin(t*5+i*1.7))*16));
       for(let i=0;i<9;i++){const u=(t*.22+i/9)%1;g.globalAlpha=(1-u)*.34;g.fillStyle='#1b1210';const q=18+u*62;ell(g,w*.5+Math.sin(i*2.4)*80+u*70,h-140-u*250,q,q*.85)}g.globalAlpha=1}};
   draw(RM?3:0);if(RM)return;let last=0;const loop=n=>{if(!c.isConnected||$('modal').hidden)return;requestAnimationFrame(loop);if(n-last<32)return;last=n;draw(Math.max(0,(n-t0)/1000))};requestAnimationFrame(loop)}
-function modal(h){document.body.classList.add('modal-open');$('mbox').classList.remove('setbox','wide');$('mbox').innerHTML=h;$('mbox').querySelectorAll('.dmgr').forEach(portraits);const rc=$('mbox').querySelector('canvas[data-res]');$('mbox').classList.toggle('resb',!!rc);if(rc)setTimeout(()=>resStage(rc),0);const m=$('modal');m.classList.remove('out');if(m.hidden){m.hidden=false}else{const b=$('mbox');b.style.animation='none';void b.offsetWidth;b.style.animation=''}}
+function sceneHead(kind,t){return`<div class="rsh win sc-${kind}"><canvas data-scene="${kind}" width="1120" height="${kind==='gol'?540:400}"></canvas><h2>${t}</h2></div>`}
+function sceneArt(c){const k=c.dataset.scene,g=c.getContext('2d'),w=c.width,h=c.height,t0=performance.now(),dec=(d,x,y,s,a)=>{g.save();g.translate(x,y);g.scale(s,s);g.rotate(a||0);decor(g,Object.assign({x:0,y:0,r:30},d));g.restore()};let F=null,M=null;if(k==='login'){const u=S.hero&&hOwned(S.hero)?S.hero:'rifle';F=figCanvas(u,420,8)}else M=MAPS[genEvent().map].bg;
+  const draw=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;if(k==='login'){const b=g.createLinearGradient(0,0,0,h);b.addColorStop(0,'#7a4a08');b.addColorStop(1,'#f0b53a');g.fillStyle=b;g.fillRect(0,0,w,h);g.save();g.translate(w/2,h*.72);g.rotate(t*.1);g.fillStyle='rgba(255,246,190,.22)';for(let i=0;i<16;i++){g.rotate(Math.PI/8);g.beginPath();g.moveTo(0,0);g.lineTo(w,-86);g.lineTo(w,86);g.fill()}g.restore();g.fillStyle='#5f8a2f';g.beginPath();g.ellipse(w/2,h+70,w*.62,140,0,0,7);g.fill();g.fillStyle='#7fae3f';g.beginPath();g.ellipse(w/2,h+84,w*.62,140,0,0,7);g.fill();
+      [[250,338,1.7,'#d6402c','#f2b632',-.1],[352,356,1.15,'#2f7fd6','#f4efe4',.12],[860,338,1.7,'#9b4fd1','#ffe07a',.1],[762,358,1.15,'#3f8a35','#d6402c',-.12]].forEach(([x,y,s,c1,c2,a],i)=>dec({t:'gift',c:c1,c2},x,y-Math.abs(Math.sin(t*2.6+i))*7,s,a));g.fillStyle='rgba(0,0,0,.25)';ell(g,w/2,h-28,76,12);g.drawImage(F,w/2-155,h-338-Math.abs(Math.sin(t*2.6))*12,340,340);
+      for(let i=0;i<16;i++){const u=(t*.22+i/16)%1,x=(i*173)%w,y=u*(h+40)-20;g.save();g.translate(x+Math.sin(t+i)*16,y);g.rotate(t+i);g.fillStyle=i%2?'#7fe8ff':'#c9f6ff';g.beginPath();g.moveTo(0,-11);g.lineTo(9,-2);g.lineTo(0,12);g.lineTo(-9,-2);g.fill();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(0,-11);g.lineTo(3,-2);g.lineTo(-9,-2);g.fill();g.restore()}}
+    else{g.drawImage(M,0,180,1920,926,0,0,w,h);const v=g.createRadialGradient(w/2,h*.62,40,w/2,h*.62,w*.6);v.addColorStop(0,'rgba(120,20,8,.25)');v.addColorStop(1,'rgba(18,4,4,.93)');g.fillStyle=v;g.fillRect(0,0,w,h);g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.5+.12*Math.sin(t*3);g.drawImage(soft('#ff4a1a'),w/2-330,h*.62-330,660,660);g.restore();drawUnit(g,'goliath',w/2,h-46+Math.sin(t*9)*1.4,0,'e',t,2.95);
+      for(let i=0;i<22;i++){const u=(t*.3+i/22)%1;g.globalAlpha=(1-u)*.9;g.fillStyle=i%2?'#ffb03a':'#ff5a2a';ell(g,(i*151)%w+Math.sin(t*2+i)*18,h-u*h,3.4*(1-u*.5),3.4*(1-u*.5))}g.globalAlpha=1}};
+  draw(.6);if(RM)return;let last=0;const loop=n=>{if(!c.isConnected||$('modal').hidden)return;requestAnimationFrame(loop);if(n-last<33)return;last=n;draw(Math.max(0,(n-t0)/1000))};requestAnimationFrame(loop)}
+function modal(h){document.body.classList.add('modal-open');$('mbox').classList.remove('setbox','wide');$('mbox').innerHTML=h;$('mbox').querySelectorAll('.dmgr').forEach(portraits);const rc=$('mbox').querySelector('canvas[data-res]');const sc=$('mbox').querySelector('canvas[data-scene]');$('mbox').classList.toggle('resb',!!(rc||sc));if(sc)setTimeout(()=>sceneArt(sc),0);if(rc)setTimeout(()=>resStage(rc),0);const m=$('modal');m.classList.remove('out');if(m.hidden){m.hidden=false}else{const b=$('mbox');b.style.animation='none';void b.offsetWidth;b.style.animation=''}}
 function closeModal(){const m=$('modal');document.body.classList.remove('modal-open');if(m.hidden)return;if(RM){m.hidden=true;return}m.classList.add('out');setTimeout(()=>{if(m.classList.contains('out')){m.hidden=true;m.classList.remove('out')}},180)}
 $('modal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.act;if(!a)return;
   if(a==='close'){closeModal();return}
