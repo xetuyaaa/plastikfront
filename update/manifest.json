@@ -1,14 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Truppen-Wissen komplett neu: 6 Wissensbäume mit 84 Fähigkeiten",
-      "Jedes Wissen kostet 1 Punkt, deine bisher ausgegebenen Punkte bekommst du zurück",
-      "Wissen lässt sich jederzeit kostenlos zurücksetzen oder ausschalten",
-      "Mehr Wissenspunkte für Siege: Leicht 1, Mittel 2, Schwer 3, 100-Wellen-Modi 5",
-      "In EISERN gilt das Truppen-Wissen nicht"
+      "Der Wellen-Knopf ist jetzt auf einer Höhe mit den anderen Knöpfen",
+      "Die obere Leiste ändert ihre Breite nicht mehr, wenn eine Welle startet"
     ]
   }
 }
