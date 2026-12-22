@@ -1,11 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.10.0",
+  "version": "3.11.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Deine Truppen blinzeln ab und zu",
-      "Nach jeder geschafften Welle hüpfen sie vor Freude, nach Boss-Wellen besonders lange"
+      "Jeeps, Transporter, Störsender und Schildwagen haben Scheinwerfer, Tarnflecken, Kanister, Antennen und Auspuffwolken",
+      "Hubschrauber tragen Raketen und Blinklicht",
+      "Planeten und Mond neu gezeichnet",
+      "Seit 3.7.0 neu: Gesichter und Plastikglanz für alle Figuren, eigene Farben und Bewegung auf den Karten, neue Gegenstände und Explosionen"
     ]
   }
 }
