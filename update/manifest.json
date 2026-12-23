@@ -1,15 +1,14 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.16.0",
+  "version": "3.17.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neuer Neustart-Knopf oben im Kampf: zweimal drücken und die Karte beginnt von vorn",
-      "Sterne verbessern jetzt das, wofür jede Truppe gemacht ist: Der Funker bringt mehr Geld, der Kleber bremst stärker, der Kommandant macht andere schneller",
-      "Jede Truppe hat eine eigene Regenbogen-Kraft bei 14 Sternen",
-      "Beim Platzieren verdeckt kein Infofenster mehr die Karte",
-      "Benachrichtigungen öffnen sich klein oben rechts",
-      "Vier neue Lieder, alle sechs laufen in zufälliger Reihenfolge"
+      "Endlosmodus: Gegner werden jetzt mit jeder Welle spürbar stärker, ohne Obergrenze",
+      "Feste Einnahmen pro Welle statt Geld ohne Ende, ab Welle 40 wird das Geld langsam knapper",
+      "Themen-Wellen und alle 10 Wellen wechselnde Bosse bis hin zu General Sand",
+      "Dauert eine Welle zu lange, werden die Gegner wütend und immer schneller",
+      "Wellen sind kürzer, dazu gibt es Tempo 5×"
     ]
   }
 }
