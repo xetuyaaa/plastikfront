@@ -1,12 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.3.2",
+  "version": "4.3.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Allzweck-Splitter stehen jetzt oben neben den Diamanten, mit kurzer Erklärung beim Drüberfahren",
-      "Die Zahl der Splitter aktualisiert sich auch direkt nach einem Kampf",
-      "Das Einrasten beim Platzieren ist weg: Truppen stehen genau da, wo du klickst"
+      "Behoben: Die Erklärung zu einem Upgrade wurde oben abgeschnitten. Sie steht jetzt neben dem Truppenfenster und verdeckt nichts mehr"
     ]
   }
 }
