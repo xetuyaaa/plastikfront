@@ -1,17 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.3.5",
+  "version": "4.4.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Kampf: Mörser und andere Werfer treffen jetzt auch gelähmte und verklebte Gegner. MG und Flammenwerfer schießen so schnell, wie es angezeigt wird. Zwei Magnetkräne greifen nicht mehr nach demselben Fahrzeug. Die Upgrades „Spähtrupp“ bringen jetzt mehr Schaden",
-      "Kampf: Vom Feldmarschall aufgedeckte Tarngegner werden jetzt auch von deinen Truppen beschossen. Springteufel am Straßenanfang halten Gegner nicht mehr ewig fest",
-      "Wellen: Eine Welle gilt nicht mehr als geschafft, solange noch Soldaten aus dem letzten Transporter kommen",
-      "Speichern: „Speichern und verlassen“ behält jetzt auch Truppen, die du zwischen zwei Wellen gebaut hast. Im Feldzug bringt Neuladen keine verlorenen Leben mehr zurück",
-      "Geld: Anzeigen und Einnahmen stimmen jetzt auch bei „Festes Budget“, „Halbes Geld“ und im Endlosmodus",
-      "Bedienung: Hinweise sind jetzt auch außerhalb des Kampfes sichtbar. Der Tempo-Knopf zeigt beim Start das richtige Tempo. Die Truppenleiste verdeckt die Fähigkeiten des Helden nicht mehr",
-      "Helles Design: Knöpfe bei der Modusauswahl und Texte der Tagesaufgabe sind wieder lesbar. Am Handy passen alle Knöpfe oben auf den Bildschirm",
-      "Dazu viele kleinere Fehler und genauere Texte bei Upgrades"
+      "Neuer Startbildschirm: eine Spielzeugschlacht im Kinderzimmer. Vorne stehen dein Held und dein Trupp mit ihren Skins und halten den Angriff auf. Im Dezember mit Lichterkette und Schnee vor dem Fenster",
+      "Kartenauswahl ohne Hänger: Nach einem Klick geht es sofort weiter, die Seiten blenden fließend ineinander über",
+      "Der Hintergrund der Kartenauswahl läuft flüssiger",
+      "Die Kisten öffnen sich jetzt ohne Ruckler, auch beim ersten Mal"
     ]
   }
 }
