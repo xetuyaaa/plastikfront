@@ -1681,7 +1681,7 @@ function load(d){let s=d&&d.S;if(!s){let raw=null;try{raw=localStorage.getItem(K
   delete b.load;Object.defineProperty(b,'load',{configurable:true,enumerable:false,get(){return this.loads[this.li].u},set(v){this.loads[this.li].u=v}});
   return b}
 /* desktop app: nothing is written until the save file has been read, otherwise an empty game could replace it */
-let SVWAIT=false;function save(){if(SVWAIT)return;pushLB();S.savedAt=Date.now();cloudPush();if(!(B&&B.realStats)){clearTimeout(save._a);save._a=setTimeout(checkAch,400)}const j=JSON.stringify(B&&B.realStats?Object.assign({},S,{stats:B.realStats}):S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
+let SVWAIT=false;function save(){suTop();if(SVWAIT)return;pushLB();S.savedAt=Date.now();cloudPush();if(!(B&&B.realStats)){clearTimeout(save._a);save._a=setTimeout(checkAch,400)}const j=JSON.stringify(B&&B.realStats?Object.assign({},S,{stats:B.realStats}):S);try{localStorage.setItem(KEY,j)}catch(e){}try{window.Neutralino?.storage?.setData('save',j).catch(()=>{})}catch(e){}}
 const fmt=n=>Math.floor(n).toLocaleString('de-DE');
 const reward=lv=>80+40*lv;
 /* ---------- stars: 1 to 7 yellow, 8 to 14 red, 14 = rainbow. STC[n] = shards from star n to n+1 ---------- */
@@ -4317,7 +4317,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='4.3.1',UPDATE_URL='';
+const APPVER='4.3.2',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;

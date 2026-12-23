@@ -1,3 +1,3 @@
-Das Einrasten beim Platzieren ist wieder weg: Truppen stehen genau da, wo du klickst
-Allzweck-Splitter stehen jetzt oben neben den Diamanten
-Kurze Erklärung, wenn du mit der Maus über Splitter oder Diamanten fährst
+Allzweck-Splitter stehen jetzt oben neben den Diamanten, mit kurzer Erklärung beim Drüberfahren
+Die Zahl der Splitter aktualisiert sich auch direkt nach einem Kampf
+Das Einrasten beim Platzieren ist weg: Truppen stehen genau da, wo du klickst
