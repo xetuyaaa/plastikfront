@@ -1,18 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.2.0",
+  "version": "4.3.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Eigene Armeefarbe: Auf der Armee-Seite wählst du aus acht Farben für deine Plastiksoldaten",
-      "Fotomodus (Taste O): Oberfläche ausblenden und das Schlachtfeld als Bild speichern",
-      "Figuren drehen: im Kleiderschrank mit der Maus, Gegner auf der Armee-Seite anklicken und von allen Seiten ansehen",
-      "Verbrannte Gegner schmelzen wie echtes Plastik, Explosionen zerlegen sie, und beim Tod eines Bosses gibt es Zeitlupe",
-      "Eingefrorene Truppen sehen wie Eisfiguren aus, Schwimmringe passen zur Figur",
-      "Platzieren rastet auf der nächsten freien Stelle ein, wenn es knapp nicht passt",
-      "Truppenleiste zeigt, wie viel vom Geld du schon hast; Umschalt beim Upgrade kauft mehrere Stufen auf einmal",
-      "Balancing: 10 schwache Upgrade-Pfade sind stärker, einige zu starke etwas schwächer",
-      "Handy: Die Knöpfe im Kampf stehen wieder in einer Reihe"
+      "Neue Truppe Magnetkran (Legendär): hebt Fahrzeuge von der Straße und wirft sie zurück. Pfade: Schrottpresse, Abrissbirne, Goldgrube",
+      "Neue Truppe Springteufel (Episch): boxt alle Gegner in seiner Nähe zurück und kurbelt sich in Pausen für einen härteren Schlag auf. Pfade: K.-o.-Schlag, Große Party, Albtraum",
+      "Beide findest du in Kisten, im Sandkasten kannst du sie sofort ausprobieren",
+      "Behoben: Auf langsameren Rechnern flackerte das Bild manchmal kurz, wenn das Spiel die Auflösung angepasst hat"
     ]
   }
 }

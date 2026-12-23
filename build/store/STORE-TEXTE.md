@@ -12,7 +12,7 @@ Im Kinderzimmer herrscht Krieg! General Sand rückt mit seiner beigen Plastikarm
 Stelle deine Truppen auf, baue sie aus und halte Welle um Welle stand: auf dem Spielteppich, dem Küchentisch, im Garten und auf vielen weiteren Karten.
 
 - 24 Karten mit mehreren Schwierigkeitsstufen
-- 18 Truppen vom Schützen bis zum Feldmarschall, jede mit eigenen Ausbau-Pfaden
+- 20 Truppen vom Schützen bis zum Feldmarschall, jede mit eigenen Ausbau-Pfaden
 - 6 Helden mit besonderen Fähigkeiten
 - Bosse, Panzer und Hubschrauber als Gegner
 - Truppen-Wissen: 84 dauerhafte Verbesserungen
