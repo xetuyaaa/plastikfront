@@ -1,5 +1,9 @@
-Die Figuren wirken nicht mehr wie aufgeklebt: matter Kunststoff statt Hochglanz, weichere Kanten und ruhigere Farben
-Echte Schatten: Jede Figur wirft ihren eigenen Schatten auf den Boden, auch Hubschrauber und Panzer
-Licht und Bodenfarbe der Karte färben auf die Figuren ab
-Truppen stehen im Gras, im Sand oder im Schnee statt nur darauf
-Mehr Details an den Soldaten: Taschen, Gurte, Feldflasche, Knöpfe, Helmband, Gamaschen und Falten in der Uniform
+Eigene Armeefarbe: Auf der Armee-Seite wählst du aus acht Farben für deine Plastiksoldaten
+Fotomodus (Taste O): Oberfläche ausblenden und das Schlachtfeld als Bild speichern
+Figuren drehen: im Kleiderschrank mit der Maus, Gegner auf der Armee-Seite anklicken und von allen Seiten ansehen
+Verbrannte Gegner schmelzen wie echtes Plastik, Explosionen zerlegen sie, und beim Tod eines Bosses gibt es Zeitlupe
+Eingefrorene Truppen sehen wie Eisfiguren aus, Schwimmringe passen zur Figur
+Platzieren rastet auf der nächsten freien Stelle ein, wenn es knapp nicht passt
+Truppenleiste zeigt, wie viel vom Geld du schon hast; Umschalt beim Upgrade kauft mehrere Stufen auf einmal
+Balancing: 10 schwache Upgrade-Pfade sind stärker, einige zu starke etwas schwächer
+Handy: Die Knöpfe im Kampf stehen wieder in einer Reihe
