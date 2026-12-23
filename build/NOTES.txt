@@ -1,8 +1,6 @@
-Buffs wie in BTD6: Beim Anklicken einer Truppe siehst du jede Verstärkung mit Symbol, Wert und Quelle, auf der Karte zeigen Linien, wer wem hilft
-Schon beim Platzieren siehst du, welche Buffs die Truppe an dieser Stelle bekommt
-Lebendigere Truppen: eigener Rückstoß oder Wurf je Waffe, Umschauen in Pausen, Rauch, Funken, Funkwellen und Kommandorufe
-Neues Ziel „Am nächsten“, Zielwahl mit Pfeilen oder Tab
-Leertaste schaltet in der Welle zwischen normal und schnell, das Tempo wird für den nächsten Kampf gemerkt
-Truppen zeigen ihren Schaden und ihre besiegten Gegner, die Reichweite erscheint schon beim Drüberfahren
-Upgrades zeigen mit einem Balken, wie viel Geld noch fehlt; Verkaufen geht auch mit zweimal Entf
-Das Truppenfenster ragt bei großer UI nicht mehr aus dem Bild
+Alle Truppen, Helden und Gegner sind komplett neu: modelliert wie echte Spielzeugsoldaten aus Plastik, jede mit eigener Pose
+Die Figuren drehen sich jetzt wirklich in jede Richtung, statt nur nach links und rechts zu schauen
+Alle Upgrade-Stufen haben neues Zubehör, das man an der Figur sieht
+Skins wie Holz, Zuckerstange, Magma, Chrom und Gold laufen jetzt rund um die ganze Figur
+Neue Bosse, neue Fahrzeuge, neue Hunde, neue Drohnen und ein neues App-Symbol
+Die Kämpfe laufen flüssiger, die Stärke der Truppen ist gleich geblieben
