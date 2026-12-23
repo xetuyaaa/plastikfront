@@ -1,4 +1,3 @@
-Neue Truppe Magnetkran (Legendär): hebt Fahrzeuge von der Straße und wirft sie zurück. Pfade: Schrottpresse, Abrissbirne, Goldgrube
-Neue Truppe Springteufel (Episch): boxt alle Gegner in seiner Nähe zurück und kurbelt sich in Pausen für einen härteren Schlag auf. Pfade: K.-o.-Schlag, Große Party, Albtraum
-Beide findest du in Kisten, im Sandkasten kannst du sie sofort ausprobieren
-Behoben: Auf langsameren Rechnern flackerte das Bild manchmal kurz, wenn das Spiel die Auflösung angepasst hat
+Das Einrasten beim Platzieren ist wieder weg: Truppen stehen genau da, wo du klickst
+Allzweck-Splitter stehen jetzt oben neben den Diamanten
+Kurze Erklärung, wenn du mit der Maus über Splitter oder Diamanten fährst
