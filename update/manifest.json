@@ -1,10 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.3.3",
+  "version": "4.3.4",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Behoben: Die Erklärung zu einem Upgrade wurde oben abgeschnitten. Sie steht jetzt neben dem Truppenfenster und verdeckt nichts mehr"
+      "Behoben: Die Jeeps des Feldmarschalls hatten nie einen Skin. Jetzt tragen Soldaten, Jeeps und Panzer, die er ruft, alle seinen Skin",
+      "Hat der Feldmarschall keinen Skin, behalten Soldaten und Panzer ihren eigenen, und Jeeps sehen aus wie die Schützen"
     ]
   }
 }
