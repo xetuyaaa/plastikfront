@@ -1172,6 +1172,8 @@ body.fs .hud:has(#bmenu:not([hidden])){z-index:23}#bmenu{max-height:calc(100vh /
 ::view-transition-old(root){animation:vto .1s ease-out both}::view-transition-new(root){animation:vtn .2s cubic-bezier(.2,.8,.3,1) both}
 
 @media(prefers-reduced-motion:reduce){.msmap,.msdc,.msmn,.msmo>svg,.mst h1,.mssq,.tlogo{animation:none}}
+/* while it loads: symbol above, seconds below */
+#hdock .hdab[data-st=cd] i,#hdock .hdab[data-st=lk] i{opacity:1;background:rgba(14,16,10,.55)}#hdock .hdab svg{transition:transform .18s}#hdock .hdab[data-st=cd] svg,#hdock .hdab[data-st=lk] svg{transform:translateY(-6.500px) scale(.8);opacity:.8}#hdock .hdab[data-st=cd] em,#hdock .hdab[data-st=lk] em{place-items:end center;padding-bottom:5px;font-size:13px;line-height:1}#hdock .hdab[data-st=lk] em{font-size:11.500px;padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -3536,7 +3538,7 @@ function heroAura(){const h=B.hero;if(!h)return;const f=h.fx||NOFX,R=U[h.k].rang
   if(!(f.hR||f.hG||f.hD||f.hC||od||hk))return;
   for(const t of B.towers){if(t===h||Math.hypot(t.x-h.x,t.y-h.y)>R)continue;if(f.hR)t.buff=Math.max(t.buff,1+f.hR);if(f.hG)t.rbuf=Math.max(t.rbuf,1+f.hG);if(f.hD)t.dbuf=Math.max(t.dbuf,1+f.hD);if(hk)t.dbuf*=1.05;if(f.hC)t.det=true;if(od)t.buff*=od}}
 /* hero battle UI */
-const HABI={fetch:'M12 20c-3 0-5-1.500-5-3.500S9 12 12 12s5 2.500 5 4.500S15 20 12 20zM5 11a1.500 2 0 1 0 0-.1M9.500 6a1.500 2 0 1 0 0-.1M14.500 6a1.500 2 0 1 0 0-.1M19 11a1.500 2 0 1 0 0-.1',pack:'M4 10l2-6 4 3h4l4-3 2 6c0 6-4 10-8 10S4 16 4 10zM9 11v1M15 11v1M10.500 15h3l-1.500 2z',move:'M5 12h14M12 5l7 7-7 7M3 5v14',shell:'M12 2v6M12 22v-4M4 12h4M20 12h-4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',storm:'M13 2L4 14h7l-1 8 9-12h-7zM3 4l3 3M21 4l-3 3',burst:'M3 7h11M3 12h14M3 17h11M17 5l4 7-4 7',arty:'M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0',turret:'M7 8h9v6H7zM16 10h5M11.5 14l-4 7M11.5 14l4 7M11.5 14v7',over:'M13 2L4 14h7l-1 8 9-12h-7z',fan:'M12 2c3 3 4 7 3 11l-3 3-3-3c-1-4 0-8 3-11zM9 13l-3 4 4-1M15 13l3 4-4-1M12 18v4',gala:'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19'};
+const HABI={heal:'M12 20.500C5.500 16 3 12.500 3 8.800A4.700 4.700 0 0 1 12 6.700A4.700 4.700 0 0 1 21 8.800C21 12.500 18.500 16 12 20.500zM12 9.200v6M9 12.200h6',adren:'M2.500 13.500h4L9 6.500l4 12 2.700-7.500 1.300 2.500h4.500M17 3v4.500M14.800 5.200h4.500',fetch:'M12 20c-3 0-5-1.500-5-3.500S9 12 12 12s5 2.500 5 4.500S15 20 12 20zM5 11a1.500 2 0 1 0 0-.1M9.500 6a1.500 2 0 1 0 0-.1M14.500 6a1.500 2 0 1 0 0-.1M19 11a1.500 2 0 1 0 0-.1',pack:'M4 10l2-6 4 3h4l4-3 2 6c0 6-4 10-8 10S4 16 4 10zM9 11v1M15 11v1M10.500 15h3l-1.500 2z',move:'M5 12h14M12 5l7 7-7 7M3 5v14',shell:'M12 2v6M12 22v-4M4 12h4M20 12h-4M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0',storm:'M13 2L4 14h7l-1 8 9-12h-7zM3 4l3 3M21 4l-3 3',burst:'M3 7h11M3 12h14M3 17h11M17 5l4 7-4 7',arty:'M12 3v4M12 17v4M3 12h4M17 12h4M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0-10 0',turret:'M7 8h9v6H7zM16 10h5M11.5 14l-4 7M11.5 14l4 7M11.5 14v7',over:'M13 2L4 14h7l-1 8 9-12h-7z',fan:'M12 2c3 3 4 7 3 11l-3 3-3-3c-1-4 0-8 3-11zM9 13l-3 4 4-1M15 13l3 4-4-1M12 18v4',gala:'M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5L19 19M19 5l-3.5 3.5M8.5 15.5L5 19'};
 const habIc=id=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${HABI[id]}"/></svg>`;
 function renderHDock(){const d=$('hdock');if(!d)return;const h=B&&B.hero;if(!h){d.innerHTML='';d.hidden=true;return}d.hidden=false;const H=HERO[h.k];
   d.innerHTML=`<button class="hdp" data-hsel style="--hc:${H.col}" title="${U[h.k].n} auswählen"><canvas data-p="${h.k}" data-lv="${h.lv}" width="96" height="96"></canvas><span>${h.lv}</span></button>${H.mv?`<button class="hdab hdmv" data-hmv style="--hc:${H.col}" title="Panzer bewegen (Taste M)"><i>${habIc('move')}</i><em></em><kbd>M</kbd></button>`:''}${H.ab.map((a,i)=>`<button class="hdab" data-hab="${i}" style="--hc:${H.col}" title="${a[1]}: ${a[3]}"><i>${habIc(a[0])}</i><em></em><kbd>${'ER'[i]}</kbd></button>`).join('')}`;portraits(d);updHDock()}
@@ -4342,7 +4344,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='4.5.0',UPDATE_URL='';
+const APPVER='4.5.1',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;

@@ -1,13 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.5.0",
+  "version": "4.5.1",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Der Startbildschirm ist komplett neu: eine gerenderte 3D-Szene mit glänzenden Plastikfiguren, echtem Feuer und Rauch, Holzburg und Spiegelungen auf dem Boden",
-      "Vorne steht immer dein gewählter Held. Er schießt, das Feuer lodert, der Boss feuert zurück, und mit der Maus bekommt das Bild Tiefe",
-      "Schriftzug und Knopf sind jetzt auch aus Plastik",
-      "Eigenes Bild im Hochformat fürs Handy"
+      "Behoben: Bei Pflaster fehlten die Symbole für Feldlazarett und Adrenalin",
+      "Beim Aufladen siehst du jetzt bei allen Helden das Symbol über der Zahl"
     ]
   }
 }
