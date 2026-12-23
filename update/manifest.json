@@ -1,13 +1,10 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.17.1",
+  "version": "3.17.2",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Die UI-Größe bleibt nach einem Neustart erhalten, genauso helles Design, Leistungsmodus, Farbmodus und Seitenleiste",
-      "Die Menüs nutzen jetzt die ganze Breite, vor allem bei kleiner UI-Größe",
-      "Bei der UI-Größe „Riesig“ ragt nichts mehr über den Bildschirmrand",
-      "Der Spielstand ist beim Start besser gegen Überschreiben geschützt"
+      "Heldenkiste: Die Helden stehen bei kleiner UI-Größe wieder groß in zwei Reihen, Texte überlappen nicht mehr"
     ]
   }
 }

@@ -1135,7 +1135,7 @@ body.lowfx .asi canvas,body.lowfx .atl canvas,body.lowfx .atl .atp,body.lowfx .a
 .stbl{display:grid;grid-template-columns:1fr auto;gap:5px 16px;width:min(360px,100%);margin:2px auto 8px;font-size:15px;text-align:left}.stbl b{text-align:right;color:#f2b632}.stbl s{opacity:.6;color:var(--mut);font-weight:600}.ais .stnow{color:#8fe06a;font-weight:700}.stfs+.stfs{margin-top:-4px}
 /* room left after scaling: media queries only know the real window */
 .uinar .hgrid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.uinar .hmid{grid-column:1/-1;order:-1}.uinar .amn{grid-template-columns:minmax(0,1fr) 300px;gap:12px}.uinar .atg{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.uinar .asl{gap:6px}.uinar .asi{min-width:0;padding:6px 2px 8px}.uinar .asi b{font-size:11.5px;overflow-wrap:anywhere}
-.uiwid .hpz{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.uiwid .hpz{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 18px!important}.uiwid .hcrate{align-items:center!important}.uiwid .hcl{position:static!important}.hpzt{gap:10px;align-items:baseline}.hpzt b{min-width:0;line-height:1.2}.hpzt span{flex:none;white-space:nowrap}.uiwid .hpzt{font-size:16px;margin-top:4px}
 html,body{overflow-x:clip}
 </style>
 </head>
@@ -4189,7 +4189,7 @@ const saveObj=()=>JSON.stringify({game:'plastikfront',v:1,date:new Date().toISOS
 let DL=null;try{window.claude?.use?.('downloads')?.then(d=>{DL=d},()=>{})}catch(e){}
 const canFile=()=>!!window.Neutralino||!!DL||window.self===window.top;
 /* ---------- app updater (only in the desktop app) ---------- */
-const APPVER='3.17.1',UPDATE_URL='';
+const APPVER='3.17.2',UPDATE_URL='';
 const verGt=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 const canUpdate=()=>!!window.Neutralino&&/^https?:\/\//.test(UPDATE_URL);
 async function checkUpdate(manual){if(!canUpdate())return;
