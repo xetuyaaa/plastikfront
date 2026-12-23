@@ -1,2 +1,8 @@
-Bomberpilot: Einschläge sind flacher und kürzer und liegen unter den Gegnern, man sieht die Straße wieder. Seine Stärke bleibt gleich
-Bei sehr vielen Explosionen gleichzeitig werden auch die anderer Truppen dezenter gezeichnet
+Buffs wie in BTD6: Beim Anklicken einer Truppe siehst du jede Verstärkung mit Symbol, Wert und Quelle, auf der Karte zeigen Linien, wer wem hilft
+Schon beim Platzieren siehst du, welche Buffs die Truppe an dieser Stelle bekommt
+Lebendigere Truppen: eigener Rückstoß oder Wurf je Waffe, Umschauen in Pausen, Rauch, Funken, Funkwellen und Kommandorufe
+Neues Ziel „Am nächsten“, Zielwahl mit Pfeilen oder Tab
+Leertaste schaltet in der Welle zwischen normal und schnell, das Tempo wird für den nächsten Kampf gemerkt
+Truppen zeigen ihren Schaden und ihre besiegten Gegner, die Reichweite erscheint schon beim Drüberfahren
+Upgrades zeigen mit einem Balken, wie viel Geld noch fehlt; Verkaufen geht auch mit zweimal Entf
+Das Truppenfenster ragt bei großer UI nicht mehr aus dem Bild
