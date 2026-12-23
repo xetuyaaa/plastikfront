@@ -1,13 +1,13 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "4.4.0",
+  "version": "4.5.0",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Neuer Startbildschirm: eine Spielzeugschlacht im Kinderzimmer. Vorne stehen dein Held und dein Trupp mit ihren Skins und halten den Angriff auf. Im Dezember mit Lichterkette und Schnee vor dem Fenster",
-      "Kartenauswahl ohne Hänger: Nach einem Klick geht es sofort weiter, die Seiten blenden fließend ineinander über",
-      "Der Hintergrund der Kartenauswahl läuft flüssiger",
-      "Die Kisten öffnen sich jetzt ohne Ruckler, auch beim ersten Mal"
+      "Der Startbildschirm ist komplett neu: eine gerenderte 3D-Szene mit glänzenden Plastikfiguren, echtem Feuer und Rauch, Holzburg und Spiegelungen auf dem Boden",
+      "Vorne steht immer dein gewählter Held. Er schießt, das Feuer lodert, der Boss feuert zurück, und mit der Maus bekommt das Bild Tiefe",
+      "Schriftzug und Knopf sind jetzt auch aus Plastik",
+      "Eigenes Bild im Hochformat fürs Handy"
     ]
   }
 }
