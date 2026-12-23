@@ -1,10 +1,11 @@
 {
   "applicationId": "app.plastikfront.game",
-  "version": "3.17.2",
+  "version": "3.17.3",
   "resourcesURL": "https://raw.githubusercontent.com/xetuyaaa/plastikfront/main/update/resources.neu",
   "data": {
     "notes": [
-      "Heldenkiste: Die Helden stehen bei kleiner UI-Größe wieder groß in zwei Reihen, Texte überlappen nicht mehr"
+      "Bomberpilot: Einschläge sind flacher und kürzer und liegen unter den Gegnern, man sieht die Straße wieder. Seine Stärke bleibt gleich",
+      "Bei sehr vielen Explosionen gleichzeitig werden auch die anderer Truppen dezenter gezeichnet"
     ]
   }
 }
